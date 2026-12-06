@@ -1,0 +1,37 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Alexander,Alexander,10,469,587,127,0,9,9521
+Alternating,Alternating,8,351,444,107,0,0,10520
+Braid,Braid,31,1382,1901,320,2,10,28671
+BraidWord,Braid Word,6,420,544,40,0,0,6548
+Burau,Burau,8,329,442,100,0,0,6515
+Concordance,Concordance,11,477,567,93,0,0,7524
+Diagram,Diagram,3,235,277,44,0,0,3614
+FloerHomology,Floer Homology,40,1039,1459,230,4,49,36832
+GaussCode,Gauss Code,11,920,1106,188,0,0,12274
+Genus,Genus,6,287,384,41,0,0,6302
+Grid,Grid,7,456,526,57,0,0,6143
+Homfly,Homfly,8,614,732,58,0,0,7811
+Hyperbolic,Hyperbolic,5,151,175,40,0,0,3286
+JonesPolynomial,Jones Polynomial,12,464,707,73,0,0,11864
+Kauffman,Kauffman,5,334,434,79,0,0,6016
+Khovanov,Khovanov,40,1061,1580,587,1,5,39609
+Legendrian,Legendrian,14,466,728,182,0,0,14181
+PDCode,PD Code,23,1238,1538,327,1,6,20322
+PuncturedTorusSkein,Punctured Torus Skein,8,221,343,60,0,0,6009
+Quandle,Quandle,3,135,232,95,0,0,3946
+QuandleCohomology,Quandle Cohomology,3,109,117,39,0,0,1399
+RandomDiagram,Random Diagram,10,341,442,111,0,0,10650
+RandomKnot,Random Knot,3,103,142,26,0,0,2790
+Reidemeister,Reidemeister,22,397,819,177,1,8,23397
+SeifertMatrix,Seifert Matrix,8,535,620,70,0,0,7950
+Skein,Skein,1,114,153,41,0,0,1386
+Slice,Slice,15,483,614,115,0,1,12301
+Tangle,Tangle,6,379,498,136,0,0,5510
+TorusKnot,Torus Knot,6,182,325,88,0,0,6664
+TorusSkein,Torus Skein,8,363,442,125,0,0,7273
+TristramLevine,Tristram Levine,9,405,463,36,0,0,5854
+TwinGroup,Twin Group,3,160,195,51,0,0,3265
+TwoBridge,Two Bridge,7,296,466,96,0,0,6901
+Unknotting,Unknotting,11,255,348,105,0,0,7050
+Vassiliev,Vassiliev,16,383,678,233,0,0,17790
+Virtual,Virtual,19,540,925,234,0,0,19433

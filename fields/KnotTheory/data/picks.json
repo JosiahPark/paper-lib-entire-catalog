@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Bar-Natan's Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/KnotTheory/Vassiliev/BarNatanChordSTUJacobi/JacobiDiagram.lean#L1104"
+ },
+ {
+  "title": "Toyoda–Bruck Equivalence Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/KnotTheory/Quandle/LatinMedialInnDisplace/LatinMedialQuandle.lean#L1006"
+ },
+ {
+  "title": "Gordon's Ribbon Concordance Surjectivity Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/KnotTheory/Slice/GordonRibbon.lean#L91"
+ }
+]
