@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Lam–Leroy Skew Factor Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Algebra/OreExtension/Division.lean#L571"
+ },
+ {
+  "title": "Radon–Hurwitz existence theorem for symmetric Clifford systems",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Algebra/HsiangAlgebra/CliffordSystem.lean#L1340"
+ },
+ {
+  "title": "Borcea–Brändén Theorem on Linear Real-Stability Preservers",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Algebra/MvPolynomial/RealStability/WeylStability.lean#L745"
+ }
+]
