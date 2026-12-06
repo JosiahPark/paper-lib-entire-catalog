@@ -1,0 +1,90 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Algebraic,Algebraic,8,312,358,75,0,0,5857
+Amenable,Amenable,23,839,1195,220,0,0,24530
+Anosov,Anosov,5,241,347,53,0,0,6687
+Arithmetic,Arithmetic,3,114,138,7,0,0,2797
+Attractor,Attractor,27,958,1280,194,1,8,26583
+AubryMather,Aubry Mather,11,372,480,57,0,0,11094
+AverageShadowing,Average Shadowing,9,269,405,42,0,0,9208
+BassDiffusion,Bass Diffusion,1,47,53,5,0,0,765
+Bifurcation,Bifurcation,16,453,634,125,0,0,17649
+Billiard,Billiard,49,2320,2713,443,1,7,43871
+Birkhoff,Birkhoff,9,350,451,40,0,0,7626
+BirkhoffSum,Birkhoff Sum,5,181,213,17,0,0,3155
+CellularAutomata,Cellular Automata,14,689,805,191,0,0,11155
+CellularAutomaton,Cellular Automaton,8,508,574,101,0,0,6701
+CenterManifoldReduction,Center Manifold Reduction,14,423,532,79,0,0,10623
+Circle,Circle,68,3609,4362,556,1,1,66046
+Complex,Complex,83,2467,3500,373,0,0,83729
+ConformalIFS,Conformal IFS,16,391,623,62,0,0,16111
+DifferenceEquation,Difference Equation,33,864,1048,140,0,0,28413
+DiscreteStability,Discrete Stability,16,506,613,76,0,0,12644
+DistributedDelay,Distributed Delay,9,376,462,51,0,0,7470
+Ergodic,Ergodic,267,7347,10730,1464,7,32,274400
+EscapeRate,Escape Rate,7,199,237,25,0,0,6808
+FixedPoint,Fixed Point,11,551,643,125,0,0,13384
+FixedPoints,Fixed Points,45,2161,2416,354,0,0,38748
+Flow,Flow,201,7641,9287,1425,3,17,210568
+Hamiltonian,Hamiltonian,120,5458,6509,1064,0,0,115802
+HighRankCone,High Rank Cone,6,252,327,45,0,0,6099
+HolomorphicSemigroup,Holomorphic Semigroup,17,405,586,64,0,0,17442
+Homeostasis,Homeostasis,8,306,427,97,0,0,9294
+Homogeneous,Homogeneous,33,844,1298,232,4,9,33397
+HomogeneousTeichmullerRigidity,Homogeneous Teichmuller Rigidity,160,3017,4500,934,0,4,171054
+HybridSystem,Hybrid System,21,1083,1152,167,0,0,17419
+Hyperbolic,Hyperbolic,53,1786,2456,368,1,26,51461
+HyperbolicMarkovCoding,Hyperbolic Markov Coding,66,1678,2365,345,0,0,67237
+IncrementalStability,Incremental Stability,1,17,17,3,0,0,384
+InfiniteDimensional,Infinite Dimensional,10,642,699,73,0,0,10205
+Interval,Interval,27,805,1066,141,0,0,22962
+IntervalMap,Interval Map,54,2384,2976,323,1,9,52715
+IteratedFunctionSystem,Iterated Function System,105,4210,5194,655,1,3,100202
+Kepler,Kepler,11,526,598,60,0,0,8716
+KoopmanOperator,Koopman Operator,9,520,615,76,0,0,10361
+LatticeDensity,Lattice Density,7,344,422,38,0,0,6162
+LinearDynamics,Linear Dynamics,39,1157,1616,178,0,0,27599
+LinearFiniteSystem,Linear Finite System,1,42,52,7,0,0,925
+LocalHolomorphicDynamics,Local Holomorphic Dynamics,13,520,664,47,0,0,11162
+Lyapunov,Lyapunov,8,140,217,51,0,0,8918
+LyapunovSpectrum,Lyapunov Spectrum,4,119,179,32,0,0,3136
+Melnikov,Melnikov,14,162,205,37,0,0,15072
+Meromorphic,Meromorphic,11,303,354,35,0,0,10654
+Minimal,Minimal,21,1062,1165,190,0,0,20066
+Monotone,Monotone,9,114,174,31,0,0,7119
+MoralesRamisIntegrability,Morales Ramis Integrability,23,488,768,132,0,0,21021
+NBody,N Body,20,1213,1430,173,0,0,20089
+NilfactorGowers,Nilfactor Gowers,135,2517,3659,528,0,0,141230
+Nonarchimedean,Nonarchimedean,7,268,332,60,0,0,6432
+Nonautonomous,Nonautonomous,48,1982,2513,338,1,4,46393
+NonautonomousDichotomy,Nonautonomous Dichotomy,36,1510,1826,262,0,0,37561
+OrbitEquivalence,Orbit Equivalence,18,631,918,251,0,0,19376
+OrnsteinWeiss,Ornstein Weiss,3,90,125,14,0,0,3161
+PeriodicPts,Periodic Pts,20,804,881,120,1,2,13280
+PhaseReduction,Phase Reduction,11,515,543,72,0,0,7936
+PiecewiseLinear,Piecewise Linear,8,325,403,42,0,0,8517
+PlanarCenter,Planar Center,10,280,393,62,0,0,12382
+PlanarPolynomial,Planar Polynomial,9,304,394,105,0,0,8762
+Polynomial,Polynomial,33,1501,1854,177,2,19,30893
+PolynomialLike,Polynomial Like,2,133,138,17,0,0,1712
+QuadraticStochastic,Quadratic Stochastic,7,398,437,61,0,0,6096
+Random,Random,13,436,589,75,0,0,13557
+RationalMap,Rational Map,5,245,347,40,0,0,5540
+RationalParameterTeichmuller,Rational Parameter Teichmuller,22,627,739,104,0,0,23183
+ReactionNetwork,Reaction Network,7,224,256,108,0,0,6055
+RigidBody,Rigid Body,10,595,713,88,0,0,11665
+Semigroup,Semigroup,25,988,1085,97,0,0,18677
+SingularPerturbation,Singular Perturbation,18,229,366,68,0,0,18965
+SoficMeanDimension,Sofic Mean Dimension,8,192,260,49,0,0,8320
+Surface,Surface,39,2044,2623,556,0,0,39473
+SymbolicDynamics,Symbolic Dynamics,101,4748,5847,1112,0,6,102719
+TakensEmbedding,Takens Embedding,11,82,172,17,0,0,6763
+Teichmuller,Teichmuller,60,2485,2895,504,1,5,47726
+ThermodynamicFormalism,Thermodynamic Formalism,24,946,1201,159,0,0,24439
+Topological,Topological,97,4214,4992,853,1,1,90774
+TopologicalAnosovRigidity,Topological Anosov Rigidity,47,888,1119,171,0,0,45205
+TopologicalEntropy,Topological Entropy,26,848,1144,120,0,0,27888
+ToralMixing,Toral Mixing,11,346,482,86,0,0,13611
+Torus,Torus,25,1208,1479,241,0,0,24960
+TransientCenter,Transient Center,8,226,263,23,0,0,5650
+WeakKAM,Weak KAM,17,433,615,46,0,0,18680
+YoungTower,Young Tower,22,490,630,111,0,0,21717

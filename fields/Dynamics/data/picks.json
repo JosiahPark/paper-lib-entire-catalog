@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Hutchinson–Barnsley Compact Attractor Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Dynamics/IteratedFunctionSystem/HutchinsonMoranOSC/ContractionOperator.lean#L188"
+ },
+ {
+  "title": "Green–Tao theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Dynamics/NilfactorGowers/GreenTao.lean#L364"
+ },
+ {
+  "title": "Masur–Veech Geodesic Strong Mixing Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Dynamics/HomogeneousTeichmullerRigidity/MasurVeechProof.lean#L455"
+ }
+]
