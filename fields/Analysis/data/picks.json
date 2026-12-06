@@ -1,0 +1,14 @@
+[
+ {
+  "title": "DiPerna–Lions Renormalization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/NonlinearKineticDecoupling/TransportRenormalization.lean#L722"
+ },
+ {
+  "title": "Bourgain–Demeter ℓ² paraboloid decoupling theorem on Schwartz space",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/NonlinearKineticDecoupling/PeriodicStrichartz.lean#L1030"
+ },
+ {
+  "title": "Chen–Chen Tauber–Wiener Operator Universal Approximation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/Approximation/OperatorApproximation/BranchTrunk.lean#L759"
+ }
+]

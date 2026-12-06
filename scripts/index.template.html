@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PaperLib Analysis Catalog</title>
+<title>PaperLib Catalog</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,8 +47,8 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1p
 </style>
 <header class="top">
   <div class="brand">
-    <h1>PaperLib Analysis Catalog</h1>
-    <p id="prov">An index of the analysis results in Google DeepMind's PaperLib, a Lean 4 library.</p>
+    <h1 id="h1">PaperLib Catalog</h1>
+    <p id="prov">An index of results in Google DeepMind's PaperLib, a Lean 4 library.</p>
   </div>
   <div class="search">
     <label for="q" hidden>Search the catalog</label>
@@ -184,7 +184,8 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1p
 (function(){
 'use strict';
 const META = JSON.parse(document.getElementById('meta').textContent);
-const TOT = META.totals, N = TOT.modules, AREAS = META.areas, SRC = META.src;
+const TOT = META.totals, N = TOT.modules, AREAS = META.areas, SRC = META.src, FIELD = META.field || 'Analysis';
+document.title = 'PaperLib ' + (META.fieldHuman || FIELD) + ' Catalog'; document.getElementById('h1').textContent = document.title;
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('en-US');
 const listEl = $('list'), detailEl = $('detail'), filtersEl = $('filters'), qEl = $('q');
@@ -244,7 +245,17 @@ function rich(s, on){
 const plural = (n, w, ws) => fmt(n) + ' ' + (n === 1 ? w : (ws || w + 's'));
 
 // ---------- loading ----------
-function getJson(f){ return fetch('data/' + f).then(r => { if(!r.ok) throw new Error(f + ': HTTP ' + r.status); return r.json(); }); }
+// Data files are gzip-compressed. Some servers decompress them in transit and some do not, so look at the bytes.
+async function getText(f){
+  const r = await fetch('data/' + f); if(!r.ok) throw new Error(f + ': HTTP ' + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if(buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b){
+    if(typeof DecompressionStream === 'undefined') throw new Error('this browser cannot unpack gzip data');
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return new TextDecoder('utf-8').decode(buf);
+}
+function getJson(f){ return getText(f).then(t => JSON.parse(t)); }
 function loadIdx(){
   return Promise.all(META.idx.map(c => getJson(c[0]))).then(parts => {
     path = new Array(N); title = new Array(N); summ = new Array(N); titleL = new Array(N); pathL = new Array(N); sumL = new Array(N); wids = new Array(N);
@@ -256,7 +267,7 @@ function loadIdx(){
       nMg[i] = r[7]; nMc[i] = r[8]; nCv[i] = r[9]; nCj[i] = r[10]; wids[i] = r[11];
       titleL[i] = norm(r[1]); sumL[i] = norm(r[2]);
       const dotted = r[0].replace(/\//g, '.');
-      pathL[i] = norm('paperlib.analysis.' + dotted + ' ' + r[0]);
+      pathL[i] = norm('paperlib.' + FIELD + '.' + dotted + ' ' + r[0]);
       i++;
     }
     if(i !== N) throw new Error('module index is incomplete (' + i + ' of ' + N + ')');
@@ -264,12 +275,12 @@ function loadIdx(){
     idxReady = true;
   });
 }
-function loadWorks(){ return getJson('works.json').then(w => { W = w; WL = w.map(x => norm(x[0] + ' ' + x[1] + ' ' + x[2] + ' ' + x[3])); }); }
+function loadWorks(){ return getJson('works.json.gz').then(w => { W = w; WL = w.map(x => norm(x[0] + ' ' + x[1] + ' ' + x[2] + ' ' + x[3])); }); }
 function chunkOf(i){ const c = META.det; let lo = 0, hi = c.length - 1; while(lo < hi){ const mid = (lo + hi + 1) >> 1; if(c[mid][1] <= i) lo = mid; else hi = mid - 1; } return lo; }
 function loadDet(c){
   if(detPromise[c]) return detPromise[c];
   const spec = META.det[c];
-  detPromise[c] = fetch('data/' + spec[0]).then(r => { if(!r.ok) throw new Error(spec[0] + ': HTTP ' + r.status); return r.text(); }).then(t => {
+  detPromise[c] = getText(spec[0]).then(t => {
     let k = 0, pos = 0;
     while(pos < t.length){
       let nl = t.indexOf('\n', pos); if(nl < 0) nl = t.length;
@@ -291,7 +302,7 @@ function ftStatus(){
   if(!idxReady){ el.textContent = idxError ? '' : 'Loading the module index…'; return; }
   if(detDone >= n){ el.textContent = 'Searching titles, summaries, declaration names, literature notes and cited works.'; return; }
   if(detAuto){ el.textContent = 'Searching titles, summaries and cited works. Declaration names and notes: ' + Math.round(100 * detDone / n) + '% loaded.'; return; }
-  el.innerHTML = 'Searching titles, summaries and cited works. <button class="src-n" id="ft-go">Load declaration names too (about 41 MB)</button>';
+  el.innerHTML = 'Searching titles, summaries and cited works. <button class="src-n" id="ft-go">Load declaration names too</button>';
   const b = $('ft-go'); if(b) b.onclick = () => loadAllDet();
 }
 let detTimer = 0;
@@ -371,7 +382,7 @@ function renderAreas(){
   const order = AREAS.map((a, k) => k);
   if(st.areaSort === 'size') order.sort((x, y) => AREAS[y][2] - AREAS[x][2] || x - y);
   else order.sort((x, y) => AREAS[x][1].localeCompare(AREAS[y][1], 'en', {sensitivity:'base'}));
-  let h = '<div class="ixbar"><span>' + fmt(TOT.areas) + ' areas of <code>PaperLib.Analysis</code>, with the number of modules in each. <sup style="color:var(--warn);font-weight:600">†</sup> marks areas that contain megatheorems.</span>' +
+  let h = '<div class="ixbar"><span>' + fmt(TOT.areas) + ' areas of <code>PaperLib.' + FIELD + '</code>, with the number of modules in each. <sup style="color:var(--warn);font-weight:600">†</sup> marks areas that contain megatheorems.</span>' +
     '<span class="seg" role="group" aria-label="Order"><button data-as="az" aria-pressed="' + (st.areaSort === 'az') + '">A to Z</button><button data-as="size" aria-pressed="' + (st.areaSort === 'size') + '">Largest first</button></span></div><div class="ix">';
   let letter = '';
   for(const k of order){
@@ -458,7 +469,7 @@ function renderMegas(){
 function renderAbout(){
   const up = 'https://github.com/google-deepmind/formal-papers';
   listEl.innerHTML = '<div class="about-body">' +
-    '<h2>What this is</h2><p>A searchable index of <code>PaperLib/Analysis</code>, the analysis part of PaperLib, the shared Lean 4 library behind Google DeepMind\'s <a href="' + up + '" target="_blank" rel="noopener">formal-papers</a> project. It covers the repository as of commit <a href="' + up + '/tree/' + TOT.sha + '" target="_blank" rel="noopener"><code>' + TOT.sha.slice(0, 7) + '</code></a> (' + TOT.sha_date + ').</p>' +
+    '<h2>What this is</h2><p>A searchable index of <code>PaperLib/' + FIELD + '</code>, one field of PaperLib, the shared Lean 4 library behind Google DeepMind\'s <a href="' + up + '" target="_blank" rel="noopener">formal-papers</a> project. It covers the repository as of commit <a href="' + up + '/tree/' + TOT.sha + '" target="_blank" rel="noopener"><code>' + TOT.sha.slice(0, 7) + '</code></a> (' + TOT.sha_date + ').</p>' +
     '<dl><dt>' + fmt(TOT.modules) + '</dt><dd>Lean modules in ' + fmt(TOT.areas) + ' areas, ' + fmt(TOT.lines) + ' lines</dd>' +
     '<dt>' + fmt(TOT.thm_pub) + '</dt><dd>public theorems and lemmas (' + fmt(TOT.thm_tot) + ' counting private ones)</dd>' +
     '<dt>' + fmt(TOT.defs) + '</dt><dd>definitions, structures and classes</dd>' +
@@ -491,7 +502,7 @@ function openModule(i, fromHash){
   st.sel = i; detailEl.hidden = false; detailEl.scrollTop = 0;
   document.querySelectorAll('.row[aria-current]').forEach(r => r.removeAttribute('aria-current'));
   const row = listEl.querySelector('.row[data-i="' + i + '"]'); if(row) row.setAttribute('aria-current', 'true');
-  const mod = 'PaperLib.Analysis.' + path[i].replace(/\//g, '.');
+  const mod = 'PaperLib.' + FIELD + '.' + path[i].replace(/\//g, '.');
   const head = '<div class="d-head"><h2>' + rich(title[i]) + '</h2><button class="d-close" id="d-close">Close</button></div>' +
     '<div class="d-mod"><code>' + escHtml(mod) + '</code><button class="btn" data-copy="import ' + escHtml(mod) + '">Copy import</button>' +
     '<a class="btn" href="' + SRC + path[i] + '.lean" target="_blank" rel="noopener">View source on GitHub</a></div>';
@@ -543,7 +554,7 @@ function detailBody(i, d, mod){
       d.cv.map(x => '<li>' + (x[0] ? '<code>' + escHtml(x[0]) + '</code>: ' : '') + rich(x[1]) + '</li>').join('') + '</ul>';
   }
   if(d.im){
-    if(!moduleByName){ moduleByName = new Map(); for(let k = 0; k < N; k++) moduleByName.set('Analysis.' + path[k].replace(/\//g, '.'), k); }
+    if(!moduleByName){ moduleByName = new Map(); for(let k = 0; k < N; k++) moduleByName.set(FIELD + '.' + path[k].replace(/\//g, '.'), k); }
     h += '<h3>Builds on <small>other PaperLib modules it imports</small></h3><div class="deps">' + d.im.map(n => { const k = moduleByName.get(n);
       return k !== undefined ? '<button data-i="' + k + '">' + escHtml(n) + '</button>' : '<span>' + escHtml(n) + '</span>'; }).join('') + '</div>';
   }
@@ -621,7 +632,7 @@ window.addEventListener('hashchange', applyHash);
 
 // ---------- start ----------
 $('n-areas').textContent = fmt(TOT.areas); $('n-modules').textContent = fmt(TOT.modules); $('n-sources').textContent = fmt(TOT.works); $('n-megas').textContent = fmt(TOT.mega);
-$('prov').innerHTML = 'An unofficial index of the analysis results in Google DeepMind\'s PaperLib, a Lean 4 library: ' + fmt(TOT.modules) + ' modules and ' + fmt(TOT.thm_pub) + ' public theorems as of ' + TOT.sha_date + '. The formalizations are AI-generated, so check a statement before relying on it.';
+$('prov').innerHTML = '<a href="../index.html">All fields</a> · An unofficial index of <code>PaperLib/' + FIELD + '</code> in Google DeepMind\'s PaperLib, a Lean 4 library: ' + fmt(TOT.modules) + ' modules and ' + fmt(TOT.thm_pub) + ' public theorems as of ' + TOT.sha_date + '. The formalizations are AI-generated, so check a statement before relying on it.';
 fillAreaSelect(); syncFilters(); ftStatus();
 renderAreas(); applyHash();
 loadIdx().then(() => {

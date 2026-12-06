@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Extract module-level metadata from PaperLib/Analysis (read-only over the cloned repo).
+"""Extract module-level metadata from one field of PaperLib, e.g. PaperLib/Analysis (read-only over the clone).
 
-Usage: python3 -I extract.py <repo_root> <out_jsonl>
+Usage: python3 extract.py <repo_root> <out_jsonl> [field]   (field defaults to Analysis)
 """
 import json
 import os
@@ -11,8 +11,9 @@ from multiprocessing import Pool
 
 REPO = sys.argv[1]
 OUT = sys.argv[2]
-SRC = os.path.join(REPO, "PaperLib", "Analysis")
-ANN = os.path.join(REPO, "annotations", "PaperLib", "Analysis")
+FIELD = sys.argv[3] if len(sys.argv) > 3 else "Analysis"
+SRC = os.path.join(REPO, "PaperLib", FIELD)
+ANN = os.path.join(REPO, "annotations", "PaperLib", FIELD)
 
 TOK = re.compile(r"/-|-/")
 MODS = r"(?:private|protected|noncomputable|public|nonrec|unsafe|partial|scoped|local)"
@@ -229,7 +230,7 @@ def load_ann(path):
     decls = set()
     records = []
     if not os.path.exists(path):
-        return None
+        return {"n": 0, "kinds": {}, "works": [], "caveats": [], "annotated_decls": 0, "records": []}
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()

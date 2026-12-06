@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Build the catalog datasets from raw/modules.jsonl.
 
-Usage: python3 -I build.py <raw_jsonl> <out_dir> <commit_sha> <commit_date>
+Usage: python3 build.py <raw_jsonl> <out_dir> <commit_sha> <commit_date> [field]
 
 Writes:
-  <out>/site/data/idx-NN.json, det-NN.json, works.json, meta.json   (searchable page data)
+  <out>/site/data/idx-NN.json.gz, det-NN.json.gz, works.json.gz; <out>/site/meta.json   (search page data)
   <out>/repo/RESULTS.md, results/**, MEGATHEOREMS.md, data/**        (lists + exports)
   <out>/repo/README.table.md                                         (results table for the README)
 """
@@ -23,8 +23,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import headline  # noqa: E402  (scripts/headline.py)
 
 RAW, OUT, SHA, SHA_DATE = sys.argv[1:5]
+FIELD = sys.argv[5] if len(sys.argv) > 5 else "Analysis"   # top-level directory of PaperLib
+ROOT = "../../"                                            # from fields/<Field>/ back to the repository root
 UPSTREAM = "https://github.com/google-deepmind/formal-papers"
-SRC_URL = f"{UPSTREAM}/blob/{SHA}/PaperLib/Analysis/"
+SRC_URL = f"{UPSTREAM}/blob/{SHA}/PaperLib/{FIELD}/"
 SITE = os.path.join(OUT, "site", "data")
 REPO = os.path.join(OUT, "repo")
 IDX_CHUNK = 1_400_000
@@ -259,7 +261,7 @@ def main():
         mods.append({
             "i": i, "path": r["path"], "area": r["path"].split("/")[0],
             "sub": r["path"].split("/")[1] if r["path"].count("/") >= 2 else "",
-            "module": "PaperLib.Analysis." + r["path"].replace("/", "."),
+            "module": f"PaperLib.{FIELD}." + r["path"].replace("/", "."),
             "title": title, "summary": summary, "first": first, "cut": cut, "rest": blocks[1:],
             "has_doc": r["has_doc"], "main": r["main"], "pub": r["pub"],
             "thm_pub": thm_pub, "thm_tot": thm_tot, "defs": defs, "lines": r["lines"],
@@ -319,8 +321,8 @@ def write_chunks(prefix, rows, limit):
         nonlocal buf, size, start
         if not buf:
             return
-        fn = f"{prefix}-{len(manifest):02d}.json"
-        with open(os.path.join(SITE, fn), "w", encoding="utf-8") as fh:
+        fn = f"{prefix}-{len(manifest):02d}.json.gz"
+        with gz_text(os.path.join(SITE, fn)) as fh:
             fh.write("[\n" + ",\n".join(buf) + "\n]\n")
         manifest.append([fn, start, len(buf)])
         start += len(buf)
@@ -378,7 +380,7 @@ def write_site(mods, areas, wrows, totals):
         det_rows.append(dump(d))
     idx_manifest = write_chunks("idx", idx_rows, IDX_CHUNK)
     det_manifest = write_chunks("det", det_rows, DET_CHUNK)
-    with open(os.path.join(SITE, "works.json"), "w", encoding="utf-8") as fh:
+    with gz_text(os.path.join(SITE, "works.json.gz")) as fh:
         fh.write("[\n" + ",\n".join(dump(w) for w in wrows) + "\n]\n")
     megas = []
     for m in mods:
@@ -389,6 +391,7 @@ def write_site(mods, areas, wrows, totals):
         "areas": [[a["name"], a["human"], a["n"], a["start"], a["thm_pub"], a["defs"], a["mega"], a["subs"]]
                   for a in areas],
         "idx": idx_manifest, "det": det_manifest, "megas": megas, "src": SRC_URL,
+        "field": FIELD, "fieldHuman": human(FIELD),
     }
     with open(os.path.join(OUT, "site", "meta.json"), "w", encoding="utf-8") as fh:
         fh.write(dump(meta))
@@ -396,7 +399,7 @@ def write_site(mods, areas, wrows, totals):
     print("site files", len(sizes), "total MB", round(sum(sizes.values()) / 1e6, 1),
           "| idx MB", round(sum(v for k, v in sizes.items() if k.startswith("idx")) / 1e6, 1),
           "| det MB", round(sum(v for k, v in sizes.items() if k.startswith("det")) / 1e6, 1),
-          "| works MB", round(sizes["works.json"] / 1e6, 1),
+          "| works MB", round(sizes["works.json.gz"] / 1e6, 1),
           "| meta KB", round(os.path.getsize(os.path.join(OUT, "site", "meta.json")) / 1e3, 1),
           "| largest MB", round(max(sizes.values()) / 1e6, 2))
 
@@ -567,7 +570,7 @@ def write_repo(mods, areas, works, wkeys, wcount, totals, short_cite):
         os.makedirs(os.path.join(REPO, "results", a["name"]), exist_ok=True) if len(files) > 1 or "/" in files[0][0][8:] else None
         for k, (rel, label, pack) in enumerate(files):
             head = [f"# {a['human']}" + (f" — {label}" if label else ""), ""]
-            head.append(f"Area `PaperLib.Analysis.{a['name']}` of DeepMind's PaperLib: {a['n']:,} modules, "
+            head.append(f"Area `PaperLib.{FIELD}.{a['name']}` of DeepMind's PaperLib: {a['n']:,} modules, "
                         f"{a['thm_pub']:,} public theorems, {a['defs']:,} definitions."
                         + (f" This file is part {k + 1} of {len(files)} ({len(pack):,} modules)." if len(files) > 1 else ""))
             head.append("")
@@ -594,8 +597,8 @@ def write_repo(mods, areas, works, wkeys, wcount, totals, short_cite):
 
     # ----- RESULTS.md -----
     with open(os.path.join(REPO, "RESULTS.md"), "w", encoding="utf-8") as fh:
-        fh.write("# List of results — PaperLib/Analysis\n\n")
-        fh.write(f"Every module of `PaperLib/Analysis` in [`google-deepmind/formal-papers`]({UPSTREAM}) "
+        fh.write(f"# List of results — PaperLib/{FIELD}\n\n[← All fields]({ROOT}README.md)\n\n")
+        fh.write(f"Every module of `PaperLib/{FIELD}` in [`google-deepmind/formal-papers`]({UPSTREAM}) "
                  f"at commit [`{SHA[:7]}`]({UPSTREAM}/tree/{SHA}) ({SHA_DATE}), grouped by area. Each linked file lists its "
                  f"modules with their main declarations, literature-linked results and sources.\n\n")
         fh.write(f"**{totals['modules']:,} modules · {totals['areas']} areas · {totals['thm_pub']:,} public theorems and lemmas "
@@ -614,10 +617,10 @@ def write_repo(mods, areas, works, wkeys, wcount, totals, short_cite):
 
     # ----- MEGATHEOREMS.md -----
     with open(os.path.join(REPO, "MEGATHEOREMS.md"), "w", encoding="utf-8") as fh:
-        fh.write("# Megatheorems in PaperLib/Analysis\n\n")
+        fh.write(f"# Megatheorems in PaperLib/{FIELD}\n\n[← All fields]({ROOT}README.md)\n\n")
         fh.write("A *megatheorem* is a well-known result from the literature that PaperLib **states but does not prove**: "
                  "it is backed by a private Lean axiom, and anything tagged `@[megatheorem_corollary]` depends on one. "
-                 f"There are **{totals['mega']}** in `PaperLib/Analysis`, with **{totals['megacor']}** tagged corollaries across "
+                 f"There are **{totals['mega']}** in `PaperLib/{FIELD}`, with **{totals['megacor']}** tagged corollaries across "
                  f"{totals['megacor_modules']} modules. Because the statements are unproved, a misformulation would not be "
                  "caught by Lean.\n\n")
         cur = None
@@ -760,11 +763,13 @@ def write_front_table(mods, areas, sel):
     n_named = sum(1 for m in mods for x in m["named"] if not x[4] and x[0] in ("theorem", "lemma"))
     write_stats(mods, areas, n_named)
     rows, n_picks, n_mega_rows, n_title_rows = [], 0, 0, 0
+    all_picks = []
     for a in sorted(areas, key=lambda a: a["human"].lower()):
         ms = by_area[a["name"]]
         target = f"results/{a['name']}.md" if os.path.isfile(os.path.join(REPO, "results", a["name"] + ".md")) \
             else f"results/{a['name']}"
         picks = sel.pick(a["name"], a["n"])
+        all_picks.extend(picks)
         cells = []
         for c in picks:
             cells.append(f"[{md_cell(plain_title(c['title']))}]({SRC_URL}{c['path']}.lean#L{c['line']})")
@@ -783,7 +788,7 @@ def write_front_table(mods, areas, sel):
                 n_title_rows += 1
         rows.append(f"| [**{a['human']}**]({target}) | {a['n']:,} | {a['thm_pub']:,} | " + "<br>".join(cells) + " |")
     L = []
-    L.append(f"One row per area of `PaperLib.Analysis`, {len(areas)} in all. The area name links to its full list of "
+    L.append(f"One row per area of `PaperLib.{FIELD}`, {len(areas)} in all. The area name links to its full list of "
              f"modules and results.")
     L.append("")
     L.append(f"**Named results** shows up to five theorems per area, {n_picks:,} in total, each linked to its Lean "
@@ -795,21 +800,41 @@ def write_front_table(mods, areas, sel):
     L.append("")
     L.append("- **It is automatic.** A script ranks the docstring titles, preferring eponymous theorems to auxiliary "
              "statements such as sharpness witnesses and special cases, and spreads the picks across an area's modules "
-             "([`scripts/headline.py`](scripts/headline.py)). It is a sample of what an area contains, not a ranking "
+             f"([`scripts/headline.py`]({ROOT}scripts/headline.py)). It is a sample of what an area contains, not a ranking "
              "by importance.")
     L.append("- **The names are PaperLib's.** Whether a Lean statement matches the classical theorem of that name "
              "has not been checked. Follow the link and read the statement.")
-    L.append("- **Listed theorems are proved in Lean** and are not tagged as depending on a megatheorem, with one "
-             f"exception: {n_mega_rows} area{'s' if n_mega_rows != 1 else ''} with no qualifying named theorem "
-             f"show{'' if n_mega_rows != 1 else 's'} a megatheorem instead, marked ‡, which is stated without proof. "
-             f"{n_title_rows} area{'s' if n_title_rows != 1 else ''} with neither show{'' if n_title_rows != 1 else 's'} "
-             "the title of a module instead, marked *(module)*.")
+    L.append("- **Listed theorems are ordinary theorems in the source**: none is a megatheorem or tagged as depending "
+             "on one. This catalog did not compile the library, so that rests on upstream's tagging.")
+    L.append(f"- **Areas with no qualifying named theorem** show a megatheorem instead, marked ‡ and stated without "
+             f"proof ({n_mega_rows} area{'s' if n_mega_rows != 1 else ''}), or failing that the title of a module, "
+             f"marked *(module)* ({n_title_rows} area{'s' if n_title_rows != 1 else ''}).")
     L.append("")
     L.append("| Area | Modules | Public theorems | Named results |")
     L.append("|---|---:|---:|---|")
     L.extend(rows)
     with open(os.path.join(REPO, "README.table.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
+    # a few of the highest-scoring picks, for the field's row in the repository's front page
+    best, seen_titles = [], set()
+    for c in sorted(all_picks, key=lambda c: -c["s"]):
+        t = plain_title(c["title"])
+        if t not in seen_titles and len(t) <= 80:
+            seen_titles.add(t)
+            best.append({"title": t, "url": f"{SRC_URL}{c['path']}.lean#L{c['line']}"})
+        if len(best) >= 3:
+            break
+    with open(os.path.join(REPO, "data", "picks.json"), "w", encoding="utf-8") as fh:
+        json.dump(best, fh, ensure_ascii=False, indent=1)
+    stats_md = open(os.path.join(REPO, "README.stats.md"), encoding="utf-8").read()
+    with open(os.path.join(REPO, "README.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"# PaperLib {human(FIELD)}\n\n"
+                 f"[← All fields]({ROOT}README.md) · [List of results](RESULTS.md) · [Megatheorems](MEGATHEOREMS.md) · "
+                 f"[Data files](data) · [Search page]({ROOT}docs/{FIELD}/index.html)\n\n"
+                 f"Catalog of `PaperLib/{FIELD}` in [`google-deepmind/formal-papers`]({UPSTREAM}) at commit "
+                 f"[`{SHA[:7]}`]({UPSTREAM}/tree/{SHA}) ({SHA_DATE}). PaperLib was written by AI systems: Lean checks the "
+                 f"proofs, but nobody has checked that each statement says what its name claims.\n\n"
+                 + stats_md + "\n## Table of results\n\n" + "\n".join(L) + "\n")
     print("front table: rows", len(rows), "| picks", n_picks, "| megatheorem rows", n_mega_rows, "| title rows",
           n_title_rows, "| KB", round(os.path.getsize(os.path.join(REPO, "README.table.md")) / 1e3, 1))
 
