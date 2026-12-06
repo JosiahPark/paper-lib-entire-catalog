@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Bauer–Fike eigenvalue perturbation theorem in every induced ℓᵖ norm",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumericalAnalysis/LinearAlgebra/EigenPerturbation/BauerFikeBrauerOstrowski.lean#L215"
+ },
+ {
+  "title": "Fox–Parker aliasing theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumericalAnalysis/Approximation/ChebyshevAliasing/FoxParker.lean#L403"
+ },
+ {
+  "title": "Babuška–Aziz Petrov–Galerkin Quasi-Optimality Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumericalAnalysis/FiniteElement/SaddlePoint/PetrovGalerkin.lean#L169"
+ }
+]

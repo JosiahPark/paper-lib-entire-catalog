@@ -1,0 +1,50 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AnisotropicLagrange,Anisotropic Lagrange,6,533,643,94,0,0,7314
+Approximation,Approximation,331,13218,16657,2163,1,0,306702
+BoundaryElement,Boundary Element,33,1602,1939,291,0,0,29809
+CaputoDifference,Caputo Difference,6,179,203,20,0,0,3886
+ChangCooper,Chang Cooper,1,79,94,10,0,0,1425
+CircularConvolution,Circular Convolution,1,99,107,27,0,0,1169
+Collocation,Collocation,10,464,548,82,0,0,10365
+CompactFiniteDifference,Compact Finite Difference,4,145,171,23,0,0,2995
+DeepOperator,Deep Operator,8,213,298,58,0,0,7203
+DiscontinuousGalerkin,Discontinuous Galerkin,24,1100,1297,226,0,0,23631
+DomainDecomposition,Domain Decomposition,4,367,462,98,0,0,5658
+FastFourier,Fast Fourier,9,567,624,126,0,0,8723
+FiniteDifference,Finite Difference,118,6322,7431,1004,0,0,109839
+FiniteElement,Finite Element,256,11497,14334,2580,1,4,256446
+FiniteVolume,Finite Volume,81,3697,4348,662,0,0,73853
+FloatingPoint,Floating Point,36,1855,2105,254,0,0,27975
+HybridHighOrder,Hybrid High Order,10,502,632,133,0,0,10256
+Interpolation,Interpolation,50,2713,3264,396,0,0,48658
+IntervalArithmetic,Interval Arithmetic,28,2102,2264,464,0,0,24057
+InverseProblem,Inverse Problem,7,346,464,55,0,0,8173
+LinearAlgebra,Linear Algebra,363,17073,20231,2651,0,0,344177
+MedianFilter,Median Filter,1,58,62,4,0,0,946
+ModelReduction,Model Reduction,59,2983,3434,467,0,0,55829
+Multigrid,Multigrid,8,385,504,78,0,0,9259
+NeuralNetwork,Neural Network,127,6344,7480,1827,0,0,113843
+NonlinearEquations,Nonlinear Equations,12,401,504,77,0,0,11810
+NumericalDifferentiation,Numerical Differentiation,6,372,424,49,0,0,5874
+OptimalRecovery,Optimal Recovery,9,401,501,63,0,0,9208
+PeetreKFunctional,Peetre K Functional,8,146,288,44,0,0,7046
+PolyhedralFEM,Polyhedral FEM,7,113,158,21,0,0,6635
+PseudoinverseConditioning,Pseudoinverse Conditioning,1,27,32,2,0,0,792
+Quadrature,Quadrature,99,4456,5742,694,0,0,97970
+QuasiMonteCarlo,Quasi Monte Carlo,51,1784,2388,347,0,0,51767
+RandomizedNLA,Randomized NLA,7,153,294,8,0,0,7292
+RationalStability,Rational Stability,1,72,85,10,0,0,935
+RichardsonExtrapolation,Richardson Extrapolation,1,56,67,5,0,0,1160
+RootFinding,Root Finding,27,1195,1491,179,0,0,25451
+SaddlePoint,Saddle Point,17,881,1000,97,0,0,15496
+ScatteredData,Scattered Data,15,424,626,51,0,0,15315
+SemiLagrangian,Semi Lagrangian,13,860,967,148,0,0,14894
+SimplexSpline,Simplex Spline,11,460,615,117,0,0,10649
+SimplicialSobolev,Simplicial Sobolev,18,586,1019,194,0,0,21259
+Spectral,Spectral,15,538,685,113,0,0,13538
+SphericalDesign,Spherical Design,14,287,458,60,0,0,14385
+SummationByParts,Summation By Parts,24,1477,1702,302,0,0,25925
+TensorMethod,Tensor Method,9,264,365,113,0,0,9415
+TimeIntegration,Time Integration,254,12209,14449,2107,0,0,237260
+Transformer,Transformer,10,650,737,218,0,0,10405
+WeakGalerkin,Weak Galerkin,8,242,407,87,0,0,9868
