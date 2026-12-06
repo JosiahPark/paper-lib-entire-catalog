@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Erdős–Ko–Rado Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L513"
+ },
+ {
+  "title": "Erdős–Gallai path theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/ExtremalGraphTheory/BondySimonovits.lean#L113"
+ },
+ {
+  "title": "Szemerédi–Trotter Point–Line Incidence Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/PlanarIncidence/SzemerediTrotter.lean#L810"
+ }
+]

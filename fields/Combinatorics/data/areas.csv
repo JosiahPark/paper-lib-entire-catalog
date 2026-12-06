@@ -1,0 +1,193 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AbstractCubeComplex,Abstract Cube Complex,15,177,351,109,0,0,11773
+Additive,Additive,469,15661,20229,2044,1,2,432898
+AlternatingPerm,Alternating Perm,4,77,136,31,0,0,2488
+AlternatingSignMatrix,Alternating Sign Matrix,12,488,597,185,0,0,10847
+Analytic,Analytic,54,1341,2008,229,0,0,55663
+AssociationScheme,Association Scheme,42,2079,2536,364,0,0,44676
+BlockDesign,Block Design,72,3280,3891,647,0,9,64816
+BoardTiling,Board Tiling,17,658,888,189,0,0,13049
+BohrRank,Bohr Rank,9,200,288,70,0,0,7664
+BooleanFunction,Boolean Function,97,4213,5074,822,1,5,89727
+BoundedExpansion,Bounded Expansion,11,219,298,44,0,0,9113
+BoxPartition,Box Partition,1,56,77,29,0,0,1391
+CactusGraph,Cactus Graph,10,412,522,130,0,0,9022
+CatalanCongruence,Catalan Congruence,2,55,75,5,0,0,951
+Caterpillar,Caterpillar,7,200,257,31,0,0,4224
+CentralSet,Central Set,24,821,1000,149,0,0,18194
+Chessboard,Chessboard,11,729,829,129,0,0,9297
+ChipFiring,Chip Firing,16,790,920,161,0,0,13703
+ChordDiagram,Chord Diagram,9,291,402,137,0,0,7904
+CoarseWiring,Coarse Wiring,7,188,311,92,0,0,8068
+CompleteBell,Complete Bell,1,18,20,2,0,0,334
+Configuration,Configuration,45,1424,1974,394,0,0,43536
+ConvexGeometry,Convex Geometry,9,320,337,67,0,0,6377
+CoxeterPoset,Coxeter Poset,20,1007,1191,195,0,0,17514
+CubicGraph,Cubic Graph,3,139,256,46,0,0,3991
+CubicalComplex,Cubical Complex,15,692,768,128,0,0,10748
+DenseGraphLimits,Dense Graph Limits,34,1267,1752,231,0,0,36786
+Derangements,Derangements,28,1176,1458,227,0,0,25121
+Design,Design,63,2374,2894,409,2,15,52408
+DifferenceFamily,Difference Family,3,197,257,42,0,0,3752
+DifferenceSet,Difference Set,25,939,1235,157,0,0,24141
+DigitalTopology,Digital Topology,8,552,601,127,0,0,6812
+Digraph,Digraph,325,16944,19943,3313,0,2,293361
+Discrepancy,Discrepancy,37,1402,1766,207,0,0,34367
+DistanceRegular,Distance Regular,9,385,484,52,0,0,7289
+DistanceSpectrum,Distance Spectrum,26,1030,1276,132,0,0,22576
+Domination,Domination,67,3248,3690,392,0,0,53704
+DoubleSchubert,Double Schubert,10,575,700,125,0,0,8854
+DualEquivalence,Dual Equivalence,11,294,505,98,0,0,11783
+EdgeColoring,Edge Coloring,62,2887,3554,492,0,0,57455
+EdgeConnectivity,Edge Connectivity,10,399,468,36,0,0,9964
+ElectricalNetwork,Electrical Network,28,1260,1483,224,0,0,24890
+EnhancedHypercube,Enhanced Hypercube,4,138,169,13,0,0,3327
+Enumerative,Enumerative,460,19898,24683,3691,1,7,404779
+ErdosHajnal,Erdos Hajnal,5,226,274,35,0,0,4117
+EuclideanRamsey,Euclidean Ramsey,6,195,225,34,0,0,4671
+ExpanderRouting,Expander Routing,10,200,326,61,0,0,9297
+ExtremalGraphTheory,Extremal Graph Theory,238,5327,8289,1115,1,5,228854
+FailedZeroForcing,Failed Zero Forcing,7,347,392,44,0,0,5349
+FiniteFieldIncidence,Finite Field Incidence,17,464,670,103,0,0,16815
+FlagAlgebra,Flag Algebra,8,388,465,148,0,0,8322
+FlaggedWeyl,Flagged Weyl,4,242,279,40,0,0,3896
+FlowPolytope,Flow Polytope,8,317,409,127,0,0,9802
+FractionalColoring,Fractional Coloring,9,399,486,52,0,0,8043
+FrameworkGlobalRigidity,Framework Global Rigidity,58,1055,1534,204,0,3,60806
+GaleRyser,Gale Ryser,9,403,495,59,0,0,7506
+GeneralPosition,General Position,10,346,438,36,0,0,7548
+GirthRamseyTheory,Girth Ramsey Theory,11,265,316,40,0,0,5756
+Graph,Graph,57,2246,2735,519,0,0,48402
+GraphConvexity,Graph Convexity,13,746,857,119,0,0,11393
+GraphCurvature,Graph Curvature,9,493,606,119,0,0,8898
+GraphFactor,Graph Factor,34,1006,1334,170,0,0,29719
+GraphImmersion,Graph Immersion,7,432,497,74,0,0,6927
+GraphMinor,Graph Minor,298,7628,9694,1819,4,54,293210
+GraphPebbling,Graph Pebbling,9,394,447,40,0,0,7491
+Graphing,Graphing,8,286,363,60,0,0,7398
+Grid,Grid,88,4133,5338,1094,0,0,79315
+GrundyDomination,Grundy Domination,13,713,839,82,0,0,10792
+HadamardMatrix,Hadamard Matrix,15,901,1014,105,0,0,13636
+HalesJewett,Hales Jewett,3,166,182,40,0,0,3229
+Hall,Hall,10,350,386,32,0,0,5926
+HeffterArray,Heffter Array,11,470,672,120,0,0,9638
+HereditaryGraph,Hereditary Graph,29,1302,1615,304,0,3,25938
+Hypergraph,Hypergraph,286,11062,13766,2640,2,8,268809
+HypergraphMatching,Hypergraph Matching,15,205,419,132,0,0,16751
+HypergraphRegularity,Hypergraph Regularity,131,2185,3126,672,0,0,127800
+IPSet,IP Set,12,453,595,84,0,0,11171
+ImpartialGame,Impartial Game,23,893,1033,171,0,0,18188
+IncidenceWeightedHypergraph,Incidence Weighted Hypergraph,1,109,109,25,0,0,1357
+InfiniteMatching,Infinite Matching,7,159,242,42,1,4,4423
+InfiniteMatroid,Infinite Matroid,11,534,621,51,0,0,9198
+IntegerTiling,Integer Tiling,27,1228,1637,182,0,0,29358
+InternalPartition,Internal Partition,3,104,137,15,0,0,2275
+IntervalEdgeColoring,Interval Edge Coloring,13,345,501,61,0,0,10981
+KeyPolynomial,Key Polynomial,22,782,949,163,0,0,16982
+Krawtchouk,Krawtchouk,8,313,382,46,0,0,7353
+LabeledTree,Labeled Tree,15,482,670,148,0,0,15104
+LasonNullstellensatz,Lason Nullstellensatz,1,18,24,2,0,0,505
+LatinSquare,Latin Square,45,1947,2417,499,0,0,40145
+LatticePath,Lattice Path,37,1913,2581,524,0,0,38118
+LatticePolytope,Lattice Polytope,45,1771,2379,392,0,0,47118
+LegendrePair,Legendre Pair,8,598,673,80,0,0,7711
+LocalGraphTopology,Local Graph Topology,7,300,419,137,0,0,7245
+MatchingEnumeration,Matching Enumeration,15,455,698,85,0,0,15192
+MatrixTree,Matrix Tree,19,805,1008,224,0,0,18420
+Matroid,Matroid,183,7570,9447,1314,0,0,174578
+MatroidColoring,Matroid Coloring,7,302,404,53,0,0,7266
+MatroidHodge,Matroid Hodge,66,1775,2375,505,0,0,72350
+MatroidRelaxation,Matroid Relaxation,6,371,478,56,1,4,6587
+MenonDifferenceSet,Menon Difference Set,12,422,575,137,0,0,12771
+MinDegreeThreshold,Min Degree Threshold,13,489,607,93,0,0,11458
+MixedGraph,Mixed Graph,10,737,792,123,0,0,7966
+MixedMetricDimension,Mixed Metric Dimension,8,136,274,62,0,0,6818
+Network,Network,39,2014,2357,401,1,6,37212
+NoncommSymmetricFunction,Noncomm Symmetric Function,21,1004,1357,264,0,0,19741
+NowhereZeroFlow,Nowhere Zero Flow,12,443,601,113,0,0,12524
+ObliviousRouting,Oblivious Routing,8,420,510,118,0,0,9102
+Optimization,Optimization,14,606,777,168,0,0,14122
+OrderPolytope,Order Polytope,20,718,994,197,0,0,20095
+OrderedGraph,Ordered Graph,13,674,811,132,0,0,13139
+OrientedMatroid,Oriented Matroid,13,485,631,108,0,0,14179
+OrigamiFlatFold,Origami Flat Fold,10,460,591,115,0,0,9163
+OrthogonalArray,Orthogonal Array,7,416,467,52,0,0,5578
+Overpartition,Overpartition,8,419,532,71,0,0,6130
+ParkingFunction,Parking Function,20,784,1039,187,0,0,18149
+Partition,Partition,13,401,649,91,0,0,14457
+Permutation,Permutation,57,3176,3788,645,0,0,51511
+PermutationPattern,Permutation Pattern,53,3248,3779,675,0,0,47194
+PermutationTriple,Permutation Triple,10,502,565,60,0,0,7680
+PhylogeneticTree,Phylogenetic Tree,19,1330,1589,383,0,0,21330
+Plactic,Plactic,8,365,522,63,0,0,8882
+PlanarBinaryTree,Planar Binary Tree,12,872,1110,231,0,0,13184
+PlanarDistance,Planar Distance,6,223,260,21,1,3,5107
+PlanarExtremal,Planar Extremal,22,325,630,105,0,0,20228
+PlanarIncidence,Planar Incidence,25,626,1013,150,1,1,21332
+PlanarUnitDistanceDensity,Planar Unit Distance Density,3,136,186,28,1,4,2561
+PlanePartition,Plane Partition,8,189,463,80,0,0,10454
+PlanePermutation,Plane Permutation,2,129,141,20,0,0,1377
+PointPlaneIncidence,Point Plane Incidence,19,440,651,106,0,0,19565
+PolygonalComplex,Polygonal Complex,16,610,722,238,0,0,13772
+Polymatroid,Polymatroid,21,1309,1607,196,0,0,21542
+PolynomialMethod,Polynomial Method,11,342,457,62,0,0,12185
+PolynomialRank,Polynomial Rank,5,172,228,24,0,0,5803
+Polytope,Polytope,93,3339,4446,875,0,0,100158
+PositionalGame,Positional Game,19,790,1054,130,0,0,17987
+PowerDomination,Power Domination,11,467,535,70,0,0,10382
+QMatroid,Q Matroid,11,683,844,134,0,0,11988
+QtCatalan,Qt Catalan,4,152,198,60,1,4,3078
+QuantumWalk,Quantum Walk,7,469,552,68,0,0,8220
+Quiver,Quiver,37,1939,2338,569,0,0,34406
+RainbowConnection,Rainbow Connection,6,138,175,19,0,0,4884
+Ramsey,Ramsey,186,7070,8848,1327,3,7,167933
+RamseyTuran,Ramsey Turan,6,207,245,15,0,0,6438
+RandomBipartite,Random Bipartite,13,297,529,105,0,0,14898
+RandomHypergraph,Random Hypergraph,2,115,120,14,0,0,1865
+RecursiveTree,Recursive Tree,19,1059,1281,181,0,0,18076
+Regularity,Regularity,21,411,635,73,0,0,21677
+Reliability,Reliability,6,160,207,22,0,0,5220
+ReverseSidorenko,Reverse Sidorenko,8,86,139,20,0,0,7367
+RibbonGraph,Ribbon Graph,48,1784,2491,515,0,0,46175
+Rigidity,Rigidity,10,344,421,81,0,0,10272
+RigiditySymmetricFrameworks,Rigidity Symmetric Frameworks,17,787,857,165,0,0,11663
+Riordan,Riordan,13,911,1013,151,0,0,12642
+RiordanGroup,Riordan Group,7,507,530,92,0,0,5892
+RookPolynomial,Rook Polynomial,1,46,52,8,0,0,675
+Sandpile,Sandpile,9,589,699,201,0,0,11065
+SeagullPacking,Seagull Packing,1,38,42,6,0,0,863
+SeparationSystem,Separation System,9,742,772,150,0,0,6694
+SetFamily,Set Family,211,6967,9238,1124,0,0,191463
+SignCube,Sign Cube,1,62,66,5,0,0,881
+SignedGraph,Signed Graph,25,1758,2112,423,0,0,28396
+SignedMatroid,Signed Matroid,4,232,276,32,0,0,4019
+SignedPermutation,Signed Permutation,16,803,1078,147,0,0,14955
+SimpleGraph,Simple Graph,1690,62832,79729,12891,11,58,1517389
+SimplePolytope,Simple Polytope,11,651,738,103,0,0,11386
+SkewSpectrum,Skew Spectrum,10,451,514,64,0,0,9727
+SlidingPuzzle,Sliding Puzzle,11,545,637,67,0,0,8928
+SmallUnitDistance,Small Unit Distance,7,395,463,80,0,0,6880
+SpectralGraph,Spectral Graph,310,11703,14618,1828,0,0,295488
+StructuralDecomposition,Structural Decomposition,266,7166,9410,2052,8,85,259538
+SubmodularHypergraph,Submodular Hypergraph,12,374,446,86,0,0,12781
+SubsetSequencing,Subset Sequencing,2,98,114,18,0,0,2142
+SubtractionGame,Subtraction Game,3,126,135,11,0,0,1804
+SurfaceEmbedding,Surface Embedding,32,738,983,255,0,0,26652
+SymmetricFunction,Symmetric Function,142,5910,7981,1358,2,23,144923
+Tiling,Tiling,18,683,893,230,2,1,17816
+TopologicalIndex,Topological Index,47,2414,2808,223,0,0,38799
+TotalDomination,Total Domination,9,315,351,26,0,0,5585
+TravelGroupoid,Travel Groupoid,3,175,224,54,0,0,3042
+TreeSet,Tree Set,7,540,645,92,0,0,7153
+TrianglePacking,Triangle Packing,8,436,489,46,0,0,7636
+TypeBStirling,Type B Stirling,7,240,273,30,0,0,4740
+UnrootedPhylogeny,Unrooted Phylogeny,7,173,259,44,0,0,7595
+VertexSpan,Vertex Span,4,361,400,43,0,0,3997
+WeakAbelian,Weak Abelian,1,32,43,6,0,0,779
+WeightedGraph,Weighted Graph,40,2169,2570,329,0,0,38394
+WeightedMatching,Weighted Matching,7,140,316,110,0,0,6129
+WeightedSpectrum,Weighted Spectrum,7,400,419,62,0,0,6080
+WienerIndex,Wiener Index,10,161,201,40,0,0,8598
+WordRepresentable,Word Representable,9,299,402,40,0,0,8530
+Words,Words,167,8713,10695,1435,0,0,156096
+Young,Young,119,4933,6691,1298,0,0,112144

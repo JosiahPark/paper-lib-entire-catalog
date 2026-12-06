@@ -1,0 +1,99 @@
+# Enhanced Hypercube
+
+Area `PaperLib.Combinatorics.EnhancedHypercube` of DeepMind's PaperLib: 4 modules, 138 public theorems, 13 definitions.
+
+[← All areas](../RESULTS.md) · snapshot of [`google-deepmind/formal-papers`](https://github.com/google-deepmind/formal-papers) at [`91adefe`](https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886) · AI-generated formalizations — statements may diverge from the cited literature.
+
+| Module | Public theorems | Title |
+|---|---:|---|
+| `Basic` | 36 | Enhanced Hypercubes $Q_{n, k}$ |
+| `ExtraConnectivity` | 28 | General Extra Edge Connectivity and Biconnected Edge-Boundary Profiles |
+| `InitialSegment` | 48 | Binary Digit-Sum Prefix Identities and Initial Segments in Enhanced Hypercubes |
+| `Isoperimetry` | 26 | Edge Isoperimetry and $h$-Extra Edge-Connectivity of Enhanced Hypercubes |
+
+### Enhanced Hypercubes $Q_{n, k}$
+
+`PaperLib.Combinatorics.EnhancedHypercube.Basic` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/EnhancedHypercube/Basic.lean) · 36 public theorems · 7 definitions · 620 lines
+
+This module develops the $(n, k)$-enhanced hypercube $Q_{n, k}$ introduced by Tzeng and Wei (1991) on Boolean bitstrings `Fin n → Bool`, where index `r : Fin n` corresponds to bit $x_{r + 1}$ (the $2^r$ place, with `r = 0` as the least significant bit and `r = n - 1` as the most significant bit):
+
+1. **$k$-complementary flip and edges**: `SimpleGraph.kComplementaryFlip`, its involutivity, identification with `SimpleGraph.cubeAntipode` at `k = 1`, exact Hamming distance `n - k + 1`, non-adjacency in `SimpleGraph.hypercubeGraph n` for `1 ≤ k ≤ n - 1`, and the edge predicate `SimpleGraph.IsKComplementaryEdge`.
+2. **Enhanced hypercube graph**: `SimpleGraph.enhancedHypercubeGraph` ($Q_{n, k}$), decidable adjacency, the spanning subgraph inclusion `hypercubeGraph n ≤ enhancedHypercubeGraph n k`, and unconditional connectedness `SimpleGraph.connected_enhancedHypercubeGraph`.
+3. **Neighborhoods, degrees, regularity, and edge counts**: exact `neighborFinset` splitting, $(n + 1)$-regularity, and edge count `(n + 1) * 2 ^ (n - 1)` for `1 ≤ k ≤ n - 1`.
+4. **Structural isomorphisms and folded-hypercube automorphisms**: identification of `enhancedHypercubeGraph n 1` with `foldedCubeGraph (n + 1)`, the Cartesian box-product recursion `enhancedHypercubeGraph (n + 1) (k + 1) ≃g enhancedHypercubeGraph n k □` `hypercubeGraph 1`, coordinate-permutation automorphisms `SimpleGraph.foldedHypercubeCoordPermIso`, and the involutive automorphism `SimpleGraph.foldedHypercubeFlipLastAut` swapping complementary edges with last-coordinate flips on $Q_{d, 1}$.
+5. **Concrete witnesses**: regularity, edge-count, complementary-adjacency, and non-adjacency witnesses on $Q_{3, 2}$ and $Q_{4, 2}$.
+
+**Main declarations**
+
+- **Complementary flip and edges**: `SimpleGraph.kComplementaryFlip`, `SimpleGraph.kComplementaryFlip_def`, `SimpleGraph.kComplementaryFlip_apply`, `SimpleGraph.kComplementaryFlip_involutive`, `SimpleGraph.kComplementaryFlip_kComplementaryFlip`, `SimpleGraph.kComplementaryFlip_one_eq_cubeAntipode`, `SimpleGraph.hammingDist_kComplementaryFlip`, `SimpleGraph.kComplementaryFlip_ne`, `SimpleGraph.not_adj_hypercubeGraph_kComplementaryFlip`, `SimpleGraph.IsKComplementaryEdge`, `SimpleGraph.isKComplementaryEdge_def`, `SimpleGraph.isKComplementaryEdge_iff`, `SimpleGraph.isKComplementaryEdge_symm`, `SimpleGraph.isKComplementaryEdge_irrefl`, `SimpleGraph.instDecidableRelIsKComplementaryEdge`, `SimpleGraph.not_adj_hypercubeGraph_and_isKComplementaryEdge`.
+- **Graph, spanning inclusion, and connectedness**: `SimpleGraph.enhancedHypercubeGraph`, `SimpleGraph.enhancedHypercubeGraph_def`, `SimpleGraph.enhancedHypercubeGraph_adj`, `SimpleGraph.instDecidableRelEnhancedHypercubeGraphAdj`, `SimpleGraph.hypercubeGraph_le_enhancedHypercubeGraph`, `SimpleGraph.connected_enhancedHypercubeGraph`.
+- **Degrees, regularity, and edge count**: `SimpleGraph.neighborFinset_enhancedHypercubeGraph`, `SimpleGraph.degree_enhancedHypercubeGraph`, `SimpleGraph.isRegularOfDegree_enhancedHypercubeGraph`, `SimpleGraph.card_edgeFinset_enhancedHypercubeGraph`.
+- **Isomorphisms and folded-hypercube automorphisms**: `SimpleGraph.enhancedHypercubeGraphOneIsoFoldedCubeGraph`, `SimpleGraph.enhancedHypercubeGraphSuccIsoBoxProd`, `SimpleGraph.foldedHypercubeCoordPermIso`, `SimpleGraph.foldedHypercubeFlipLastAut`, `SimpleGraph.foldedHypercubeFlipLastAut_involutive`, `SimpleGraph.foldedHypercubeFlipLastAut_kComplementaryFlip`, `SimpleGraph.foldedHypercubeFlipLastAut_update_last`.
+- **Concrete witnesses**: `SimpleGraph.isRegularOfDegree_enhancedHypercubeGraph_three_two`, `SimpleGraph.card_edgeFinset_enhancedHypercubeGraph_four_two`, `SimpleGraph.adj_enhancedHypercubeGraph_four_two_complementary_witness`, `SimpleGraph.not_adj_enhancedHypercubeGraph_four_two_witness`.
+
+**Sources**: [Hammack, Imrich & Klavžar 2011](https://doi.org/10.1201/b10959), *Handbook of Product Graphs*; [Godsil & Royle 2001](https://doi.org/10.1007/978-1-4613-0163-9), *Algebraic Graph Theory*; [Bollobás 1998](https://doi.org/10.1007/978-1-4612-0619-4), *Modern Graph Theory*; [Zhu, Xu, Hou & Xu 2006](https://doi.org/10.1016/j.ins.2006.11.003), *On reliability of the folded hypercubes*; [Yang, Chang, Pai & Chan 2014](https://doi.org/10.1109/tpds.2014.2367498), *Parallel Construction of Independent Spanning Trees on Enhanced Hypercubes*; [Djoković 1973](https://doi.org/10.1016/0095-8956(73)90010-5), *Distance-preserving subgraphs of hypercubes*; [Sabir, Mamut & Vumar 2019](https://doi.org/10.1016/j.tcs.2019.09.035), *The extra connectivity of the enhanced hypercubes*
+
+
+### General Extra Edge Connectivity and Biconnected Edge-Boundary Profiles
+
+`PaperLib.Combinatorics.EnhancedHypercube.ExtraConnectivity` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/EnhancedHypercube/ExtraConnectivity.lean) · 28 public theorems · 4 definitions · 667 lines
+
+Flags: 2 formalization caveats
+
+This module develops general finite-graph theory extending `SimpleGraph.internalEdgeFinset`, `SimpleGraph.cutEdgeFinset`, `SimpleGraph.minEdgeBoundaryCard`, `SimpleGraph.IsExtraEdgeCut`, and `SimpleGraph.extraEdgeConnectivity` from `PaperLib.Combinatorics.SimpleGraph.HammingIsoperimetry`: (1) the maximum doubled internal edge count `SimpleGraph.maxTwoMulInternalEdges` on `m`-element subsets and its exact identity `minEdgeBoundaryCard m = d * m - maxTwoMulInternalEdges m` on `d`-regular graphs; (2) biconnected vertex subsets `SimpleGraph.IsBiconnectedSubset`, their minimum edge-boundary profile `SimpleGraph.biconnectedMinEdgeBoundaryCard`, and the optimality predicate `SimpleGraph.IsExtraEdgeOptimal`; (3) general structural theorems for extra edge cuts on finite graphs: monotonicity in `h`, vanishing/impossibility when `Fintype.card V < 2 * h`, exact two-component characterization of minimum `h`-extra edge cuts, and the exact minimization formula `G.extraEdgeConnectivity h = ⨅ m ∈ Icc h (card V / 2), G.biconnectedMinEdgeBoundaryCard m`, illustrated by concrete positive and negative witnesses on `⊤ : SimpleGraph (Fin 4)`.
+
+**Main declarations**
+
+- `SimpleGraph.maxTwoMulInternalEdges`, `SimpleGraph.maxTwoMulInternalEdges_def`, `SimpleGraph.two_mul_card_internalEdgeFinset_le_maxTwoMulInternalEdges`, `SimpleGraph.exists_card_eq_and_two_mul_card_internalEdgeFinset_eq_max`, `SimpleGraph.maxTwoMulInternalEdges_zero`, `SimpleGraph.maxTwoMulInternalEdges_one`, `SimpleGraph.IsRegularOfDegree.maxTwoMulInternalEdges_le_mul`, `SimpleGraph.IsRegularOfDegree.minEdgeBoundaryCard_eq_mul_sub_maxTwoMulInternalEdges`.
+- `SimpleGraph.IsBiconnectedSubset`, `SimpleGraph.isBiconnectedSubset_def`, `SimpleGraph.isBiconnectedSubset_iff`, `SimpleGraph.isBiconnectedSubset_compl`, `SimpleGraph.IsBiconnectedSubset.mono`.
+- `SimpleGraph.biconnectedMinEdgeBoundaryCard`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_def`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_le_card_edgeBoundaryFinset`, `SimpleGraph.minEdgeBoundaryCard_le_biconnectedMinEdgeBoundaryCard`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_sub_card`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_eq_minEdgeBoundaryCard_of_exists`.
+- `SimpleGraph.IsExtraEdgeOptimal`, `SimpleGraph.isExtraEdgeOptimal_def`, `SimpleGraph.isExtraEdgeOptimal_iff`.
+- `SimpleGraph.extraEdgeConnectivity_mono`, `SimpleGraph.not_isExtraEdgeCut_of_two_mul_gt`, `SimpleGraph.extraEdgeConnectivity_eq_top_of_two_mul_gt`, `SimpleGraph.card_connectedComponent_deleteEdges_eq_two_of_min_isExtraEdgeCut`, `SimpleGraph.exists_biconnected_eq_of_min_isExtraEdgeCut`, `SimpleGraph.extraEdgeConnectivity_eq_iInf_biconnectedMinEdgeBoundaryCard`.
+
+**Sources**: [Bollobás 1998](https://doi.org/10.1007/978-1-4612-0619-4), *Modern Graph Theory*; [Diestel 2017](https://doi.org/10.1007/978-3-662-53622-3), *Graph Theory*; [Chartrand, Lesniak & Zhang 2015](https://doi.org/10.1201/b19731), *Graphs & Digraphs*; [Chang, Tsai & Hsieh 2013](https://doi.org/10.1109/tc.2013.10), *On 3-Extra Connectivity and 3-Extra Edge Connectivity of Folded Hypercubes*; [Zhu, Xu, Hou & Xu 2006](https://doi.org/10.1016/j.ins.2006.11.003), *On reliability of the folded hypercubes*; [Sabir, Mamut & Vumar 2019](https://doi.org/10.1016/j.tcs.2019.09.035), *The extra connectivity of the enhanced hypercubes*; [Mohar 1989](https://doi.org/10.1016/0095-8956(89)90029-4), *Isoperimetric numbers of graphs*
+
+
+### Binary Digit-Sum Prefix Identities and Initial Segments in Enhanced Hypercubes
+
+`PaperLib.Combinatorics.EnhancedHypercube.InitialSegment` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/EnhancedHypercube/InitialSegment.lean) · 48 public theorems · 1 definitions · 912 lines
+
+Flags: 1 formalization caveat
+
+This module develops the arithmetic infrastructure and initial-segment analysis underlying edge isoperimetry and extra edge-connectivity on $(n, k)$-enhanced hypercubes $Q_{n, k}$:
+
+1. **Binary digit-sum prefix sum $S_2(m)$ (`Nat.digitSumPrefix 2 m`)**: identification with `∑ j ∈ Finset.range m, j.popcount`, binary parity recurrences, dyadic evaluation `2 * digitSumPrefix 2 (2 ^ t) = t * 2 ^ t`, carry-free split identity when `2 ^ t ∣ m₁` and `m₂ ≤ 2 ^ t`, complement duality across `[0, 2 ^ d]`, exact binary-expansion formula for sums of distinct powers of `2`, and superadditivity `digitSumPrefix 2 a + digitSumPrefix 2 b + a ≤ digitSumPrefix 2 (a + b)` for `a ≤ b`.
+2. **Periodic complementary-edge counter $c_p(m)$ (`Nat.compEdgeCount p m`)**: basic evaluations, piecewise specializations for `p = 2 ^ d` and the four dyadic intervals of `p = 2 ^ (n - 1)`, the linear bound `2 * compEdgeCount p m ≤ m`, monotonicity, quasi-periodicity, one-step recurrence, and superadditivity `compEdgeCount p a + compEdgeCount p b ≤ compEdgeCount p (a + b)` for even `p ≥ 2` (with an odd-period counterexample showing sharpness of `Even p`).
+3. **Biconnectedness and internal edge counts of `PaperLib.Subcube.initialBinFinset m n`**: connectedness of induced subgraphs of `hypercubeGraph n` on `PaperLib.Subcube.initialBinFinset m n` (`1 ≤ m`) and its complement (`m < 2 ^ n`), biconnectedness in `hypercubeGraph n` and `enhancedHypercubeGraph n k` for `1 ≤ m < 2 ^ n` (with boundary counterexamples at `m = 0` and `m = 2 ^ n`), binary decoding of `kComplementaryFlip`, and exact internal edge counts in `hypercubeGraph n` and `enhancedHypercubeGraph n k`, together with concrete witnesses on $Q_{4, 2}$ at $m = 4, 6, 8$.
+
+**Main declarations**
+
+- **Binary digit-sum prefix identities**: `Nat.digitSumPrefix_two_eq_sum_popcount`, `Nat.digitSumPrefix_two_succ`, `Nat.digitSumPrefix_two_mul_two`, `Nat.digitSumPrefix_two_mul_two_add_one`, `Nat.digitSumPrefix_two_mul_two_add_one_eq_add`, `Nat.digitSumPrefix_two_pow_succ`, `Nat.two_mul_digitSumPrefix_two_pow`, `Nat.digitSumPrefix_two_add_of_dvd`, `Nat.digitSumPrefix_two_two_pow_add`, `Nat.two_mul_digitSumPrefix_two_add_mul_two_pow`, `Nat.popcount_sum_two_pow`, `Nat.popcount_sum_two_pow_of_strictAnti`, `Nat.two_mul_digitSumPrefix_two_sum_pow`, `Nat.two_mul_digitSumPrefix_two_sum_pow_succ`, `Nat.digitSumPrefix_two_superadditive`, `Nat.two_mul_digitSumPrefix_two_superadditive`.
+- **Complementary-edge counter**: `Nat.compEdgeCount`, `Nat.compEdgeCount_def`, `Nat.compEdgeCount_zero_right`, `Nat.compEdgeCount_of_lt`, `Nat.compEdgeCount_eq_zero_of_le_div_two`, `Nat.compEdgeCount_of_le`, `Nat.compEdgeCount_two_pow_of_le`, `Nat.compEdgeCount_two_pow_eq_zero`, `Nat.compEdgeCount_add_self`, `Nat.compEdgeCount_add_mul_self`, `Nat.compEdgeCount_succ`, `Nat.compEdgeCount_mono`, `Nat.two_mul_compEdgeCount_le`, `Nat.two_mul_compEdgeCount_two_pow_le`, `Nat.compEdgeCount_superadditive`, `Nat.compEdgeCount_two_pow_sub_one_eq_zero`, `Nat.compEdgeCount_two_pow_sub_one_of_le`, `Nat.compEdgeCount_two_pow_sub_one_eq_two_pow`, `Nat.compEdgeCount_two_pow_sub_one_eq_sub`, `Nat.compEdgeCount_two_pow_sub_one`, `Nat.exists_not_compEdgeCount_superadditive_odd`.
+- **Initial segments in hypercubes and enhanced hypercubes**: `SimpleGraph.connected_induce_hypercubeGraph_initialBinFinset`, `SimpleGraph.connected_induce_hypercubeGraph_compl_initialBinFinset`, `SimpleGraph.isBiconnectedSubset_hypercubeGraph_initialBinFinset`, `SimpleGraph.isBiconnectedSubset_enhancedHypercubeGraph_initialBinFinset`, `SimpleGraph.card_internalEdgeFinset_hypercubeGraph_initialBinFinset`, `SimpleGraph.ofBoolVec_kComplementaryFlip`, `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_initialBinFinset`.
+- **Concrete witnesses and boundary sharpness**: `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_four_two_four`, `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_four_two_six`, `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_four_two_eight`, `SimpleGraph.not_isBiconnectedSubset_enhancedHypercubeGraph_initialBinFinset_zero`, `SimpleGraph.not_isBiconnectedSubset_enhancedHypercubeGraph_initialBinFinset_two_pow`.
+
+**Sources**: [Bollobás 1998](https://doi.org/10.1007/978-1-4612-0619-4), *Modern Graph Theory*; [Hammack, Imrich & Klavžar 2011](https://doi.org/10.1201/b10959), *Handbook of Product Graphs*; [Lovász 2007](https://doi.org/10.1090/chel/361), *Combinatorial Problems and Exercises*; [Harper 1964](https://doi.org/10.1137/0112012), *Optimal Assignments of Numbers to Vertices*; [Harper 1966](https://doi.org/10.1016/s0021-9800(66)80059-5), *Optimal numberings and isoperimetric problems on graphs*; [Chang, Tsai & Hsieh 2013](https://doi.org/10.1109/tc.2013.10), *On 3-Extra Connectivity and 3-Extra Edge Connectivity of Folded Hypercubes*
+
+
+### Edge Isoperimetry and $h$-Extra Edge-Connectivity of Enhanced Hypercubes
+
+`PaperLib.Combinatorics.EnhancedHypercube.Isoperimetry` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/EnhancedHypercube/Isoperimetry.lean) · 26 public theorems · 1 definitions · 1,128 lines
+
+This module proves the edge-isoperimetric theorems and exact $h$-extra edge-connectivity formulas for hypercubes $Q_n$, folded hypercubes $Q_{d, 1}$, and general $(n, k)$-enhanced hypercubes $Q_{n, k}$ ($1 \le k \le n - 1$):
+
+1. **Hypercube edge isoperimetry, profiles, and superadditivity**: `SimpleGraph.card_internalEdgeFinset_hypercubeGraph_le`, exact profiles `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph`, `SimpleGraph.minEdgeBoundaryCard_hypercubeGraph`, and `SimpleGraph.biconnectedMinEdgeBoundaryCard_hypercubeGraph`, binary-expansion evaluation `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_sum_pow`, and superadditivity `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_superadditive`.
+2. **Folded hypercube edge isoperimetry ($Q_{d, 1}$)**: `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_one_le`, proved by induction on $d \ge 2$ via complement duality, matching decomposition into the $d$ coordinate matchings and the antipodal matching, matching-transitive automorphisms of $Q_{d, 1}$, and slicing into union/intersection subsets $A_0 \cup A_1$ and $A_0 \cap A_1$.
+3. **Enhanced hypercube edge isoperimetry and exact profiles ($Q_{n, k}$)**: `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_le` (by induction on $k \ge 1$ via `enhancedHypercubeGraphSuccIsoBoxProd`), together with exact formulas for `maxTwoMulInternalEdges`, `minEdgeBoundaryCard`, and `biconnectedMinEdgeBoundaryCard`.
+4. **Dyadic linear upper bounds and $h$-extra edge-connectivity**: `SimpleGraph.two_mul_digitSumPrefix_two_le_mul`, strict inequality `SimpleGraph.two_mul_digitSumPrefix_two_lt_mul`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_le_mul`, `SimpleGraph.maxTwoMulInternalEdges_enhancedHypercubeGraph_le_succ_mul`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph_ne_top`, half-cube evaluations at $m = 2^{n - 1}$, and concrete witnesses on $Q_{4, 2}$ and $Q_{3, 1}$.
+
+**Main declarations**
+
+- **Hypercube isoperimetry and profiles**: `SimpleGraph.card_internalEdgeFinset_hypercubeGraph_le`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_eq_initialBinFinset`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_sum_pow`, `SimpleGraph.minEdgeBoundaryCard_hypercubeGraph`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_hypercubeGraph`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_hypercubeGraph_eq_sub_maxTwoMulInternalEdges`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_superadditive`.
+- **Folded hypercube edge isoperimetry**: `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_one_le`.
+- **Enhanced hypercube edge isoperimetry and profiles**: `SimpleGraph.card_internalEdgeFinset_enhancedHypercubeGraph_le`, `SimpleGraph.maxTwoMulInternalEdges_enhancedHypercubeGraph`, `SimpleGraph.maxTwoMulInternalEdges_enhancedHypercubeGraph_eq_initialBinFinset`, `SimpleGraph.minEdgeBoundaryCard_enhancedHypercubeGraph`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_enhancedHypercubeGraph`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_enhancedHypercubeGraph_eq_sub_maxTwoMulInternalEdges`.
+- **Dyadic linear bounds and $h$-extra edge-connectivity**: `SimpleGraph.two_mul_digitSumPrefix_two_le_mul`, `SimpleGraph.two_mul_digitSumPrefix_two_lt_mul`, `SimpleGraph.maxTwoMulInternalEdges_hypercubeGraph_le_mul`, `SimpleGraph.maxTwoMulInternalEdges_enhancedHypercubeGraph_le_succ_mul`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph_eq_iInf_biconnectedMinEdgeBoundaryCard`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph_ne_top`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_enhancedHypercubeGraph_one_half`, `SimpleGraph.biconnectedMinEdgeBoundaryCard_enhancedHypercubeGraph_half`.
+- **Concrete witnesses**: `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph_four_two_four`, `SimpleGraph.extraEdgeConnectivity_enhancedHypercubeGraph_three_one_four`.
+
+**Sources**: [Bollobás 1998](https://doi.org/10.1007/978-1-4612-0619-4), *Modern Graph Theory*; [Hammack, Imrich & Klavžar 2011](https://doi.org/10.1201/b10959), *Handbook of Product Graphs*; [Brouwer, Cohen & Neumaier 1989](https://doi.org/10.1007/978-3-642-74341-2), *Distance-Regular Graphs*; [Harper 1964](https://doi.org/10.1137/0112012), *Optimal Assignments of Numbers to Vertices*; [Harper 1966](https://doi.org/10.1016/s0021-9800(66)80059-5), *Optimal numberings and isoperimetric problems on graphs*; [Chang, Tsai & Hsieh 2013](https://doi.org/10.1109/tc.2013.10), *On 3-Extra Connectivity and 3-Extra Edge Connectivity of Folded Hypercubes*; [Sabir, Mamut & Vumar 2019](https://doi.org/10.1016/j.tcs.2019.09.035), *The extra connectivity of the enhanced hypercubes*
+
+
