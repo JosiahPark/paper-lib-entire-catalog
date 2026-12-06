@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Grothendieck–Pietsch nuclearity theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Condensed/Nuclear/TraceClassNuclearFrechet/KotheNuclearFrechet.lean#L1092"
+ },
+ {
+  "title": "Nöbeling–Specker duality theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Condensed/Solid/SolidNullSequenceTensor/SolidIntMeasures.lean#L869"
+ },
+ {
+  "title": "Filtered Cutoff Colimit & Pyknotic Stabilization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Condensed/Pyknotic/CutoffCardinalSiteChange/CutoffKanComparison.lean#L1329"
+ }
+]

@@ -1,0 +1,11 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AnalyticRing,Analytic Ring,3,91,132,80,0,0,3930
+CondensedAb,Condensed Ab,5,305,347,119,0,0,6180
+CondensedRing,Condensed Ring,2,59,72,89,0,0,2838
+CondensedSet,Condensed Set,4,212,268,75,0,0,5076
+LightCondensed,Light Condensed,4,205,248,124,0,0,4476
+Liquid,Liquid,5,388,453,87,0,0,6407
+Nuclear,Nuclear,4,314,372,61,0,0,5279
+Profinite,Profinite,2,96,106,26,0,0,2258
+Pyknotic,Pyknotic,4,188,252,222,0,0,5390
+Solid,Solid,12,277,497,256,0,0,11970
