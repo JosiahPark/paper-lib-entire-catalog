@@ -1,0 +1,136 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AdicCompletion,Adic Completion,14,685,816,154,0,0,13284
+Adjoin,Adjoin,5,239,262,45,0,0,3529
+AdjoinRoot,Adjoin Root,7,300,328,45,0,0,4883
+Affinoid,Affinoid,9,247,272,64,0,0,5717
+AlgebraTower,Algebra Tower,4,132,198,28,0,0,3905
+Almost,Almost,11,380,418,49,0,0,7460
+ArtinWedderburn,Artin Wedderburn,4,105,153,27,0,0,4052
+Artinian,Artinian,26,1135,1276,118,0,0,23252
+Azumaya,Azumaya,2,103,114,32,0,0,1982
+Bezout,Bezout,6,190,237,21,0,0,4737
+BigCohenMacaulay,Big Cohen Macaulay,35,717,939,183,0,0,35100
+CleanRing,Clean Ring,4,128,145,29,0,0,3533
+CohenMacaulay,Cohen Macaulay,36,928,1282,291,0,0,27432
+Coherent,Coherent,5,162,202,18,0,0,4575
+CompleteIntersection,Complete Intersection,6,196,307,91,0,0,6607
+CoreInverse,Core Inverse,7,309,333,37,0,0,4644
+CyclicCohomology,Cyclic Cohomology,17,667,830,271,0,0,14939
+Dagger,Dagger,16,509,610,147,0,0,10163
+DedekindDomain,Dedekind Domain,18,818,886,102,0,0,12825
+DeltaRing,Delta Ring,5,334,347,72,0,0,4630
+Depth,Depth,8,331,387,48,0,0,6772
+Derivation,Derivation,53,2720,3163,436,0,0,48757
+DerivedMorita,Derived Morita,26,566,757,298,0,18,24459
+DifferenceRing,Difference Ring,10,575,685,87,1,0,9841
+DifferentialOperator,Differential Operator,5,181,193,29,0,0,3115
+DiscreteValuationRing,Discrete Valuation Ring,19,768,861,138,0,0,14229
+Discriminant,Discriminant,2,47,59,5,0,0,1378
+DividedPowerAlgebra,Divided Power Algebra,7,298,399,97,0,0,6531
+DivisionRing,Division Ring,7,157,217,13,0,0,5670
+Etale,Etale,11,614,689,128,0,0,10799
+EtaleOrder,Etale Order,11,315,382,67,0,0,9245
+EuclideanDomain,Euclidean Domain,10,258,285,22,0,0,5869
+FilteredAlgebra,Filtered Algebra,20,780,979,285,0,0,22152
+Filtration,Filtration,16,889,1095,214,0,0,17137
+FinitisticDimension,Finitistic Dimension,20,254,513,86,0,0,19830
+FittingIdeal,Fitting Ideal,5,113,143,2,0,0,4295
+Flat,Flat,17,597,667,100,0,0,13933
+FormalGroup,Formal Group,16,797,862,127,0,0,11739
+Frobenius,Frobenius,32,1031,1317,197,0,0,30471
+FrobeniusSplitting,Frobenius Splitting,7,318,362,52,0,0,5704
+GeneralizedInverse,Generalized Inverse,14,1127,1247,97,0,0,13240
+Gorenstein,Gorenstein,21,718,813,143,0,0,16205
+GradedAlgebra,Graded Algebra,49,1756,2133,458,0,0,47664
+GradedResolution,Graded Resolution,49,1665,2292,483,0,0,52676
+Groebner,Groebner,80,3321,4068,638,0,0,73424
+HabiroRing,Habiro Ring,16,740,819,109,0,0,13622
+HahnSeries,Hahn Series,11,563,679,123,0,0,11914
+HarrisonCenter,Harrison Center,7,181,214,36,0,0,5181
+Henselian,Henselian,18,404,533,86,0,0,14275
+Henselization,Henselization,8,165,226,29,0,0,4887
+HilbertBurch,Hilbert Burch,1,61,71,8,0,0,999
+HochschildCohomology,Hochschild Cohomology,12,413,518,139,0,0,9183
+Homological,Homological,42,1044,1606,457,0,0,38945
+Huber,Huber,12,502,548,106,0,0,9291
+HurwitzSeries,Hurwitz Series,1,98,98,17,0,0,921
+Ideal,Ideal,62,3032,3500,472,0,0,54624
+Idempotents,Idempotents,26,1280,1454,183,0,0,22789
+Injective,Injective,16,437,555,159,0,0,12660
+IntegralClosure,Integral Closure,20,543,705,94,0,0,19293
+IntegralOrder,Integral Order,10,271,373,43,0,0,10515
+Invariant,Invariant,14,579,666,102,0,0,11797
+Iwasawa,Iwasawa,10,471,530,61,0,0,9073
+Jacobian,Jacobian,12,416,486,59,0,0,9145
+Jacobson,Jacobson,18,935,1038,104,0,0,15695
+Kaehler,Kaehler,12,638,720,199,0,0,12048
+KoszulComplex,Koszul Complex,10,307,399,94,0,0,8555
+Krull,Krull,3,116,155,25,0,0,2442
+KrullDimension,Krull Dimension,13,579,655,62,0,0,10562
+KrullSchmidt,Krull Schmidt,8,191,274,18,0,0,7603
+LaurentSeries,Laurent Series,44,2238,2853,444,1,1,44617
+LocalCohomology,Local Cohomology,8,293,410,142,0,0,8824
+LocalRing,Local Ring,27,1006,1246,213,0,0,25844
+Localization,Localization,39,1690,1780,405,0,0,30730
+LocallyFiniteDerivation,Locally Finite Derivation,8,144,204,33,0,0,7140
+MatlisDuality,Matlis Duality,7,297,327,54,0,0,5267
+MatrixFactorization,Matrix Factorization,13,454,501,93,1,1,6941
+MatrixRing,Matrix Ring,12,458,584,129,0,0,12640
+Maximal,Maximal,3,117,150,15,0,0,3030
+Morita,Morita,14,525,620,186,1,12,10458
+MultiplicativeIdeal,Multiplicative Ideal,10,411,492,54,0,0,9443
+MvFormalGroup,Mv Formal Group,9,249,337,68,0,0,8745
+MvPolynomial,Multivariate Polynomial,136,4497,5902,801,1,4,133831
+MvPowerSeries,Mv Power Series,21,1066,1291,184,0,0,21447
+Nilpotent,Nilpotent,13,601,662,83,0,0,8620
+Noetherian,Noetherian,15,869,932,162,0,0,13950
+NonUnitalSubring,Non Unital Subring,10,665,737,105,0,0,9955
+Noncommutative,Noncommutative,67,2656,3191,622,0,0,58034
+NoncommutativeGeometry,Noncommutative Geometry,10,695,781,186,0,0,10145
+Norm,Norm,5,230,259,33,0,0,4444
+NovikovModule,Novikov Module,8,360,378,56,0,0,5414
+NovikovSeries,Novikov Series,7,289,315,46,0,0,5887
+Nullstellensatz,Nullstellensatz,10,380,429,41,0,0,7864
+OreLocalization,Ore Localization,39,1942,2159,405,0,0,32221
+Perfectoid,Perfectoid,21,453,627,155,0,0,19017
+Poisson,Poisson,22,676,791,165,0,0,12783
+Polynomial,Polynomial,31,1091,1316,115,0,0,23457
+PolynomialIdentity,Polynomial Identity,12,303,551,83,0,0,14465
+PolynomialLaw,Polynomial Law,6,271,298,34,0,0,4012
+PowerSeries,Power Series,80,3864,4478,537,1,8,73785
+PrimeSpectrum,Prime Spectrum,10,521,596,85,0,0,8822
+PrincipalIdealDomain,Principal Ideal Domain,5,196,264,46,0,0,5787
+Projective,Projective,4,117,143,33,0,0,3853
+Pruefer,Pruefer,2,48,100,0,0,0,2676
+PseudoRank,Pseudo Rank,1,50,50,8,0,0,711
+QuasiFrobenius,Quasi Frobenius,10,534,588,48,0,0,9612
+ReesAlgebra,Rees Algebra,18,839,1022,232,0,0,16042
+Regular,Regular,8,218,271,37,0,0,5735
+RegularLocalRing,Regular Local Ring,21,458,582,50,0,0,15064
+RingHom,Ring Hom,5,332,357,25,0,0,4365
+RootsOfUnity,Roots Of Unity,8,224,302,24,0,0,7298
+RotaBaxter,Rota Baxter,16,1348,1444,255,0,0,14177
+SegreSubalgebra,Segre Subalgebra,4,157,166,17,0,0,2304
+Semisimple,Semisimple,6,310,361,77,0,0,6665
+SimpleModule,Simple Module,6,187,192,8,0,0,2900
+SimpleRing,Simple Ring,19,629,769,131,0,0,16398
+Smooth,Smooth,13,559,624,168,0,0,9874
+SortableIdeal,Sortable Ideal,13,268,339,55,0,0,6406
+Spectrum,Spectrum,12,592,651,100,0,0,9096
+StanleyDepth,Stanley Depth,15,423,500,93,0,0,10801
+StanleyReisner,Stanley Reisner,36,1307,1726,251,0,0,36453
+Submodule,Submodule,14,587,628,44,0,0,9040
+Subring,Subring,6,200,231,32,0,0,6623
+Support,Support,8,358,389,45,0,0,5411
+Syntomic,Syntomic,13,217,273,42,0,0,6856
+TensorProduct,Tensor Product,8,475,520,81,0,0,7731
+Trace,Trace,7,252,271,45,0,0,5800
+TwoSidedIdeal,Two Sided Ideal,13,571,638,89,0,0,10341
+UniformlySInjective,Uniformly S Injective,4,191,197,22,0,0,2731
+UnimodularRow,Unimodular Row,10,386,424,46,0,0,7808
+UniqueFactorizationDomain,Unique Factorization Domain,11,503,590,58,0,0,9281
+Unit,Unit,3,139,157,19,0,0,3065
+Valuation,Valuation,55,2427,2919,393,0,0,52886
+WeylAlgebra,Weyl Algebra,27,1466,1851,365,0,0,29594
+WittVector,Witt Vector,20,1046,1294,300,0,0,20466
+WordSeries,Word Series,10,617,795,123,0,0,9772

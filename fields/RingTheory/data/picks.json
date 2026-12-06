@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Chevalley–Shephard–Todd theorem in characteristic zero",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/Invariant/ReflectionInvariants.lean#L612"
+ },
+ {
+  "title": "Eagon–Northcott perfection theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/CohenMacaulay/EagonNorthcott/Theorem.lean#L785"
+ },
+ {
+  "title": "Drazin's double-commutant theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/GeneralizedInverse/Drazin.lean#L194"
+ }
+]
