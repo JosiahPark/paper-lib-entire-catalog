@@ -1,0 +1,35 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+ChannelCapacity,Channel Capacity,115,3687,5111,933,0,0,116877
+ChannelCoding,Channel Coding,14,504,628,121,0,0,13473
+Coding,Coding,671,26045,32489,5245,0,0,634208
+ConstacyclicQMDS,Constacyclic QMDS,7,235,237,48,0,0,5704
+Cryptography,Cryptography,18,645,743,151,0,0,15950
+DifferentialPrivacy,Differential Privacy,62,2123,2628,250,0,0,56227
+Divergence,Divergence,35,1260,1549,140,0,0,29355
+EntanglementAssistedCode,Entanglement Assisted Code,8,215,246,37,0,0,7206
+Entropy,Entropy,183,6733,8589,962,0,0,168513
+Extractor,Extractor,4,146,193,18,0,0,3612
+FDivergence,F Divergence,16,418,582,41,0,0,13087
+FeedbackChannel,Feedback Channel,2,63,78,18,0,0,1130
+FeedbackCoding,Feedback Coding,9,283,410,105,0,0,8454
+FisherInformation,Fisher Information,61,1984,2604,371,0,0,55933
+GaussianChannel,Gaussian Channel,1,58,62,5,0,0,851
+GeneralizedHammingWeight,Generalized Hamming Weight,9,299,367,40,0,0,8672
+IndexCoding,Index Coding,7,359,385,64,0,0,5679
+KullbackLeibler,Kullback Leibler,140,3572,4983,415,0,0,116882
+ListDecodableDeletionCode,List Decodable Deletion Code,19,244,462,87,0,0,18331
+LocallyRepairableCode,Locally Repairable Code,11,255,293,54,0,0,9475
+MimoCapacity,Mimo Capacity,12,308,438,54,0,0,11728
+MutualInformation,Mutual Information,22,991,1216,143,0,0,21374
+NetworkInformation,Network Information,13,442,557,132,0,0,12946
+Quantum,Quantum,44,1620,2092,367,1,0,43306
+QuantumChannel,Quantum Channel,38,2061,2435,389,0,0,40740
+QuantumCode,Quantum Code,11,790,885,139,0,0,10327
+QuantumEntropy,Quantum Entropy,52,1827,2501,282,0,0,49622
+RateDistortion,Rate Distortion,85,2370,3233,503,0,0,81222
+Renyi,Renyi,52,1408,1913,175,0,0,43823
+RenyiCapacity,Renyi Capacity,7,153,220,15,0,0,6403
+SourceCoding,Source Coding,25,909,1305,251,0,0,25903
+UnitaryDesign,Unitary Design,22,678,1062,163,0,0,18899
+VajdaPinsker,Vajda Pinsker,3,96,164,15,0,0,2905
+VectorQuantization,Vector Quantization,9,270,343,31,0,0,9456

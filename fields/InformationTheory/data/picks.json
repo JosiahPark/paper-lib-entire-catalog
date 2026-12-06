@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Kasami–Lin–Peterson theorem (1968)",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/InformationTheory/Coding/ReedMullerDistance.lean#L803"
+ },
+ {
+  "title": "Delsarte's duality theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/InformationTheory/Coding/RankMetricCode/Basic.lean#L985"
+ },
+ {
+  "title": "Graham–Sloane existence theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/InformationTheory/Coding/GrahamSloane.lean#L239"
+ }
+]

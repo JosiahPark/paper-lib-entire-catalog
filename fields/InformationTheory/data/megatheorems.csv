@@ -1,0 +1,2 @@
+declaration,title,module,sources,source_url
+randomPurificationChannel,Random Purification Channel Theorem,PaperLib.InformationTheory.Quantum.RandomPurification,"Pelecanos, Spilecki, Tang & Wright 2025; Tang, Wright & Zhandry 2025; Girardi, Mele & Lami 2025",https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/InformationTheory/Quantum/RandomPurification.lean
