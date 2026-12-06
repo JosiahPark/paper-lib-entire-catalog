@@ -1,0 +1,51 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AInfinity,A Infinity,12,368,490,105,0,0,10112
+Abelian,Abelian,43,1878,2102,555,0,0,36644
+Accessible,Accessible,13,593,672,238,0,0,12304
+Adjunction,Adjunction,15,742,772,269,0,0,12473
+Bicategory,Bicategory,19,979,1078,522,0,0,18535
+CategoricalLogic,Categorical Logic,26,1115,1293,576,0,0,26578
+Closed,Closed,8,459,499,104,0,0,8197
+Collage,Collage,1,22,29,46,0,0,1027
+DG,DG,14,515,590,172,0,0,10712
+Dagger,Dagger,14,644,685,248,0,0,11193
+Enriched,Enriched,26,1407,1479,523,0,0,24088
+Equivalence,Equivalence,2,129,136,25,0,0,1837
+Exact,Exact,34,2358,2567,498,0,0,35152
+Extriangulated,Extriangulated,8,443,471,73,0,0,6670
+FiberedCategory,Fibered Category,30,1414,1720,569,0,0,29777
+FinitelyPresentedFunctor,Finitely Presented Functor,10,228,256,94,0,0,5193
+Functor,Functor,51,2834,2953,950,0,0,40606
+FusionCategory,Fusion Category,17,445,599,179,0,0,17976
+Galois,Galois,10,423,449,91,1,2,8627
+Garside,Garside,8,599,715,206,0,0,9977
+Groupoid,Groupoid,25,2035,2110,492,0,0,23589
+HigherCategory,Higher Category,13,612,665,233,0,0,11088
+HigherDimensional,Higher Dimensional,21,696,986,424,0,0,17810
+HigherToposAlgebra,Higher Topos Algebra,85,1224,2517,957,0,0,89824
+Idempotents,Idempotents,6,349,372,87,0,0,5638
+InfinityCategory,Infinity Category,8,244,319,68,0,0,6157
+KanExtension,Kan Extension,11,384,411,211,0,0,10358
+Limits,Limits,30,1452,1525,546,0,0,22933
+Linear,Linear,19,731,823,178,0,0,13422
+Localization,Localization,13,699,735,134,0,0,9339
+Logic,Logic,25,1070,1238,383,0,0,24348
+ModularTensorExtension,Modular Tensor Extension,133,4175,5477,1386,0,0,144223
+Monad,Monad,51,2215,2371,930,0,0,44258
+Monoidal,Monoidal,178,8077,9406,2872,1,3,169949
+MorphismProperty,Morphism Property,11,534,568,100,0,0,8106
+NoetherianForm,Noetherian Form,9,601,733,136,0,0,8038
+OmegaCategory,Omega Category,16,906,968,205,0,0,12136
+Operad,Operad,19,962,1109,373,0,0,19241
+PreTannakian,Pre Tannakian,7,203,266,85,0,0,6794
+Preadditive,Preadditive,9,606,661,145,0,0,8041
+Presentable,Presentable,21,624,758,316,0,0,18919
+ProtoExact,Proto Exact,10,423,456,156,0,0,8022
+RegularCategory,Regular Category,44,2323,2547,623,0,0,41447
+SemiAbelian,Semi Abelian,8,279,393,89,0,0,8648
+Semisimple,Semisimple,8,228,240,39,0,0,4263
+Sheaf,Sheaf,3,147,175,76,0,0,3488
+Sites,Sites,24,928,1004,324,0,0,19388
+Topos,Topos,3,216,233,58,0,0,3429
+Triangulated,Triangulated,41,1959,2153,579,0,0,38131
+Yoneda,Yoneda,6,259,303,94,0,0,5983

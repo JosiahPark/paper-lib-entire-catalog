@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Tambara–Yamagami Pentagon Coherence Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/CategoryTheory/Monoidal/TambaraYamagami.lean#L1238"
+ },
+ {
+  "title": "Bénabou–Roubaud Effective Descent Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/CategoryTheory/RegularCategory/EffectiveEpi/Descent.lean#L619"
+ },
+ {
+  "title": "Gabriel–Ulmer Duality Headline Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/CategoryTheory/Accessible/GabrielUlmerOrthogonal/GabrielUlmerDuality.lean#L1267"
+ }
+]
