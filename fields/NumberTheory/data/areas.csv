@@ -1,0 +1,185 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AbelianVariety,Abelian Variety,1,58,63,0,0,0,799
+Additive,Additive,61,2284,2979,378,0,0,53257
+Adele,Adele,7,209,258,50,0,0,6604
+Adeles,Adeles,6,234,242,38,0,0,5183
+AdelicAnalysis,Adelic Analysis,83,2461,2980,656,0,0,65504
+AdelicCurve,Adelic Curve,2,93,118,19,1,1,1819
+AdelicTheta,Adelic Theta,87,2865,3356,799,0,0,78081
+AlgebraicIntegers,Algebraic Integers,23,1123,1315,147,0,0,19346
+AlgebraicKTheory,Algebraic K Theory,18,1260,1388,713,0,0,24695
+AlmostPrime,Almost Prime,3,53,55,3,1,6,1121
+Analytic,Analytic,140,2639,4453,483,0,4,129125
+ArithmeticFunction,Arithmetic Function,184,5259,7329,656,6,18,156147
+ArithmeticGeometry,Arithmetic Geometry,12,555,635,113,0,0,10609
+ArithmeticHyperbolic,Arithmetic Hyperbolic,8,252,345,119,0,0,7579
+ArithmeticInterpretability,Arithmetic Interpretability,38,617,915,223,0,0,32577
+ArtinPrimitiveRoot,Artin Primitive Root,3,60,82,5,1,3,1478
+AsymptoticBasis,Asymptotic Basis,7,228,258,24,0,0,5332
+Automorphic,Automorphic,387,16703,20603,5812,1,7,452267
+AutomorphicForm,Automorphic Form,14,760,873,141,0,0,12537
+Beatty,Beatty,10,326,401,34,0,0,8015
+Bernoulli,Bernoulli,15,589,724,45,0,0,11798
+BernoulliPolynomial,Bernoulli Polynomial,34,1511,1748,152,0,0,25986
+BhargavaFactorial,Bhargava Factorial,12,186,294,34,0,0,7741
+BinaryForm,Binary Form,8,240,381,57,0,0,7992
+BinaryQuadraticForm,Binary Quadratic Form,15,492,566,77,0,0,10201
+BoundedPrimeGaps,Bounded Prime Gaps,15,259,365,47,1,16,8821
+BracketingCover,Bracketing Cover,11,635,741,73,0,0,10153
+CarmichaelNumber,Carmichael Number,5,140,171,15,1,2,3760
+CayleyHamiltonPseudorepGMA,Cayley Hamilton Pseudorep GMA,14,385,626,140,0,0,16401
+Chebotarev,Chebotarev,16,440,534,40,1,6,10794
+ChiralDeRham,Chiral De Rham,10,547,628,110,0,0,6892
+CircleMethod,Circle Method,8,134,237,26,0,0,7572
+ClassFieldHecke,Class Field Hecke,229,4162,6968,1214,0,6,246574
+ClassFieldTheory,Class Field Theory,30,1164,1404,262,0,0,30610
+ClassGroup,Class Group,4,206,225,12,0,1,3963
+ClassNumberOne,Class Number One,8,197,255,15,0,4,6388
+Collatz,Collatz,8,360,407,53,0,0,5997
+ColossallyAbundant,Colossally Abundant,5,229,322,29,0,0,5715
+CongruentPrimes,Congruent Primes,18,216,477,69,0,0,16577
+ContinuedFractions,Continued Fractions,38,1796,2373,290,0,0,37435
+CriticalLineMoments,Critical Line Moments,21,224,360,50,0,3,21454
+CrystallineGMASelmerFitting,Crystalline GMA Selmer Fitting,7,204,247,74,0,0,6464
+Cyclotomic,Cyclotomic,59,2847,3473,286,0,0,58881
+CyclotomicSouleNormDescent,Cyclotomic Soule Norm Descent,5,238,322,66,0,0,6241
+Denumerant,Denumerant,7,157,214,20,0,0,5781
+DifferingDegreeForms,Differing Degree Forms,2,52,58,8,0,0,1703
+Diophantine,Diophantine,152,5183,7364,968,7,71,143185
+DiophantineApproximation,Diophantine Approximation,296,7081,9827,1163,8,61,281325
+DirichletCharacter,Dirichlet Character,16,646,795,124,0,0,14600
+Discrepancy,Discrepancy,35,980,1576,197,0,0,35888
+Divisor,Divisor,28,981,1241,159,0,0,25930
+DrinfeldModular,Drinfeld Modular,11,471,559,142,0,0,12857
+EllipticCurve,Elliptic Curve,27,890,1084,127,1,16,23180
+EpsteinZeta,Epstein Zeta,23,721,1050,138,1,26,24286
+Equidistribution,Equidistribution,46,1446,2109,230,0,0,43329
+EtaleCohomology,Etale Cohomology,16,794,894,210,0,0,18772
+EulerBrick,Euler Brick,3,251,285,37,0,0,3075
+EulerProduct,Euler Product,14,459,600,43,0,0,11230
+EulerSystems,Euler Systems,69,1433,2051,634,0,0,65796
+ExplicitPrimeAbundancy,Explicit Prime Abundancy,126,1392,2947,689,1,24,116929
+ExplicitPrimeBounds,Explicit Prime Bounds,13,111,395,66,0,0,8905
+ExponentialEquation,Exponential Equation,14,264,490,60,1,11,12129
+ExponentialSum,Exponential Sum,98,1696,2829,258,1,1,90612
+FaltingsMordell,Faltings Mordell,9,385,461,51,0,26,8320
+Farey,Farey,17,876,995,75,0,0,15518
+FibonacciPerfectPower,Fibonacci Perfect Power,2,36,42,1,1,8,834
+FibonacciPolynomial,Fibonacci Polynomial,12,456,543,33,0,0,8625
+FlatExponentialSum,Flat Exponential Sum,11,245,451,99,0,0,13081
+FontaineTheory,Fontaine Theory,1,81,91,43,0,0,1431
+Frobenian,Frobenian,17,197,388,42,0,0,15552
+FunctionField,Function Field,62,2367,3186,425,0,0,66410
+GaloisCohomology,Galois Cohomology,10,459,516,92,0,0,8242
+GaloisDeformation,Galois Deformation,74,3119,3824,1464,3,7,88445
+GaloisRepresentation,Galois Representation,126,3528,4630,1354,0,0,139551
+GaloisRepresentations,Galois Representations,76,5842,6397,2072,0,0,96294
+GaloisWeilSelmer,Galois Weil Selmer,8,389,464,161,0,0,9256
+GaussSum,Gauss Sum,29,831,1086,88,0,0,21617
+GeometryOfNumbers,Geometry Of Numbers,45,1315,1795,237,0,0,40820
+GlobalBrauerAdmissibility,Global Brauer Admissibility,42,545,903,98,0,0,39779
+Harmonic,Harmonic,22,785,947,39,0,0,14615
+Hecke,Hecke,14,386,461,56,0,0,9750
+HeckeAnalytic,Hecke Analytic,131,2878,3905,492,0,0,115691
+Height,Height,24,803,1144,128,0,0,26636
+HermitianLattices,Hermitian Lattices,24,1458,1655,268,0,0,28287
+HidaOrdinaryKlingenCongruence,Hida Ordinary Klingen Congruence,4,194,226,64,0,0,4831
+HilbertSymbol,Hilbert Symbol,6,254,289,13,0,0,4786
+IdelicZeta,Idelic Zeta,77,2536,3389,687,0,0,77000
+IntegralLattice,Integral Lattice,29,743,1145,164,0,0,28775
+Iwasawa,Iwasawa,352,11805,15222,5359,0,0,400508
+IwasawaTateTwistFitting,Iwasawa Tate Twist Fitting,8,265,340,45,0,0,7430
+IwasawaTheory,Iwasawa Theory,15,808,961,287,0,0,17600
+Jacobsthal,Jacobsthal,8,91,401,226,0,0,7781
+JensenPolynomial,Jensen Polynomial,21,319,517,87,0,0,20690
+KTheory,K Theory,22,1152,1242,432,0,0,22619
+Kloosterman,Kloosterman,17,326,474,46,0,0,11716
+Korselt,Korselt,1,44,48,0,0,0,746
+KummerDedekind,Kummer Dedekind,4,99,129,24,0,0,4023
+LFunctions,L Functions,82,2183,3203,454,0,0,89265
+LSeries,L Series,202,3886,5906,546,5,52,185235
+Langlands,Langlands,9,298,384,66,0,0,9041
+LanglandsTrace,Langlands Trace,61,1951,2522,600,0,0,63733
+LegendreSymbol,Legendre Symbol,23,712,907,63,1,8,16021
+LehmerSequence,Lehmer Sequence,19,454,618,39,1,12,12903
+LocalField,Local Field,94,2956,4231,853,1,10,98276
+LucasLehmer,Lucas Lehmer,10,239,349,20,0,0,8202
+MahlerMeasure,Mahler Measure,17,334,548,36,0,0,17976
+ManinShokurovModularSymbols,Manin Shokurov Modular Symbols,7,257,483,126,0,0,9344
+Markoff,Markoff,2,101,112,8,0,0,1419
+Modular,Modular,12,785,959,141,0,0,11758
+ModularForms,Modular Forms,323,10102,14898,2382,3,64,336759
+ModularMaassL,Modular Maass L,7,289,336,110,0,6,7911
+ModularSymbols,Modular Symbols,15,1041,1266,97,0,0,20043
+ModularityLifting,Modularity Lifting,82,3408,3912,1017,7,55,85141
+MoebiusAsymptotics,Moebius Asymptotics,7,66,182,14,0,0,8113
+MordellTornheim,Mordell Tornheim,7,113,203,38,0,0,6454
+MulChar,Mul Char,8,364,456,53,0,0,7852
+MultipleZeta,Multiple Zeta,96,2511,3908,697,3,102,87692
+Multiplicative,Multiplicative,53,716,1205,145,1,1,57099
+Multiquadratic,Multiquadratic,15,308,403,29,0,0,8784
+NewtonPolygon,Newton Polygon,11,351,476,34,0,0,10042
+NonzeroSquares,Nonzero Squares,3,69,136,6,0,0,1729
+NormalNumber,Normal Number,7,305,391,29,0,0,7262
+NumberField,Number Field,73,1982,2658,481,1,1,66025
+NumericalSemigroup,Numerical Semigroup,34,1599,1956,233,0,0,33805
+PadicFourier,Padic Fourier,7,326,413,70,0,0,7719
+PadicHodge,Padic Hodge,15,1115,1211,257,0,0,15183
+PadicInterpolation,Padic Interpolation,7,254,347,45,0,0,7582
+PadicLanglandsDrinfeld,Padic Langlands Drinfeld,12,295,378,98,0,0,9256
+Padics,Padics,84,3473,4272,584,0,0,78413
+PartialDedekindZeta,Partial Dedekind Zeta,2,85,122,13,1,3,2367
+Pell,Pell,12,462,649,82,0,0,12952
+PerrinRiouSyntomicRegulator,Perrin Riou Syntomic Regulator,5,271,347,68,0,0,5338
+PisanoPeriod,Pisano Period,7,307,413,17,0,0,7886
+Polynomial,Polynomial,37,1102,1662,184,1,4,38688
+Pretentious,Pretentious,34,426,871,57,0,0,36132
+Prime,Prime,44,1200,1503,182,3,14,33312
+PrimeClusters,Prime Clusters,6,112,161,15,1,3,5649
+PrimeCounting,Prime Counting,13,269,455,49,0,4,12352
+Probabilistic,Probabilistic,11,405,609,48,0,0,11681
+PseudoCographsPolar,Pseudo Cographs Polar,6,301,350,47,0,0,4541
+Pseudoprime,Pseudoprime,16,483,655,98,0,0,12596
+QExpansion,Q Expansion,8,259,398,33,0,0,9010
+QSeries,Q Series,82,2566,4150,380,1,6,79219
+QuadraticForm,Quadratic Form,46,1325,1875,237,1,3,37768
+QuadraticForms,Quadratic Forms,1,86,88,54,0,0,1496
+QuadraticOrder,Quadratic Order,18,637,747,98,0,0,12921
+Ramification,Ramification,8,243,293,53,0,0,5548
+RamificationInertia,Ramification Inertia,1,27,30,1,0,0,522
+Real,Real,10,349,426,37,0,0,6273
+ReducibleGMARibetExtension,Reducible GMA Ribet Extension,14,240,379,124,0,0,13464
+RestrictedDigits,Restricted Digits,8,220,327,41,1,8,7295
+RiemannHypothesis,Riemann Hypothesis,23,521,663,50,0,0,16615
+RiemannZeta,Riemann Zeta,42,427,1010,136,1,1,44451
+RingOfIntegers,Ring Of Integers,3,198,221,34,0,0,3235
+RomanoffSumset,Romanoff Sumset,2,38,50,2,0,0,1791
+SchlesingerZudilin,Schlesinger Zudilin,3,187,224,57,0,0,3052
+SelbergClass,Selberg Class,13,539,681,89,0,0,13079
+SelbergDelange,Selberg Delange,16,384,629,52,0,0,15042
+SelbergZeta,Selberg Zeta,2,77,90,14,0,0,1576
+Selmer,Selmer,13,585,724,194,0,0,13651
+ShimuraVarieties,Shimura Varieties,14,1499,1570,231,0,0,17471
+ShimuraVariety,Shimura Variety,93,2726,3377,815,0,0,91020
+ShortIntervalDispersion,Short Interval Dispersion,7,66,159,21,0,0,7022
+SiegelShidlovsky,Siegel Shidlovsky,13,203,289,22,0,0,11345
+Sieve,Sieve,133,3344,4950,592,4,16,135131
+SieveMethods,Sieve Methods,12,986,1105,120,0,0,16380
+SmoothNumbers,Smooth Numbers,22,505,723,79,0,0,18715
+SouleEtaleChernMultiplicativity,Soule Etale Chern Multiplicativity,8,278,373,95,0,0,7676
+SteinhausMultiplicative,Steinhaus Multiplicative,16,167,333,27,1,4,12827
+SumTwoSquares,Sum Two Squares,11,230,354,34,0,0,10227
+Supercongruence,Supercongruence,10,477,512,41,0,0,8017
+Transcendental,Transcendental,75,2067,3017,360,0,10,71679
+TwoPowerCyclotomic,Two Power Cyclotomic,9,408,572,94,0,0,9564
+Unit,Unit,5,231,248,34,0,0,4550
+UnitEquation,Unit Equation,14,472,629,66,0,0,11785
+UnitaryShimura,Unitary Shimura,81,5082,5573,1159,0,0,91758
+UnitarySiegelSeriesUnfolding,Unitary Siegel Series Unfolding,13,299,505,110,0,0,14299
+VectorValuedModular,Vector Valued Modular,3,170,236,36,0,0,2913
+WhittakerShimuraKummerEisenstein,Whittaker Shimura Kummer Eisenstein,11,204,289,43,0,0,10878
+ZetaDerivativeMoments,Zeta Derivative Moments,6,102,165,16,0,0,5465
+ZetaMoments,Zeta Moments,11,87,217,25,0,0,10719
+ZetaValue,Zeta Value,12,291,593,107,0,0,13995
+ZetaZeroCorrelation,Zeta Zero Correlation,8,213,364,42,0,0,8862
+Zsqrtd,Zsqrtd,18,937,1136,150,0,0,14249

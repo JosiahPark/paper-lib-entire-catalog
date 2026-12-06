@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Pila–Wilkie (2006) Rational Point Counting Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/Transcendental/PilaWilkie/ReparameterizationCore.lean#L238"
+ },
+ {
+  "title": "Brauer–Siegel theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ClassFieldHecke/BrauerSiegel.lean#L526"
+ },
+ {
+  "title": "Near-Steinberg shifting theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ModularForms/GhostShiftingToolbox.lean#L746"
+ }
+]

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Plan: a reference catalog read like the back-of-book index of an analysis text. Titles and prose in a
+   scientific-publishing serif, controls in a plain sans, Lean identifiers in mono. One loud element: the
+   highlighter yellow that marks search hits and the selected entry. Layout: header, filter strip, list | detail. */
+:root{--bg:#EDF0F4;--surface:#FBFCFD;--ink:#121926;--muted:#566174;--line:#D0D7E1;--accent:#2343A6;--mark:#F7DB5E;--mark-ink:#121926;--warn:#9A4208;--warn-bg:#FBEEDF;--chip:#E2E7EE;
+  --display:"STIX Two Text","Times New Roman",serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F131A;--surface:#161C26;--ink:#E4E9F0;--muted:#97A3B4;--line:#2A3443;--accent:#9DB2FF;--mark:#7C6712;--mark-ink:#FFF6CF;--warn:#F2A766;--warn-bg:#2C2014;--chip:#222B38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F131A;--surface:#161C26;--ink:#E4E9F0;--muted:#97A3B4;--line:#2A3443;--accent:#9DB2FF;--mark:#7C6712;--mark-ink:#FFF6CF;--warn:#F2A766;--warn-bg:#2C2014;--chip:#222B38;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px 0;display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:10px 28px;align-items:end}
+.brand h1{font:600 24px/1.15 var(--display);margin:0;letter-spacing:-.005em;text-wrap:balance}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:13px;max-width:62ch}
+.search{display:flex;flex-direction:column;gap:4px;min-width:0}
+.search input{width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);font-size:16px}
+.search input::placeholder{color:var(--muted)}
+.search small{color:var(--muted);font-size:12px;min-height:18px}
+.views{grid-column:1/-1;display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px 7px;cursor:pointer;color:var(--muted);font-weight:500}
+.views button:hover{color:var(--ink)}
+.views button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--mark)}
+.views .n{font-variant-numeric:tabular-nums;font-weight:400;margin-left:5px;color:var(--muted)}
+.views .about{margin-left:auto}
+@media (max-width:760px){.top{grid-template-columns:1fr;padding:12px 16px 0}.views .about{margin-left:0}}
+</style>
+<header class="top">
+  <div class="brand">
+    <h1 id="h1">PaperLib Catalog</h1>
+    <p id="prov">An index of results in Google DeepMind's PaperLib, a Lean 4 library.</p>
+  </div>
+  <div class="search">
+    <label for="q" hidden>Search the catalog</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search titles, declaration names, authors: Riesz-Thorin, lpOfFinsupp, Hörmander">
+    <small id="ftstatus" aria-live="polite"></small>
+  </div>
+  <nav class="views" role="tablist" aria-label="Views">
+    <button role="tab" data-view="areas" aria-selected="true">Areas<span class="n" id="n-areas"></span></button>
+    <button role="tab" data-view="modules" aria-selected="false">Modules<span class="n" id="n-modules"></span></button>
+    <button role="tab" data-view="sources" aria-selected="false">Cited works<span class="n" id="n-sources"></span></button>
+    <button role="tab" data-view="megatheorems" aria-selected="false">Megatheorems<span class="n" id="n-megas"></span></button>
+    <button role="tab" data-view="about" aria-selected="false" class="about">About this catalog</button>
+  </nav>
+</header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+.filters select{padding:5px 8px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:100%}
+.filters label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+.filters .grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--mark);color:var(--mark-ink);border:0;border-radius:3px;padding:3px 8px;cursor:pointer;font-size:13px;max-width:100%}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){.filters{padding:9px 16px}}
+</style>
+<div class="filters" id="filters" hidden>
+  <select id="f-area" aria-label="Area"></select>
+  <select id="f-sub" aria-label="Sub-area" hidden></select>
+  <label title="Modules that state a literature theorem without proving it"><input type="checkbox" id="f-mg"> states a megatheorem</label>
+  <label title="Modules with results tagged as depending on a megatheorem"><input type="checkbox" id="f-mc"> depends on one</label>
+  <label title="Modules whose annotations note a divergence between the Lean definition and the textbook one"><input type="checkbox" id="f-cv"> has caveats</label>
+  <label title="Modules whose annotations link a declaration to a conjecture"><input type="checkbox" id="f-cj"> states a conjecture</label>
+  <button class="pill" id="f-work" hidden title="Remove this filter"><span id="f-work-t"></span> ✕</button>
+  <span class="grow"></span>
+  <label>Sort <select id="f-sort" aria-label="Sort"><option value="rel">Best match</option><option value="name">Module name</option><option value="size">Most theorems</option></select></label>
+</div>
+
+<style>
+.panes{flex:1;min-height:0;display:flex}
+.list{flex:1;min-width:0;overflow:auto;padding:14px 20px 40px;scroll-behavior:auto}
+.count{color:var(--muted);font-size:13.5px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.count button{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.empty{max-width:60ch;color:var(--muted);padding:24px 0}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:900px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-bottom:1px solid var(--line);padding:11px 12px 12px 12px;cursor:pointer}
+.row:hover{background:var(--surface)}
+.row[aria-current="true"]{background:var(--surface);border-left-color:var(--mark)}
+.row-title{display:block;font:600 17.5px/1.3 var(--display);text-wrap:balance}
+.row-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:3px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row-meta .mod{font-family:var(--mono);font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.row-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font:400 15px/1.45 var(--display);color:var(--ink);max-width:78ch}
+.tag{display:inline-block;background:var(--chip);border-radius:2px;padding:0 6px;font-size:12px;line-height:1.6;white-space:nowrap}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.katex{font-size:1em}
+.tex{font-family:var(--mono);font-size:.85em}
+.more{margin:14px 0;color:var(--muted);font-size:13px}
+
+/* Areas: a back-of-book index */
+.ix{columns:270px;column-gap:36px;max-width:1500px}
+.ix h2{font:600 20px/1 var(--display);margin:16px 0 4px;break-after:avoid;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ix h2:first-child{margin-top:0}
+.ix button{display:flex;align-items:baseline;gap:6px;width:100%;background:none;border:0;padding:2.5px 0;cursor:pointer;text-align:left;break-inside:avoid;font-size:14.5px}
+.ix button:hover .ix-name{text-decoration:underline}
+.ix-dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:16px;opacity:.6}
+.ix-n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.ix-name sup{color:var(--warn);font-weight:600;line-height:0}
+.ixbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{background:var(--surface);border:0;padding:4px 10px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Sources and megatheorems */
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:9px 12px;border-bottom:1px solid var(--line);max-width:900px}
+.src-cite{font:400 15.5px/1.4 var(--display)}
+.src-cite b{font-weight:600}
+.src-n{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src-link{font-size:12.5px;grid-column:1/-1;overflow-wrap:anywhere}
+.mg-name{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+
+/* About */
+.about-body{max-width:68ch;font:400 16px/1.55 var(--display)}
+.about-body h2{font:600 19px/1.25 var(--display);margin:22px 0 6px}
+.about-body h2:first-child{margin-top:0}
+.about-body p{margin:0 0 10px}
+.about-body dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 10px;font-family:var(--body);font-size:14.5px}
+.about-body dt{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.about-body dd{margin:0}
+@media (max-width:760px){.list{padding:12px 16px 40px}.src{grid-template-columns:1fr}}
+</style>
+<main class="panes">
+  <section class="list" id="list" tabindex="-1" aria-label="Results"></section>
+
+<style>
+.detail{width:min(47%,760px);min-width:380px;border-left:1px solid var(--line);background:var(--surface);overflow:auto;padding:16px 24px 48px}
+.d-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.d-head h2{font:600 23px/1.2 var(--display);margin:0;text-wrap:balance}
+.d-close{background:none;border:1px solid var(--line);border-radius:3px;padding:3px 9px;cursor:pointer;white-space:nowrap;font-size:13px}
+.d-mod{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 0}
+.d-mod code{font-size:13px;background:var(--bg);padding:3px 7px;border-radius:2px}
+.btn{background:var(--surface);border:1px solid var(--ink);border-radius:3px;padding:3px 9px;cursor:pointer;font-size:13px;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover{background:var(--bg)}
+.d-stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}
+.d-stats b{font-weight:600}
+.d-warn{background:var(--warn-bg);border-left:4px solid var(--warn);padding:9px 12px;margin:14px 0 0;font-size:14px}
+.d-warn strong{color:var(--warn)}
+.d-warn ul{margin:6px 0 0;padding-left:18px}
+.detail h3{font:600 15px/1.3 var(--body);margin:22px 0 6px}
+.detail h3 small{font-weight:400;color:var(--muted);margin-left:6px}
+.prose{font:400 16px/1.55 var(--display);max-width:70ch}
+.prose p{margin:0 0 9px}
+.prose ul,.prose ol{margin:0 0 9px;padding-left:22px}
+.prose li{margin:0 0 6px}
+.lit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;max-width:70ch}
+.lit li{font:400 15.5px/1.5 var(--display)}
+.lit .who{display:block;font:400 12.5px/1.4 var(--body);color:var(--muted);margin-top:1px}
+.refs{margin:0;padding-left:20px;max-width:70ch;font:400 15px/1.45 var(--display)}
+.refs li{margin:0 0 6px}
+.refs .role{font:400 12px var(--body);color:var(--muted)}
+.cav{margin:0;padding-left:20px;max-width:70ch;font-size:14px}
+.cav li{margin:0 0 6px}
+.deps{display:flex;flex-wrap:wrap;gap:5px 8px;font-family:var(--mono);font-size:12px}
+.deps button{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font:inherit;overflow-wrap:anywhere;text-align:left}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.cmd code{background:var(--bg);padding:4px 8px;border-radius:2px;font-size:12.5px}
+.loading{color:var(--muted);padding:12px 0}
+@media (max-width:1080px){.detail{position:fixed;inset:0;width:auto;min-width:0;border-left:0;z-index:5;padding:14px 16px 48px}}
+</style>
+  <aside class="detail" id="detail" hidden aria-label="Module details" tabindex="-1"></aside>
+</main>
+
+<script type="application/json" id="meta">{"totals":{"modules":6520,"areas":184,"thm_pub":204283,"thm_tot":274451,"defs":49910,"lines":6425342,"instances":6219,"mega":75,"megacor":715,"megacor_modules":111,"caveats":1443,"caveat_modules":888,"conj_modules":163,"works":3223,"lit_records":12817,"tauceti_modules":3063,"sha":"91adefe6461210c45db016e24d90cbff62062886","sha_date":"2026-12-05"},"areas":[["AbelianVariety","Abelian Variety",1,0,58,0,0,[["MontgomeryMordellWeilInterop",1]]],["Additive","Additive",61,1,2284,378,0,[["AdditionChain",3],["AdditiveBasis",2],["BalogSzemerediGowersRoth",1],["BinaryPartition",6],["CauchyDavenportMann",1],["ChungGraham",3],["CompleteSequence",6],["DigitWalk",1],["FibonacciPartition",5],["GAdic",1],["GeneralizedNumericalSemigroup",2],["GeneralizedZeckendorf",5],["IntegerComplexity",2],["KunzCone",4],["LucasRepresentation",3],["PetridisPlunneckeCauchy",1],["PolygonalNumber",6],["RogersRamanujan",3],["RuzsaCoveringBehrendKnes",1],["SubgroupSumset",2]]],["Adele","Adele",7,62,209,50,0,[["GlobalFourier",2],["IdelicZeta",2]]],["Adeles","Adeles",6,69,234,38,0,[["AdelicTheta",2],["IdelicZeta",1]]],["AdelicAnalysis","Adelic Analysis",83,75,2461,656,0,[["SecA_1_2",2],["SecA_1_5",3],["SecA_2_1",2],["SecA_2_2",3],["SecA_2_3P1",5],["SecA_2_3P2",3],["SecA_2_4",4],["SecA_3_1",8],["SecA_3_2",4],["SecA_3_3",5],["SecA_3_4",7],["SecA_4_1",3],["SecA_5_1",3],["SecA_5_2P1",7],["SecA_5_3",6],["SecA_5_4",4]]],["AdelicCurve","Adelic Curve",2,158,93,19,1,[]],["AdelicTheta","Adelic Theta",87,160,2865,799,0,[["Sec2_1_2",5],["Sec2_1_4",6],["Sec2_2_1",2],["Sec2_2_2",3],["Sec2_2_3",5],["Sec2_2_4P1",4],["Sec2_2_4P2",6],["Sec2_2_5",3],["Sec2_3",3],["Sec2_3_1",4],["Sec2_3_2",3],["Sec2_4",5],["Sec2_4_1",2],["Sec2_4_2",3],["Sec2_4_3",8]]],["AlgebraicIntegers","Algebraic Integers",23,247,1123,147,0,[["PisotExpansion",2]]],["AlgebraicKTheory","Algebraic K Theory",18,270,1260,713,0,[]],["AlmostPrime","Almost Prime",3,288,53,3,1,[]],["Analytic","Analytic",140,291,2639,483,0,[["ArithmeticSemigroup",3],["CenteredRadix",3],["CircleMethod",5],["DedekindAxiomA",4],["DifferingDegreeForms",6],["FareyArcs",3],["FermatQuotient",2],["GaussCircle",3],["LargeSieve",4],["LongResonator",3],["MoebiusDirichletSum",5],["PerronMellin",1],["PrimeSquareSum",2],["RomanoffSumset",11],["SelbergDelange",12],["SiegelWalfisz",2],["SquarefreeExpSum",3],["SquarefreeProgression",2],["SubsetDensity",3],["VinogradovMeanValue",2],["WeightedHilbert",3],["WeylSum",10]]],["ArithmeticFunction","Arithmetic Function",184,431,5259,656,6,[["AbundancyDensity",4],["BellSigmaInterop",1],["CohenRamanujan",4],["Collatz",3],["ColossallyAbundant",1],["DivisorPartition",9],["DucciSequence",2],["ErdosKac",3],["FriendlyNumbers",1],["IteratedUnits",2],["Kalmar",3],["Mertens",3],["MinkowskiNumber",2],["OddPerfect",3],["OddZumkeller",8],["PowerfulNumbers",7],["PracticalNumbers",2],["Quasiperfect",2],["SemiPrimitiveRoot",2]]],["ArithmeticGeometry","Arithmetic Geometry",12,615,555,113,0,[["AxKatz",3],["DynamicalBelyi",3]]],["ArithmeticHyperbolic","Arithmetic Hyperbolic",8,627,252,119,0,[]],["ArithmeticInterpretability","Arithmetic Interpretability",38,635,617,223,0,[]],["ArtinPrimitiveRoot","Artin Primitive Root",3,673,60,5,1,[]],["AsymptoticBasis","Asymptotic Basis",7,676,228,24,0,[]],["Automorphic","Automorphic",387,683,16703,5812,1,[["ArithmeticHyperbolic",1],["AsaiTensorFactorization",8],["AutomorphicForm",2],["BellaicheChenevier",3],["CongruenceIdeal",19],["DefiniteUnitaryBaseChange",2],["GindikinKarpelevichProduct",8],["GlobalBessel",6],["GodementJacquetZeta",4],["HeckeRingOperators",2],["HeckeTraceSubfield",2],["HyperbolicLattice",5],["IsobaricDecompositionUniqueness",2],["IsobaricMultiplicityOne",3],["IsobaricStrongMultiplicityOne",2],["JacquetShalikaBound",2],["KlingenParabolicConstantTerm",2],["MatrixPoisson",4],["MatrixPoissonSummation",3],["ModularSymbolManin",2],["PicardPelShimura",2],["RankinCauchyIdentity",1],["RankinCohen",3],["RankinSelberg",63],["RankinSelbergConvolution",4],["SL3Maass",1],["SauvageotPlancherel",8],["SchurWhittakerValue",6],["ShahidiEdgeNonvanishing",5],["SiegelThreefold",103],["SphericalSatake",4],["StandardNonvanishing",5],["SymplecticGsp4",11],["UnitarySiegelWeil",4],["UnitaryThreeEndoscopy",4],["UnramifiedUnitarySatake",9],["WaldspurgerToric",7],["WhittakerShalika",6]]],["AutomorphicForm","Automorphic Form",14,1070,760,141,0,[]],["Beatty","Beatty",10,1084,326,34,0,[]],["Bernoulli","Bernoulli",15,1094,589,45,0,[["Degenerate",2],["FrobeniusEuler",3],["Hyperharmonic",2],["QHyperharmonic",3]]],["BernoulliPolynomial","Bernoulli Polynomial",34,1109,1511,152,0,[]],["BhargavaFactorial","Bhargava Factorial",12,1143,186,34,0,[]],["BinaryForm","Binary Form",8,1155,240,57,0,[["ValueSet",3]]],["BinaryQuadraticForm","Binary Quadratic Form",15,1163,492,77,0,[["BhargavaCube",3],["Cornacchia",3],["OrderNorm",3]]],["BoundedPrimeGaps","Bounded Prime Gaps",15,1178,259,47,1,[]],["BracketingCover","Bracketing Cover",11,1193,635,73,0,[]],["CarmichaelNumber","Carmichael Number",5,1204,140,15,1,[]],["CayleyHamiltonPseudorepGMA","Cayley Hamilton Pseudorep GMA",14,1209,385,140,0,[]],["Chebotarev","Chebotarev",16,1223,440,40,1,[["Bauer",3],["Gassmann",3],["Polynomial",4]]],["ChiralDeRham","Chiral De Rham",10,1239,547,110,0,[["BetaGammaBc",3],["TopologicalSuperconformal",4]]],["CircleMethod","Circle Method",8,1249,134,26,0,[["RamanujanSingularSeries",1],["WaringGoldbach",7]]],["ClassFieldHecke","Class Field Hecke",229,1257,4162,1214,0,[["Chebotarev",19],["Grossencharacter",3],["HeckeAnalytic",45],["Linnik",5],["StarkLagarias",11]]],["ClassFieldTheory","Class Field Theory",30,1486,1164,262,0,[["GlobalBrauerAdmissibility",1],["GlobalHecke",3],["TateGaloisSymbol",12]]],["ClassGroup","Class Group",4,1516,206,12,0,[["BinaryQuadFormPicardInterop",1],["MinkowskiIdealBound",1],["RayModulusInterop",1]]],["ClassNumberOne","Class Number One",8,1520,197,15,0,[]],["Collatz","Collatz",8,1528,360,53,0,[]],["ColossallyAbundant","Colossally Abundant",5,1536,229,29,0,[]],["CongruentPrimes","Congruent Primes",18,1541,216,69,0,[]],["ContinuedFractions","Continued Fractions",38,1559,1796,290,0,[["BoundedPartialQuotients",6],["CalkinWilf",1],["ContinuedFractionDimension",5],["ConvergentTranscendence",1],["DiophantineConvergents",1],["GaussKuzminLevyKhinchin",3],["MinkowskiQuestionMark",3],["Padic",4],["QContinuedFraction",3],["SpecialLinearNat",2],["SternBrocot",4],["SternDiatomic",5]]],["CriticalLineMoments","Critical Line Moments",21,1597,224,50,0,[["MeanSquareZeta",7]]],["CrystallineGMASelmerFitting","Crystalline GMA Selmer Fitting",7,1618,204,74,0,[]],["Cyclotomic","Cyclotomic",59,1625,2847,286,0,[["Catalan",3],["Eisenstein",2],["KummerRegularPrime",2],["QCongruence",3]]],["CyclotomicSouleNormDescent","Cyclotomic Soule Norm Descent",5,1684,238,66,0,[]],["Denumerant","Denumerant",7,1689,157,20,0,[]],["DifferingDegreeForms","Differing Degree Forms",2,1696,52,8,0,[]],["Diophantine","Diophantine",152,1698,5183,968,7,[["BalancingSequence",2],["BerggrenTree",2],["BinaryForm",4],["CubicForm",3],["DiophantineTuple",8],["EgyptianFraction",1],["ErdosStraus",4],["KBonacci",5],["KGeneralizedFibonacci",5],["KStepFibonacci",2],["Markoff",4],["PalindromicDigits",6],["Rosenberger",2],["Shlapentokh",6],["TriangularMultiples",2]]],["DiophantineApproximation","Diophantine Approximation",296,1850,7081,1163,8,[["BakerDavenport",2],["BasePhi",5],["BestApproximation",4],["CantorRealBase",4],["CatalanConstant",3],["DisplacementVectors",3],["EgyptianGreedy",3],["GoldenRatioExpansion",5],["Inhomogeneous",7],["KaufmanMeasure",3],["LacunaryMatrix",2],["LinearForms",6],["LinearFormsCore",7],["LiouvilleResultantGap",2],["Metric",31],["NumberWall",5],["PowerSums",2],["ProjHilbertVeronese",3],["RationalBase",4],["SUnitApproximation",5],["SubspaceConsequences",4],["ThetaExpansion",5],["UnivoqueBase",7],["Vojta",4],["WirsingApproximation",3],["Zaremba",2]]],["DirichletCharacter","Dirichlet Character",16,2146,646,124,0,[["IsNestedPeriodicMatrix",1]]],["Discrepancy","Discrepancy",35,2162,980,197,0,[]],["Divisor","Divisor",28,2197,981,159,0,[["CompositeSequence",5],["DirichletHyperbolaShiu",3],["DirichletWirsingDivisorK",1],["NumericalSemigroup",7],["ProgressionLcm",2],["RamanujanSumDivisorBounds",1],["StrongDivisibility",2],["Supernatural",1],["UnitaryDivisorRegulatorInterop",1],["WeightedGcd",2]]],["DrinfeldModular","Drinfeld Modular",11,2225,471,142,0,[]],["EllipticCurve","Elliptic Curve",27,2236,890,127,1,[["CongruentNumber",2],["EllipticDivisibility",2],["EllipticDivisibilitySequence",4],["EllipticPointDenominators",6],["FaltingsMordell",5],["FormalGroupHondaInterop",1],["KodairaNeronReduction",1],["MinimalNeronCurve",2],["TorsionIntegralPoints",3],["WeilPairingHasseSupersing",1]]],["EpsteinZeta","Epstein Zeta",23,2263,721,138,1,[]],["Equidistribution","Equidistribution",46,2286,1446,230,0,[["Box",3],["Discrepancy",4],["Dispersion",4],["InhomPairCorrelation",2],["Prime",2],["SatoTate",3]]],["EtaleCohomology","Etale Cohomology",16,2332,794,210,0,[["IwasawaDescent",11],["SouleChernSurjectivity",1]]],["EulerBrick","Euler Brick",3,2348,251,37,0,[]],["EulerProduct","Euler Product",14,2351,459,43,0,[]],["EulerSystems","Euler Systems",69,2365,1433,634,0,[["Kato",61]]],["ExplicitPrimeAbundancy","Explicit Prime Abundancy",126,2434,1392,689,1,[]],["ExplicitPrimeBounds","Explicit Prime Bounds",13,2560,111,66,0,[]],["ExponentialEquation","Exponential Equation",14,2573,264,60,1,[["CatalanFoundation",6]]],["ExponentialSum","Exponential Sum",98,2587,1696,258,1,[["CharacterInterop",2],["FiniteFieldWeil",1],["FpSelbergIntegral",3],["Monomial",7],["TwoStepNilpotent",5],["WeilCharacterSum",3]]],["FaltingsMordell","Faltings Mordell",9,2685,385,51,0,[]],["Farey","Farey",17,2694,876,75,0,[]],["FibonacciPerfectPower","Fibonacci Perfect Power",2,2711,36,1,1,[]],["FibonacciPolynomial","Fibonacci Polynomial",12,2713,456,33,0,[]],["FlatExponentialSum","Flat Exponential Sum",11,2725,245,99,0,[]],["FontaineTheory","Fontaine Theory",1,2736,81,43,0,[]],["Frobenian","Frobenian",17,2737,197,42,0,[]],["FunctionField","Function Field",62,2754,2367,425,0,[["Cyclotomic",4],["Density",3],["HasseMinkowski",3],["PolynomialDirichlet",7]]],["GaloisCohomology","Galois Cohomology",10,2816,459,92,0,[]],["GaloisDeformation","Galois Deformation",74,2826,3119,1464,3,[["FontaineLaffaille",5],["ModularityLifting",1],["PseudocharReducibility",2],["ThornePatching",8]]],["GaloisRepresentation","Galois Representation",126,2900,3528,1354,0,[["FontaineTheory",3],["ModularNewform",98],["PolarizedRegularAlgebraic",14],["WeilDeligneRep",3]]],["GaloisRepresentations","Galois Representations",76,3026,5842,2072,0,[["AuxiliaryPrimeSystem",4],["BellaicheSignDichotomy",4],["DisconnectedPolarizedGroup",4],["DworkMonodromy",6],["KottwitzPointCount",4],["MoretBailly",6],["PatchedModuleFlatness",4],["PelShimura",3],["RamanujanWeightPurity",2],["RibetLevelLowering",12],["ShinSatakeCutout",6],["SplitPlaceCompatibility",3]]],["GaloisWeilSelmer","Galois Weil Selmer",8,3102,389,161,0,[]],["GaussSum","Gauss Sum",29,3110,831,88,0,[["JacobsthalSum",2],["WeightedGaussSum",3]]],["GeometryOfNumbers","Geometry Of Numbers",45,3139,1315,237,0,[["HermiteRankin",2],["PrimitiveCounting",2]]],["GlobalBrauerAdmissibility","Global Brauer Admissibility",42,3184,545,98,0,[["SchacherSonnProof",29]]],["Harmonic","Harmonic",22,3226,785,39,0,[]],["Hecke","Hecke",14,3248,386,56,0,[["LevelOnePeriodTauInterop",1]]],["HeckeAnalytic","Hecke Analytic",131,3262,2878,492,0,[["SecB_1",4],["SecB_1_1",4],["SecB_2_1P1",10],["SecB_2_1P2",2],["SecB_2_1P3",3],["SecB_3_1",2],["SecB_3_2",3],["SecB_4_1P1",4],["SecB_4_1P2",5],["SecB_4_1P3",3],["SecB_4_2",4],["SecB_4_3",5],["SecB_4_4P1",5],["SecB_4_4P2",5],["SecB_4_4P3",10],["SecB_5_1",3],["SecB_5_2P1",3],["SecB_5_2P2",2],["SecB_5_3",4],["SecB_6_1P1",7],["SecB_6_1P2",3],["SecB_6_1P3",4],["SecB_7_1P2",7],["SecB_7_2P1",4],["SecB_7_2P2",5]]],["Height","Height",24,3393,803,128,0,[]],["HermitianLattices","Hermitian Lattices",24,3417,1458,268,0,[]],["HidaOrdinaryKlingenCongruence","Hida Ordinary Klingen Congruence",4,3441,194,64,0,[]],["HilbertSymbol","Hilbert Symbol",6,3445,254,13,0,[]],["IdelicZeta","Idelic Zeta",77,3451,2536,687,0,[["Sec3_1_1",4],["Sec3_1_2",7],["Sec3_2_1",4],["Sec3_2_2",8],["Sec3_3_1P2",5],["Sec3_3_1P3",13],["Sec3_3_2P1",11],["Sec3_3_2P2",4],["Sec3_4_1",5],["Sec3_4_2P1",8],["Sec3_4_2P2",4]]],["IntegralLattice","Integral Lattice",29,3528,743,164,0,[["LatticeCovering",4],["LatticePointDiscrepancy",10],["RationalMatrixLattice",3],["ReedSolomonLattice",2],["TorsionIntegralPoints",1]]],["Iwasawa","Iwasawa",352,3557,11805,5359,0,[["AbelianMuZero",1],["AbelianTwistBound",2],["BeilinsonZeta",2],["BorelRationalVanish",1],["BorelRegulator",3],["BorelRegulatorVolume",2],["BrauerReciprocityLaw",3],["CoatesSinnottK2",2],["CongruenceIdeal",8],["ContinuousGaloisSymbol",5],["DigitMuVanishing",8],["DistinguishedQuotientOrder",2],["EtaleDim",13],["EtalePoitouTate",3],["EtaleSelmer",4],["GaloisWeilSelmer",1],["GreenbergControl",5],["HomologyStabilityRank",1],["InverseLimitChern",3],["Involution",4],["JannsenContinuousTateMilnor",12],["KaroubiEtaleChern",2],["KatoCohortAssembly",8],["KatoImageLgc",2],["KatoPeriodMatch",1],["KatoSelmer",8],["KatoSyntomic",10],["KolyvaginCohomologySystem",4],["KummerEtaleBockstein",2],["MatsumotoSteinberg",1],["OddPrimeEtaleTwist",3],["PAdicMeasureInterp",2],["PlusShaGrowth",2],["PoitouTateEtaleGreenbergDuality",3],["ProjBundle",1],["QuillenChernSurjection",2],["QuillenPlusHurewicz",1],["RubinEulerSystem",2],["Selmer",2],["SiegelBivarEuler",1],["SiegelHarmonicForms",2],["SimplicialHomotopyK",1],["SinnottMeasure",8],["SouleChern",4],["SouleChernMap",10],["SouleChernStability",3],["SouleChernSurjectivity",3],["SouleChernTower",86],["SouleGaloisReduction",1],["SouleTwistSurj",1],["SouleVoronoiNerve",4],["SouleVoronoiTower",2],["SteinbergSaitoClosure",1],["StickelbergerSoule",2],["SuslinTorsionRigidity",1],["TameKernelFinite",8],["TameKernelSequence",5],["TateChernBijection",2],["TateSpectralSouleCokernel",3],["TateTwistCohomology",13],["VeluSmoothCover",1],["VoronoiCellTorsion",3],["WagonerPadicK",2],["WeylTorusEquidistribution",4]]],["IwasawaTateTwistFitting","Iwasawa Tate Twist Fitting",8,3909,265,45,0,[]],["IwasawaTheory","Iwasawa Theory",15,3917,808,287,0,[["ClassnumberMatch",1],["CongruenceLattice",1],["KatoZeta",7]]],["Jacobsthal","Jacobsthal",8,3932,91,226,0,[]],["JensenPolynomial","Jensen Polynomial",21,3940,319,87,0,[]],["KTheory","K Theory",22,3961,1152,432,0,[["HilbertNormSymbol",4],["MooreReciprocityKernel",3],["QuillenFiniteGeneration",7],["SolomonTitsBuilding",8]]],["Kloosterman","Kloosterman",17,3983,326,46,0,[["LaurentStepanov",3],["WeilBound",4]]],["Korselt","Korselt",1,4000,44,0,0,[]],["KummerDedekind","Kummer Dedekind",4,4001,99,24,0,[["InessentialDivisorOre",3],["RamifiedSuppArtinInterop",1]]],["LFunctions","L Functions",82,4005,2183,454,0,[["BurgessPrimeBound",4],["MultiplicativeShiftSum",4],["SiegelZeroPrimes",2]]],["LSeries","L Series",202,4087,3886,546,5,[["BarnesZeta",2],["Beurling",4],["BombieriZeroDensity",2],["CriticalLineZeros",6],["DirichletBeta",3],["DirichletEta",5],["HurwitzIdentities",3],["KlingenSiegel",5],["LambertSeries",4],["ModularInterop",1],["PrimeZeta",5],["RealZeta",3],["RiemannXi",3],["SelbergZeta",11],["ShintaniCone",4],["Stieltjes",2],["SubringZeta",15],["ZetaMeanSquare",2],["ZetaShortInterval",16]]],["Langlands","Langlands",9,4289,298,66,0,[["CasselmanShalikaWhittaker",2],["GLnTamagawaSatakeInterop",1],["LanglandsTrace",1],["NewformConductorInterop",1],["SatakeIsomorphismGLn",4]]],["LanglandsTrace","Langlands Trace",61,4298,1951,600,0,[["AdelicParabolic",3],["DeligneBound",38],["KloostermanZeta",3]]],["LegendreSymbol","Legendre Symbol",23,4359,712,63,1,[]],["LehmerSequence","Lehmer Sequence",19,4382,454,39,1,[]],["LocalField","Local Field",94,4401,2956,853,1,[["ArtinHilbertSymbolInterop",1],["FarguesFontaine",1],["FarguesSlopeFiltration",1],["HerbrandWeightInterop",1],["LubinTateColemanSeries",17],["MessingCrystal",2],["OrdinaryBarsottiTateSlope",19],["PrimeCyclotomic",2],["SenHodgeTate",2]]],["LucasLehmer","Lucas Lehmer",10,4495,239,20,0,[]],["MahlerMeasure","Mahler Measure",17,4505,334,36,0,[["DubickasSeparation",3],["SmythNonreciprocalDobrow",4]]],["ManinShokurovModularSymbols","Manin Shokurov Modular Symbols",7,4522,257,126,0,[]],["Markoff","Markoff",2,4529,101,8,0,[]],["Modular","Modular",12,4531,785,141,0,[]],["ModularForms","Modular Forms",323,4543,10102,2382,3,[["AppellLerch",3],["BeilinsonSiegelCupElement",26],["BeilinsonZeta",1],["Congruence",9],["CrossStackInterop",1],["DedekindEtaMultiplier",3],["DimensionTrace",3],["EisensteinZeros",5],["EtaQuotient",1],["HalfIntegral",7],["HeckeTriangle",5],["HidaOrdinaryFamily",2],["JacobiForms",11],["JacobiTheta",30],["KacTheta",2],["KatzThetaUnitRootSplit",4],["MaassForm",4],["ModularDifferentialEquation",3],["ModularSymbols",1],["ModularUnits",1],["MoonshineGroup",3],["MumfordTheta",2],["OrdinaryIgusaFormalTower",5],["PoincareSeries",5],["PuncturedSiegelDistribution",4],["RankinHeckeBridge",1],["RealAnalyticBracket",3],["RealAnalyticEisenstein",4],["RogersRamanujan",5],["SerreTateDworkExpansion",6],["SiegelTheta",2],["TraceKuznetsovCore",11],["UnitaryTubeFourierJacobi",6],["VectorValuedModular",13],["WeierstrassQuasiPeriod",3]]],["ModularMaassL","Modular Maass L",7,4866,289,110,0,[["SiegelJacobiHilbertBianchi",3]]],["ModularSymbols","Modular Symbols",15,4873,1041,97,0,[["LandauPositiveDirichlet",6],["RankinEdgeNonvanishing",9]]],["ModularityLifting","Modularity Lifting",82,4888,3408,1017,7,[["AdequateSubgroup",4],["DiamondPatching",4],["EllipticModularity",1],["FilteredPhiModule",3],["HidaFamily",5],["IharaCongruenceLemma",8],["MazurGaloisDeformation",7],["RibetLatticeExtension",7],["SchlessingerCriterion",6],["SerreModularity",3]]],["MoebiusAsymptotics","Moebius Asymptotics",7,4970,66,14,0,[]],["MordellTornheim","Mordell Tornheim",7,4977,113,38,0,[]],["MulChar","Mul Char",8,4984,364,53,0,[]],["MultipleZeta","Multiple Zeta",96,4992,2511,697,3,[["MultipleEisenstein",5],["MultipleTValue",5]]],["Multiplicative","Multiplicative",53,5088,716,145,1,[["Pretentious",20],["Random",18],["RandomMultiplicative",2],["SelbergDelange",9],["Torus",4]]],["Multiquadratic","Multiquadratic",15,5141,308,29,0,[["DedekindZeta",3],["IntegralBasis",3],["KurodaFormula",3],["UnitIndex",3]]],["NewtonPolygon","Newton Polygon",11,5156,351,34,0,[]],["NonzeroSquares","Nonzero Squares",3,5167,69,6,0,[]],["NormalNumber","Normal Number",7,5170,305,29,0,[["BorelWallChampernowne",1],["WallWeylChampernowneCope",1]]],["NumberField","Number Field",73,5177,1982,481,1,[["CohenLenstra",4],["DedekindKTheory",3],["IndexForm",6],["NumberFieldCounting",1],["SimplestCubic",4]]],["NumericalSemigroup","Numerical Semigroup",34,5250,1599,233,0,[["Wilf",4]]],["PadicFourier","Padic Fourier",7,5284,326,70,0,[]],["PadicHodge","Padic Hodge",15,5291,1115,257,0,[["KatoReciprocity",5]]],["PadicInterpolation","Padic Interpolation",7,5306,254,45,0,[]],["PadicLanglandsDrinfeld","Padic Langlands Drinfeld",12,5313,295,98,0,[["ColmezCorrespondence",2],["PaskunasBlock",5]]],["Padics","Padics",84,5325,3473,584,0,[["Distribution",4],["GrossKoblitz",4],["IgusaZeta",2],["LacunaryPhi",6],["PadicCircle",3],["PadicLattice",3],["PadicPolynomial",2],["PrismaticDieudonne",3]]],["PartialDedekindZeta","Partial Dedekind Zeta",2,5409,85,13,1,[]],["Pell","Pell",12,5411,462,82,0,[["ChakravalaNegativePell",2],["FundamentalSolution",1],["GaussReducedCycleInfrast",2],["GeneralizedPell",5],["PellUnitLucasLehmer",1],["RealQuadRegulatorPellInterop",1]]],["PerrinRiouSyntomicRegulator","Perrin Riou Syntomic Regulator",5,5423,271,68,0,[]],["PisanoPeriod","Pisano Period",7,5428,307,17,0,[]],["Polynomial","Polynomial",37,5435,1102,184,1,[["CanonicalNumberSystem",3],["CohnPerronDumasCapelli",1],["CoveringPolynomial",2],["HoradamPolynomial",2],["IntValuedIrreducibility",3],["IntegerChebyshev",4],["KroneckerPolynomial",5],["ModularRoots",5],["NewmanPolynomial",2],["Voutier",8]]],["Pretentious","Pretentious",34,5472,426,57,0,[["MaynardTaoCore",7]]],["Prime","Prime",44,5506,1200,182,3,[["BatemanHorn",2],["Bunyakovsky",2],["ChebyshevBertrandSelberg",1],["CongruentPrimeStrings",2],["Goldbach",6],["LargeSieveBrunTitchmarsh",4],["LeastPrimeAP",4],["Mersenne",2],["PowerResidueDensity",5],["PrimeGap",1],["PrimeTuples",1],["ProthGilbreath",3],["SelbergSieveBrunTitchmarsh",1]]],["PrimeClusters","Prime Clusters",6,5550,112,15,1,[]],["PrimeCounting","Prime Counting",13,5556,269,49,0,[["ChebyshevMertens",1],["ChebyshevMertensBertrand",1],["Explicit",3],["ModifiedMertens",5],["SelbergFormulaMertensRem",1]]],["Probabilistic","Probabilistic",11,5569,405,48,0,[["Core",1],["ErdosKacHalaszMoments",2],["PadicHaarDistributionInterop",1],["SumOfDigits",5],["TuranKubiliusHalaszDelan",1],["TuranKubiliusHardyRamanujan",1]]],["PseudoCographsPolar","Pseudo Cographs Polar",6,5580,301,47,0,[]],["Pseudoprime","Pseudoprime",16,5586,483,98,0,[["CarmichaelNumber",2],["GeneralizedCarmichael",1],["KissPhong",1],["KorseltMonierRabin",1]]],["QExpansion","Q Expansion",8,5602,259,33,0,[]],["QSeries","Q Series",82,5610,2566,380,1,[]],["QuadraticForm","Quadratic Form",46,5692,1325,237,1,[["BinaryRepresentation",3],["FourSquares",2],["GlobalSquareSum",3],["MaximalQuaternionOrder",3],["MeanSquare",13],["TernaryDiagonal",4],["TernaryIntegral",3],["ThreeSquares",3]]],["QuadraticForms","Quadratic Forms",1,5738,86,54,0,[]],["QuadraticOrder","Quadratic Order",18,5739,637,98,0,[["ConductorLattice",3],["PellUnits",3],["SingularPrime",3]]],["Ramification","Ramification",8,5757,243,53,0,[["ArtinSwanDeligneMilnor",1]]],["RamificationInertia","Ramification Inertia",1,5765,27,1,0,[]],["Real","Real",10,5766,349,37,0,[]],["ReducibleGMARibetExtension","Reducible GMA Ribet Extension",14,5776,240,124,0,[]],["RestrictedDigits","Restricted Digits",8,5790,220,41,1,[]],["RiemannHypothesis","Riemann Hypothesis",23,5798,521,50,0,[]],["RiemannZeta","Riemann Zeta",42,5821,427,136,1,[["CriticalLineMoments",3],["EulerMaclaurinTheta",1],["HeckeAtkinLehnerLiInterop",1],["LandauGonek",1],["NymanBeurling",5],["RiemannSiegel",6],["StieltjesLaurentHadamard",3],["ZetaDerivativeMoments",19]]],["RingOfIntegers","Ring Of Integers",3,5863,198,34,0,[["AlgebraicIntegers",1],["MonogenicDedekindCubic",1],["QuadFormGaussSumInterop",1]]],["RomanoffSumset","Romanoff Sumset",2,5866,38,2,0,[]],["SchlesingerZudilin","Schlesinger Zudilin",3,5868,187,57,0,[]],["SelbergClass","Selberg Class",13,5871,539,89,0,[]],["SelbergDelange","Selberg Delange",16,5884,384,52,0,[]],["SelbergZeta","Selberg Zeta",2,5900,77,14,0,[]],["Selmer","Selmer",13,5902,585,194,0,[]],["ShimuraVarieties","Shimura Varieties",14,5915,1499,231,0,[["DrinfeldLevelBasis",5],["SatakeFrobeniusEigenvalues",6]]],["ShimuraVariety","Shimura Variety",93,5929,2726,815,0,[["ArakelovHeight",1],["BhkryDivisorBridge",3],["BhkryGreenHeight",1],["BhkryKudlaIdentity",1],["HeckeTrickThetaInterop",1],["HermitianGenusMass",28],["PelStratification",6],["SelfAdjointConeCuspFan",1],["UnitaryPEL",30],["UnitaryShimura",12],["UnitarySpecialCycle",3]]],["ShortIntervalDispersion","Short Interval Dispersion",7,6022,66,21,0,[]],["SiegelShidlovsky","Siegel Shidlovsky",13,6029,203,22,0,[]],["Sieve","Sieve",133,6042,3344,592,4,[["AlmostPrimeTuple",2],["BrunCombinatorial",1],["CoprimeMatching",6],["GaussianHarman",2],["Harman",1],["LargeSieveInterop",1],["MaynardTaoFdn",7],["MultiplicativeWeightInterop",1],["ProgressionSieve",11],["SemiprimeSieve",17]]],["SieveMethods","Sieve Methods",12,6175,986,120,0,[["VaughanDispersion",10]]],["SmoothNumbers","Smooth Numbers",22,6187,505,79,0,[]],["SouleEtaleChernMultiplicativity","Soule Etale Chern Multiplicativity",8,6209,278,95,0,[]],["SteinhausMultiplicative","Steinhaus Multiplicative",16,6217,167,27,1,[]],["SumTwoSquares","Sum Two Squares",11,6233,230,34,0,[]],["Supercongruence","Supercongruence",10,6244,477,41,0,[]],["Transcendental","Transcendental",75,6254,2067,360,0,[["ExponentialMatrix",3],["Hypergeometric",12],["MahlerFunction",3],["MahlerFunctionalMethod",2],["PeriodicSum",5],["PilaWilkie",12]]],["TwoPowerCyclotomic","Two Power Cyclotomic",9,6329,408,94,0,[]],["Unit","Unit",5,6338,231,34,0,[["DirichletLogLatticeRepInterop",1],["LogLatticeCyclotomic",1],["SubspaceWeightUnitLogInterop",1]]],["UnitEquation","Unit Equation",14,6343,472,66,0,[["NConjecture",4]]],["UnitaryShimura","Unitary Shimura",81,6357,5082,1159,0,[["DoublingPullbackUnfolding",2],["FactorizableBesselSquare",5],["HasseJetCore",5],["HermitianDensity",5],["KlingenIwasawa",4],["MacdonaldBesselIntegral",9],["OrdinaryIgusaTrivialization",5],["RegularizedThetaIntegral",4],["SeesawPeterssonPairing",3],["SerreTateCompletion",5],["SiegelFourier",3],["SiegelHermitian",1],["VerschiebungRankCore",5],["WeilConvergenceRange",5]]],["UnitarySiegelSeriesUnfolding","Unitary Siegel Series Unfolding",13,6438,299,110,0,[]],["VectorValuedModular","Vector Valued Modular",3,6451,170,36,0,[]],["WhittakerShimuraKummerEisenstein","Whittaker Shimura Kummer Eisenstein",11,6454,204,43,0,[]],["ZetaDerivativeMoments","Zeta Derivative Moments",6,6465,102,16,0,[]],["ZetaMoments","Zeta Moments",11,6471,87,25,0,[]],["ZetaValue","Zeta Value",12,6482,291,107,0,[["AperyBeukersIrrationality",2],["AperyNumbers",2],["AtkinLehnerEtaMultInterop",1],["EulerZagierDualityOhno",1]]],["ZetaZeroCorrelation","Zeta Zero Correlation",8,6494,213,42,0,[]],["Zsqrtd","Zsqrtd",18,6502,937,150,0,[]]],"idx":[["idx-00.json.gz",0,2722],["idx-01.json.gz",2722,2623],["idx-02.json.gz",5345,1175]],"det":[["det-00.json.gz",0,585],["det-01.json.gz",585,608],["det-02.json.gz",1193,651],["det-03.json.gz",1844,732],["det-04.json.gz",2576,659],["det-05.json.gz",3235,583],["det-06.json.gz",3818,703],["det-07.json.gz",4521,645],["det-08.json.gz",5166,604],["det-09.json.gz",5770,643],["det-10.json.gz",6413,107]],"megas":[["integral_le_of_hasHGap_of_isColumnBounding","Adelic Dyson approximation theorem",159],["exists_infinite_pair_e2Set_of_admissible_triple","For any admissible triple of linear forms $L_i(n) = a_i n + b_i$ ($i \\in \\mathrm{Fin}\\,3$) with positive slopes $a_i > 0$, nonnegative integer intercepts $b_i \\",290],["robin_divisor_sum_inequality","Robin's conditional divisor-sum inequality",458],["eq_hudson_family_of_length_three","Klurman–Mangerel–Teräväinen Classification of Length-$3$ Functions (Hudson's Conjecture)",462],["not_exists_pos_distinctDivisorChainSum_sub_isBigO","Erdős–Loxton $\\Omega$-theorem for distinct divisor-chain sums",475],["pintz_effective_mertens","Pintz's Effective Mertens Criterion",517],["saouter_teRiele_effective_mertens","Saouter–te Riele's Refined Effective Mertens Criterion",517],["hurst_mertensQuotient_oscillation_bounds","Hurst's Asymptotic Oscillation Bounds for the Mertens Quotient",517],["murtySrinivasan_isArtinPrimitiveRoot","Murty--Srinivasan Criterion",674],["exists_quaternionOrder_commensurable_of_isArithmetic","Takeuchi--Borel quaternion-algebra characterization of arithmetic Fuchsian groups",685],["polymath8b_prime_clusters_three","Polymath8b `k = 3` Conditional Prime Clusters Theorem",1189],["alfordGranvillePomerance_primesMod","Alford--Granville--Pomerance Exceptional-Modulus Prime Theorem",1205],["lemkeOliverThornerZaman_primeCount","Lemke Oliver-Thorner-Zaman prime-counting lower bound in degree-`d` families",1223],["bennettOkazaki_cubicThue_bound","Bennett--Okazaki uniform cubic Thue theorem",1709],["bennettOkazaki_cubicThue_largeDisc_bound","Bennett--Okazaki large-discriminant cubic Thue theorem",1709],["akhtari_quarticThue_realRoots_bound","Akhtari unified quartic Thue theorem",1709],["sq_add_pow_four_ne_pow","Generalized Fermat Equation of Signature $(2, 4, n)$",1754],["konyaginShparlinskiVyugin_markoff_mod_prime","Konyagin–Shparlinski–Vyugin theorem on shifted modular Markoff graphs",1788],["bennett_siksek_prime_power_gap","Bennett–Siksek prime-power gap theorem",1806],["scanlon_fg_field_int","Poonen–Pop / Scanlon Finitely Generated Field Interpretability Theorem",1821],["bugeaudGyory_thue_bound","Bugeaud–Győry explicit bound for Thue equations",1871],["dfsu_dimH_singular_and_verySingular","Das–Fishman–Simmons–Urbański variational-principle dimension theorem",1938],["kim_liao_dimH_uniformInhomApproxSet","Kim–Liao Hausdorff dimension theorem for uniform inhomogeneous irrational rotations",1938],["matveev_reducedDegree_linearForm_log","Matveev's Reduced-Degree Theorem for Homogeneous Linear Forms in Principal Logarithms",1987],["matveev_three_logs","Matveev's Theorem 2.1 for linear forms in three logarithms",1989],["yu_padicLogarithms_sharp_bound","Kunrui Yu's Sharp $p$-Adic Valuation Bound",2139],["zaharescu_quad_distInt_bound","Zaharescu's Quadratic Diophantine Approximation Theorem",2143],["moshchevitin_murphy_shkredov_korobov_bound","Moshchevitin–Murphy–Shkredov Korobov Bound",2145],["mordellLang_charZero","Characteristic-Zero Mordell–Lang Theorem",2250],["even_unimodular_superextremal_gaussian_universally_optimal","Gaussian Universal Optimality of Super-Extremal Even Unimodular Lattices",2284],["nielsenOddPerfectPrimeFactorBound","Nielsen's odd perfect prime-factor theorem",2469],["mihailescu_catalan","Mihăilescu's theorem (2004)",2573],["isGKExponentPair_bourgain","Bourgain's exponent pair",2594],["fib_mul_lucasNum_eq_pow_bounds","Luca–Patel (2018) and Kebli–Kihel–Larone–Luca (2021) Fibonacci–Lucas product perfect-power bound",2712],["Newform.exists_galoisRep_adicCompletion","Eichler–Shimura–Deligne–Ribet theorem on modular $\\ell$-adic Galois representations",2850],["Newform.coleman_edixhoven_weight_two","Coleman–Edixhoven theorem in weight two",2850],["serre_modularity_at_conductor","Strong Serre modularity / Ribet level-lowering theorem",2875],["exists_integral_norm_LFunction_seven_twelfths_pow_six_le","Meurman's Uniform Sixth-Moment Theorem on $\\mathrm{Re}(s) = 7/12$",4133],["buiPrattZaharescu_mollified_second_moment","Bui–Pratt–Zaharescu mollified second moment",4140],["re_eq_half_of_LFunction_eq_zero","The Generalized Riemann Hypothesis for Dirichlet $L$-Functions",4147],["re_eq_half_of_eq_zero","The Riemann Hypothesis",4212],["bourgain_criticalLine_subconvexity","Bourgain's decoupling subconvexity bound",4288],["legendreTrace_moment_isLittleO","Birch / Katz / Ono–Saad–Saikia power-moment theorem for Legendre elliptic Frobenius traces",4364],["biluHanrotVoutier_ge_five","Unified Bilu–Hanrot–Voutier and Abouzaid Primitive Divisor Theorem",4384],["exists_hondaUnramifiedPeriod","Existence, exact valuation, and local reciprocity of Lubin--Tate periods for arbitrary-height unramified Honda formal modules",4414],["kubertLang_modularUnit_representation","Kubert–Lang Converse Theorem (D. S. Kubert & S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244, Springer-Verlag, New York–Berlin, 1981, Ch. 4, Thm. 1.3, p. 83)",4736],["newform_symmPower_automorphy","Newton–Thorne symmetric-power functoriality and automorphic `L`-function theorem",4822],["exists_meromorphic_weierstrass_correction","Existence of the canonical pole-canceling modular function `M_f`",4860],["gross_zagier_kolyvagin","Gross–Zagier–Kolyvagin theorem",4905],["hOrd_free_finite_and_control","Hida's freeness and exact control theorem",4914],["exists_finset_j_not_isStronglyHilbertModular_of_isTotallyReal","Strong Hilbert modularity of elliptic curves over totally real number fields",4920],["freitas_siksek_isModPIrreducible_of_isGalois","Uniform mod-$p$ Galois irreducibility over totally real Galois fields",4920],["finite_newform_of_isTotallyReal","Finiteness of Hilbert newforms of fixed level",4920],["hilbert_level_lowering","Hilbert modular level lowering",4920],["hasMatchingEllipticCurve_or_principalSeries_modP","Eichler–Shimura dichotomy for rational weight-two Hilbert newforms",4920],["exists_combinatorialMESMorphism","Existence of combinatorial bi-multiple Eisenstein series",4997],["exists_canonical_motivicEulerSumRing","Existence of the canonical Deligne--Brown motivic Euler sum algebra $\\mathcal{H}^2$",5033],["isInDM_iharaMul_of_isInDMZero","Racinet's $\\mathsf{DM}_0$ Action Theorem",5069],["harper_almost_sure_large_fluctuations","Harper's almost sure large fluctuations theorem",5111],["exists_prime_norm_pair_of_isIdealAdmissible_card_fifty","Prime-Norm Pairs in 50-Element Ideal-Admissible Sets for General Number Fields",5232],["partialDedekindZetaC_neg_one_eq_lang","Lang's real quadratic partial zeta formula at $s = -1$",5410],["breuillard_varju_covering_polynomial","Breuillard–Varjú covering polynomial theorem",5440],["xylourisLinnikBound","Xylouris's bound on Linnik's constant",5530],["dusart_exists_prime_Icc","Dusart's explicit short-interval prime theorem",5548],["cullyHugill_dudek_theta_lt_add_two_thirds","Dudek–Cully-Hugill explicit short-interval Chebyshev bound",5548],["maynard_dense_clusters","Maynard's dense prime clusters theorem",5554],["wang_first_borwein","Chen Wang's First Borwein Theorem",5686],["muller_gramReprCount_sq_sum_higher","W. Müller's mean-square theorem in dimension `m ≥ 3`",5723],["maynard_infinite_primes_omitting_decimal_digit","Maynard's Restricted Decimal Digits Theorem",5796],["milinovich_ng_off_diagonal_zero_moment","Milinovich–Ng conditional off-diagonal zero-moment asymptotic",5854],["bakerPairwiseCoprimeModuli","Baker's Bombieri–Vinogradov theorem for pairwise coprime moduli",6045],["bakerHarman_mikawa_brunTitchmarsh_on_average","Baker–Harman–Mikawa averaged Brun–Titchmarsh theorem",6105],["koymans_rome_bilinear_large_sieve","Koymans–Rome bilinear large sieve for $\\ell$-th power-residue kernels",6114],["baker_harman_pintz_short_interval_primes","Baker–Harman–Pintz Short-Interval Prime Theorem",6165],["harper_steinhaus_first_moment_bounds","Harper's Steinhaus First-Moment Bounds",6217]],"src":"https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/","field":"NumberTheory","fieldHuman":"Number Theory"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+'use strict';
+const META = JSON.parse(document.getElementById('meta').textContent);
+const TOT = META.totals, N = TOT.modules, AREAS = META.areas, SRC = META.src, FIELD = META.field || 'Analysis';
+document.title = 'PaperLib ' + (META.fieldHuman || FIELD) + ' Catalog'; document.getElementById('h1').textContent = document.title;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const listEl = $('list'), detailEl = $('detail'), filtersEl = $('filters'), qEl = $('q');
+
+// ---------- state ----------
+const st = {view:'areas', q:'', area:-1, sub:'', mg:false, mc:false, cv:false, cj:false, sort:'rel', work:-1, sel:-1, areaSort:'az'};
+let idxReady = false, idxError = '';
+let path, title, summ, titleL, pathL, sumL, thmPub, thmTot, defs, lines, nMg, nMc, nCv, nCj, wids, areaOf;
+let W = null, WL = null;                 // cited works and their lowercase search strings
+const D = new Array(N);                  // raw JSON line of each module's detail record (full-text haystack)
+const detPromise = {}; let detDone = 0, detFailed = 0, detAuto = false;
+let results = [], shown = 0, terms = [], hlRe = null, moduleByName = null;
+
+// ---------- text rendering ----------
+const escMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const escHtml = s => s.replace(/[&<>"]/g, c => escMap[c]);
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Search ignores case, accents and dash style, so "hormander" finds Hörmander and "riesz-thorin" finds Riesz–Thorin.
+const FOLD = {'ł':'l','ø':'o','đ':'d','ı':'i','ß':'ss','æ':'ae','œ':'oe'};
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[łøđıßæœ]/g, c => FOLD[c]);
+const VAR = {a:'àáâãäåāăą',c:'çćč',e:'èéêëēėęě',i:'ìíîïīı',l:'ł',n:'ñńň',o:'òóôõöøōő',s:'śšş',u:'ùúûüūůű',y:'ýÿ',z:'źżž',g:'ğ',r:'ř',d:'đ','-':'‐‑‒–—―−'};
+const tolerant = t => { let o = ''; for(const ch of t) o += VAR[ch] ? '[' + escRe(ch) + VAR[ch] + ']' : escRe(ch); return o; };
+function hl(t, on){
+  if(!on || !hlRe) return escHtml(t);
+  let out = '', last = 0, m; hlRe.lastIndex = 0;
+  while((m = hlRe.exec(t))){
+    if(m[0] === ''){ hlRe.lastIndex++; continue; }
+    out += escHtml(t.slice(last, m.index)) + '<mark>' + escHtml(m[0]) + '</mark>'; last = hlRe.lastIndex;
+  }
+  return out + escHtml(t.slice(last));
+}
+function tex(src, display){
+  if(window.katex){
+    try { return window.katex.renderToString(src, {throwOnError:false, displayMode:!!display, strict:'ignore'}).replace(/\*/g, '&#42;'); }
+    catch(e){ /* fall through to raw TeX */ }
+  }
+  return '<span class="tex">' + escHtml(src).replace(/\*/g, '&#42;') + '</span>';
+}
+// Docstring text to HTML: `code`, $math$, **bold**, *italic*; optional search-hit highlighting.
+function rich(s, on){
+  const re = /`([^`]+)`|\$\$([^$]+)\$\$|\$([^$\n]+)\$/g;
+  let out = '', last = 0, m;
+  while((m = re.exec(s))){
+    out += hl(s.slice(last, m.index), on);
+    if(m[1] !== undefined) out += '<code>' + hl(m[1], on).replace(/\*/g, '&#42;') + '</code>';
+    else out += tex(m[2] !== undefined ? m[2] : m[3], m[2] !== undefined);
+    last = re.lastIndex;
+  }
+  out += hl(s.slice(last), on);
+  if(out.indexOf('**') >= 0){
+    const parts = out.split('**');
+    if(parts.length % 2 === 1){ out = parts.map((p, k) => k % 2 ? '<strong>' + p + '</strong>' : p).join(''); }
+    else out = parts.join('');
+  }
+  return out.replace(/(^|[\s(>])\*([^*<\s][^*<]*?)\*(?=[\s).,;:<]|$)/g, '$1<em>$2</em>');
+}
+const plural = (n, w, ws) => fmt(n) + ' ' + (n === 1 ? w : (ws || w + 's'));
+
+// ---------- loading ----------
+// Data files are gzip-compressed. Some servers decompress them in transit and some do not, so look at the bytes.
+async function getText(f){
+  const r = await fetch('data/' + f); if(!r.ok) throw new Error(f + ': HTTP ' + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if(buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b){
+    if(typeof DecompressionStream === 'undefined') throw new Error('this browser cannot unpack gzip data');
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return new TextDecoder('utf-8').decode(buf);
+}
+function getJson(f){ return getText(f).then(t => JSON.parse(t)); }
+function loadIdx(){
+  return Promise.all(META.idx.map(c => getJson(c[0]))).then(parts => {
+    path = new Array(N); title = new Array(N); summ = new Array(N); titleL = new Array(N); pathL = new Array(N); sumL = new Array(N); wids = new Array(N);
+    thmPub = new Int32Array(N); thmTot = new Int32Array(N); defs = new Int32Array(N); lines = new Int32Array(N);
+    nMg = new Uint16Array(N); nMc = new Uint16Array(N); nCv = new Uint16Array(N); nCj = new Uint16Array(N); areaOf = new Uint16Array(N);
+    let i = 0;
+    for(const part of parts) for(const r of part){
+      path[i] = r[0]; title[i] = r[1]; summ[i] = r[2]; thmPub[i] = r[3]; thmTot[i] = r[4]; defs[i] = r[5]; lines[i] = r[6];
+      nMg[i] = r[7]; nMc[i] = r[8]; nCv[i] = r[9]; nCj[i] = r[10]; wids[i] = r[11];
+      titleL[i] = norm(r[1]); sumL[i] = norm(r[2]);
+      const dotted = r[0].replace(/\//g, '.');
+      pathL[i] = norm('paperlib.' + FIELD + '.' + dotted + ' ' + r[0]);
+      i++;
+    }
+    if(i !== N) throw new Error('module index is incomplete (' + i + ' of ' + N + ')');
+    AREAS.forEach((a, k) => { for(let j = a[3]; j < a[3] + a[2]; j++) areaOf[j] = k; });
+    idxReady = true;
+  });
+}
+function loadWorks(){ return getJson('works.json.gz').then(w => { W = w; WL = w.map(x => norm(x[0] + ' ' + x[1] + ' ' + x[2] + ' ' + x[3])); }); }
+function chunkOf(i){ const c = META.det; let lo = 0, hi = c.length - 1; while(lo < hi){ const mid = (lo + hi + 1) >> 1; if(c[mid][1] <= i) lo = mid; else hi = mid - 1; } return lo; }
+function loadDet(c){
+  if(detPromise[c]) return detPromise[c];
+  const spec = META.det[c];
+  detPromise[c] = getText(spec[0]).then(t => {
+    let k = 0, pos = 0;
+    while(pos < t.length){
+      let nl = t.indexOf('\n', pos); if(nl < 0) nl = t.length;
+      if(nl - pos > 2){ const end = t.charCodeAt(nl - 1) === 44 ? nl - 1 : nl; D[spec[1] + k] = t.slice(pos, end); k++; }
+      pos = nl + 1;
+    }
+    detDone++; ftStatus(); onDetChunk();
+  }).catch(e => { detFailed++; delete detPromise[c]; ftStatus(); throw e; });
+  return detPromise[c];
+}
+function loadAllDet(){
+  detAuto = true; let next = 0;
+  const run = () => { if(next >= META.det.length) return Promise.resolve(); const c = next++; return loadDet(c).catch(() => {}).then(run); };
+  ftStatus();
+  return Promise.all([run(), run()]);
+}
+function ftStatus(){
+  const el = $('ftstatus'), n = META.det.length;
+  if(!idxReady){ el.textContent = idxError ? '' : 'Loading the module index…'; return; }
+  if(detDone >= n){ el.textContent = 'Searching titles, summaries, declaration names, literature notes and cited works.'; return; }
+  if(detAuto){ el.textContent = 'Searching titles, summaries and cited works. Declaration names and notes: ' + Math.round(100 * detDone / n) + '% loaded.'; return; }
+  el.innerHTML = 'Searching titles, summaries and cited works. <button class="src-n" id="ft-go">Load declaration names too</button>';
+  const b = $('ft-go'); if(b) b.onclick = () => loadAllDet();
+}
+let detTimer = 0;
+function onDetChunk(){
+  if(st.view !== 'modules' || !terms.length) return;
+  if(detDone >= META.det.length || !detTimer){
+    clearTimeout(detTimer);
+    detTimer = setTimeout(() => { detTimer = 0; if(listEl.scrollTop < 60) renderModules(true); else noteStale(); }, detDone >= META.det.length ? 50 : 1500);
+  }
+}
+function noteStale(){
+  const c = listEl.querySelector('.count'); if(!c || c.querySelector('button')) return;
+  const b = document.createElement('button'); b.textContent = 'Update results'; b.onclick = () => { listEl.scrollTop = 0; renderModules(true); };
+  c.append(' More of the index has loaded. ', b);
+}
+
+// ---------- search ----------
+function parseQuery(q){ const out = []; const re = /"([^"]+)"|(\S+)/g; let m; while((m = re.exec(q))){ const t = norm(m[1] || m[2]); if(t.length >= 2 && out.indexOf(t) < 0) out.push(t); } return out; }
+function setTerms(){ terms = parseQuery(st.q); hlRe = terms.length ? new RegExp(terms.map(tolerant).join('|'), 'gi') : null; }
+function searchModules(){
+  const out = [], score = new Float32Array(N);
+  const nT = terms.length;
+  const wsets = terms.map(t => { if(!WL) return null; const u = new Uint8Array(WL.length); let any = false; for(let j = 0; j < WL.length; j++) if(WL[j].indexOf(t) >= 0){ u[j] = 1; any = true; } return any ? u : null; });
+  const dre = terms.map(t => new RegExp(tolerant(t), 'i'));
+  const phrase = nT > 1 ? terms.join(' ') : '';
+  let lo = 0, hi = N;
+  if(st.area >= 0){ lo = AREAS[st.area][3]; hi = lo + AREAS[st.area][2]; }
+  const subPrefix = st.area >= 0 && st.sub ? AREAS[st.area][0] + '/' + st.sub + '/' : '';
+  for(let i = lo; i < hi; i++){
+    if(st.mg && !nMg[i]) continue; if(st.mc && !nMc[i]) continue; if(st.cv && !nCv[i]) continue; if(st.cj && !nCj[i]) continue;
+    if(subPrefix && path[i].lastIndexOf(subPrefix, 0) !== 0) continue;
+    if(st.work >= 0 && wids[i].indexOf(st.work) < 0) continue;
+    let sc = 0, ok = true;
+    for(let k = 0; k < nT; k++){
+      const t = terms[k]; let p;
+      if((p = titleL[i].indexOf(t)) >= 0) sc += (p === 0 || !/[a-z0-9]/.test(titleL[i][p - 1])) ? 14 : 10;
+      else if(pathL[i].indexOf(t) >= 0) sc += 7;
+      else if(sumL[i].indexOf(t) >= 0) sc += 4;
+      else {
+        let hit = false; const ws = wsets[k];
+        if(ws){ const w = wids[i]; for(let j = 0; j < w.length; j++) if(ws[w[j]]){ hit = true; break; } }
+        if(hit) sc += 2; else if(D[i] !== undefined && dre[k].test(D[i])) sc += 1; else { ok = false; break; }
+      }
+    }
+    if(!ok) continue;
+    if(phrase && titleL[i].indexOf(phrase) >= 0) sc += 8;
+    score[i] = sc; out.push(i);
+  }
+  const mode = st.sort === 'rel' && !nT ? 'name' : st.sort;
+  if(mode === 'rel') out.sort((a, b) => score[b] - score[a] || thmPub[b] - thmPub[a] || a - b);
+  else if(mode === 'size') out.sort((a, b) => thmPub[b] - thmPub[a] || a - b);
+  return out;
+}
+
+// ---------- views ----------
+function setView(v, keepHash){
+  st.view = v;
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false'));
+  filtersEl.hidden = v !== 'modules';
+  render();
+  if(!keepHash) setHash(v === 'modules' && st.area >= 0 ? 'a-' + AREAS[st.area][0] : v);
+}
+function render(){
+  listEl.scrollTop = 0;
+  if(st.view === 'areas') renderAreas();
+  else if(st.view === 'modules') renderModules();
+  else if(st.view === 'sources') renderSources();
+  else if(st.view === 'megatheorems') renderMegas();
+  else renderAbout();
+}
+function waitMsg(){
+  if(idxError) return '<p class="empty">The module index did not load (' + escHtml(idxError) + '). Reload the page to try again.</p>';
+  return '<p class="loading">Loading the module index…</p>';
+}
+
+function renderAreas(){
+  const order = AREAS.map((a, k) => k);
+  if(st.areaSort === 'size') order.sort((x, y) => AREAS[y][2] - AREAS[x][2] || x - y);
+  else order.sort((x, y) => AREAS[x][1].localeCompare(AREAS[y][1], 'en', {sensitivity:'base'}));
+  let h = '<div class="ixbar"><span>' + fmt(TOT.areas) + ' areas of <code>PaperLib.' + FIELD + '</code>, with the number of modules in each. <sup style="color:var(--warn);font-weight:600">†</sup> marks areas that contain megatheorems.</span>' +
+    '<span class="seg" role="group" aria-label="Order"><button data-as="az" aria-pressed="' + (st.areaSort === 'az') + '">A to Z</button><button data-as="size" aria-pressed="' + (st.areaSort === 'size') + '">Largest first</button></span></div><div class="ix">';
+  let letter = '';
+  for(const k of order){
+    const a = AREAS[k];
+    if(st.areaSort === 'az' && a[1][0].toUpperCase() !== letter){ letter = a[1][0].toUpperCase(); h += '<h2>' + letter + '</h2>'; }
+    h += '<button data-a="' + k + '" title="' + escHtml(a[0]) + ': ' + fmt(a[4]) + ' public theorems, ' + fmt(a[5]) + ' definitions"><span class="ix-name">' + escHtml(a[1]) + (a[6] ? '<sup>†</sup>' : '') + '</span><span class="ix-dots"></span><span class="ix-n">' + fmt(a[2]) + '</span></button>';
+  }
+  listEl.innerHTML = h + '</div>';
+}
+
+function rowHtml(i){
+  let meta = '<span class="mod">' + hl(path[i].replace(/\//g, '.'), true) + '</span><span>' + plural(thmPub[i], 'public theorem') + '</span>';
+  if(defs[i]) meta += '<span>' + plural(defs[i], 'definition') + '</span>';
+  if(nMg[i]) meta += '<span class="tag warn" title="States a literature result without proving it">' + plural(nMg[i], 'megatheorem') + '</span>';
+  if(nMc[i]) meta += '<span class="tag warn" title="Results tagged as depending on a megatheorem">' + nMc[i] + ' depend on a megatheorem</span>';
+  if(nCv[i]) meta += '<span class="tag" title="Annotations note where a Lean definition diverges from the textbook one">' + plural(nCv[i], 'caveat') + '</span>';
+  if(nCj[i]) meta += '<span class="tag">conjecture</span>';
+  return '<li><button class="row" data-i="' + i + '"' + (i === st.sel ? ' aria-current="true"' : '') + '><span class="row-title">' + rich(title[i], true) + '</span><span class="row-meta">' + meta + '</span>' +
+    (summ[i] ? '<span class="row-sum">' + rich(summ[i], true) + '</span>' : '') + '</button></li>';
+}
+let io = null;
+function appendRows(ul, items, htmlOf){
+  const end = Math.min(shown + 60, items.length); let h = '';
+  for(let k = shown; k < end; k++) h += htmlOf(items[k]);
+  ul.insertAdjacentHTML('beforeend', h); shown = end;
+  const more = listEl.querySelector('.more');
+  if(more){ if(shown >= items.length){ more.remove(); if(io) io.disconnect(); } }
+}
+function paged(items, htmlOf, cls){
+  shown = 0;
+  const ul = document.createElement(cls === 'rows' ? 'ul' : 'div'); ul.className = cls || 'rows';
+  listEl.appendChild(ul);
+  const more = document.createElement('p'); more.className = 'more'; more.textContent = 'Loading more…'; listEl.appendChild(more);
+  appendRows(ul, items, htmlOf);
+  if(io) io.disconnect();
+  if(shown < items.length){
+    io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) appendRows(ul, items, htmlOf); }, {root:listEl, rootMargin:'600px'});
+    io.observe(more);
+  }
+}
+function renderModules(keep){
+  if(!idxReady){ listEl.innerHTML = waitMsg(); return; }
+  setTerms();
+  results = searchModules();
+  let ctx = '';
+  if(st.area >= 0) ctx += ' in ' + escHtml(AREAS[st.area][1]) + (st.sub ? ' / ' + escHtml(st.sub) : '');
+  if(st.work >= 0 && W) ctx += ' citing ' + escHtml(citeShort(st.work));
+  let h = '<p class="count">' + plural(results.length, 'module') + ctx + (terms.length ? ' matching ' + terms.map(t => '“' + escHtml(t) + '”').join(' and ') : '') + '.</p>';
+  if(!results.length){
+    h += '<p class="empty">No module matches. ' + (terms.length && detDone < META.det.length ? 'Declaration names are still loading, so a name search may succeed in a moment. ' : '') +
+      'Try fewer or shorter words, or clear the filters above. Search needs every word to appear somewhere in the module\'s title, summary, declarations, notes or cited works.</p>';
+    listEl.innerHTML = h; return;
+  }
+  listEl.innerHTML = h;
+  paged(results, rowHtml, 'rows');
+}
+
+function citeShort(w){ const x = W[w]; return (x[0] || x[2].slice(0, 40) || 'Untitled') + (x[1] ? ' ' + x[1] : ''); }
+function citeHtml(x, on){ return (x[0] ? '<b>' + hl(x[0], on) + '</b> ' : '') + (x[1] ? '(' + x[1] + '). ' : '') + '<i>' + rich(x[2] || 'Untitled', on) + '</i>' + (x[3] ? '. ' + hl(x[3], on) : '') + '.'; }
+function renderSources(){
+  if(!W){ listEl.innerHTML = idxError ? waitMsg() : '<p class="loading">Loading the list of cited works…</p>'; return; }
+  setTerms();
+  const items = [];
+  for(let j = 0; j < W.length; j++){ let ok = true; for(const t of terms) if(WL[j].indexOf(t) < 0){ ok = false; break; } if(ok) items.push(j); }
+  listEl.innerHTML = '<p class="count">' + plural(items.length, 'cited work') + (terms.length ? ' matching ' + terms.map(t => '“' + escHtml(t) + '”').join(' and ') : ', most cited first') +
+    '. These are the books and papers that the modules\' literature annotations point to.</p>' +
+    (items.length ? '' : '<p class="empty">No cited work matches. Search here looks at authors, year, title and venue.</p>');
+  if(items.length) paged(items, j => { const x = W[j];
+    return '<div class="src"><span class="src-cite">' + citeHtml(x, true) + '</span><button class="src-n" data-w="' + j + '">' + plural(x[5], 'module') + '</button>' +
+      (x[4] ? '<a class="src-link" href="' + escHtml(x[4]) + '" target="_blank" rel="noopener">' + escHtml(x[4].replace(/^https?:\/\//, '')) + '</a>' : '') + '</div>'; }, 'srcs');
+}
+function renderMegas(){
+  setTerms();
+  const items = META.megas.filter(g => { const s = norm(g[0] + ' ' + g[1]); return terms.every(t => s.indexOf(t) >= 0); });
+  let h = '<p class="count" style="max-width:78ch">' + plural(items.length, 'megatheorem') + (terms.length ? ' matching your search' : '') +
+    '. A megatheorem is a known result from the literature that PaperLib states but does not prove: Lean accepts it through a private axiom, so a mis-stated one would go unnoticed. ' +
+    fmt(TOT.megacor) + ' further results in ' + fmt(TOT.megacor_modules) + ' modules are tagged as depending on one.</p><ul class="rows">';
+  for(const g of items){
+    h += '<li><button class="row" data-i="' + g[2] + '"><span class="row-title">' + rich(g[1] || g[0], true) + '</span><span class="mg-name">' + hl(g[0], true) + '</span>' +
+      '<span class="row-meta"><span class="mod">' + (idxReady ? escHtml(path[g[2]].replace(/\//g, '.')) : '') + '</span></span></button></li>';
+  }
+  listEl.innerHTML = h + '</ul>' + (items.length ? '' : '<p class="empty">No megatheorem matches. Clear the search box to see all of them.</p>');
+}
+function renderAbout(){
+  const up = 'https://github.com/google-deepmind/formal-papers';
+  listEl.innerHTML = '<div class="about-body">' +
+    '<h2>What this is</h2><p>A searchable index of <code>PaperLib/' + FIELD + '</code>, one field of PaperLib, the shared Lean 4 library behind Google DeepMind\'s <a href="' + up + '" target="_blank" rel="noopener">formal-papers</a> project. It covers the repository as of commit <a href="' + up + '/tree/' + TOT.sha + '" target="_blank" rel="noopener"><code>' + TOT.sha.slice(0, 7) + '</code></a> (' + TOT.sha_date + ').</p>' +
+    '<dl><dt>' + fmt(TOT.modules) + '</dt><dd>Lean modules in ' + fmt(TOT.areas) + ' areas, ' + fmt(TOT.lines) + ' lines</dd>' +
+    '<dt>' + fmt(TOT.thm_pub) + '</dt><dd>public theorems and lemmas (' + fmt(TOT.thm_tot) + ' counting private ones)</dd>' +
+    '<dt>' + fmt(TOT.defs) + '</dt><dd>definitions, structures and classes</dd>' +
+    '<dt>' + fmt(TOT.works) + '</dt><dd>distinct books and papers cited in the literature annotations</dd>' +
+    '<dt>' + fmt(TOT.mega) + '</dt><dd>megatheorems, with ' + fmt(TOT.megacor) + ' tagged dependent results</dd>' +
+    '<dt>' + fmt(TOT.caveats) + '</dt><dd>formalization caveats across ' + fmt(TOT.caveat_modules) + ' modules</dd></dl>' +
+    '<h2>How to read an entry</h2><p>Each entry is one Lean module. The title, description and main declarations come from the module\'s own header comment. Literature notes, cited works and caveats come from the repository\'s annotation files, which link declarations to books and papers. Open a module to copy its import line or jump to the source.</p>' +
+    '<h2>Read this before relying on anything</h2><p>PaperLib\'s formalizations, documentation and annotations were generated autonomously by AI systems, and its maintainers say plainly that they expect mistakes. Lean checks the proofs, but a definition or statement can still differ from the mathematics it is named after. Megatheorems are not proved at all. Check the statement in the source before you cite or build on a result.</p>' +
+    '<p>The counts here come from scanning the source text for declarations. Nothing was compiled, so they can differ slightly from what Lean itself would report. A theorem counts as public when its module exports it: it is marked <code>public</code>, or it sits in a <code>public section</code> and is not marked <code>private</code>.</p>' +
+    '<h2>Provenance</h2><p>This catalog is unofficial and is not affiliated with Google or Google DeepMind. PaperLib is licensed under Apache 2.0; the excerpts shown here are reproduced under that license.</p></div>';
+}
+
+// ---------- detail ----------
+function blocksHtml(blocks){
+  let h = '', open = '';
+  const close = () => { if(open){ h += '</' + open + '>'; open = ''; } };
+  for(const b of blocks){
+    let m;
+    if(b.lastIndexOf('• ', 0) === 0){ if(open !== 'ul'){ close(); h += '<ul>'; open = 'ul'; } h += '<li>' + rich(b.slice(2)) + '</li>'; }
+    else if((m = /^(\d+)\. /.exec(b))){ if(open !== 'ol'){ close(); h += '<ol start="' + m[1] + '">'; open = 'ol'; } h += '<li>' + rich(b.slice(m[0].length)) + '</li>'; }
+    else { close(); h += '<p>' + rich(b) + '</p>'; }
+  }
+  close(); return h;
+}
+const REL = {e:'exact match', c:'close match', r:'related', n:'narrower than the source', b:'broader than the source'};
+const KIND = {t:'Theorem', c:'Conjecture', d:'Definition', o:'Related material'};
+const ROLE = {p:'proves', d:'defines', e:'exposition', s:'states', c:'conjectures', o:'cited'};
+function openModule(i, fromHash){
+  if(!idxReady) return;
+  st.sel = i; detailEl.hidden = false; detailEl.scrollTop = 0;
+  document.querySelectorAll('.row[aria-current]').forEach(r => r.removeAttribute('aria-current'));
+  const row = listEl.querySelector('.row[data-i="' + i + '"]'); if(row) row.setAttribute('aria-current', 'true');
+  const mod = 'PaperLib.' + FIELD + '.' + path[i].replace(/\//g, '.');
+  const head = '<div class="d-head"><h2>' + rich(title[i]) + '</h2><button class="d-close" id="d-close">Close</button></div>' +
+    '<div class="d-mod"><code>' + escHtml(mod) + '</code><button class="btn" data-copy="import ' + escHtml(mod) + '">Copy import</button>' +
+    '<a class="btn" href="' + SRC + path[i] + '.lean" target="_blank" rel="noopener">View source on GitHub</a></div>';
+  detailEl.innerHTML = head + '<p class="loading">Loading details…</p>';
+  if(!fromHash) setHash('m-' + i);
+  if(window.matchMedia('(max-width:1080px)').matches) detailEl.focus({preventScroll:true});
+  const fill = () => { if(st.sel !== i) return; let d; try { d = JSON.parse(D[i]); } catch(e){ d = null; }
+    detailEl.innerHTML = head + (d ? detailBody(i, d, mod) : '<p class="empty">The details for this module could not be read.</p>'); };
+  if(D[i] !== undefined) fill();
+  else loadDet(chunkOf(i)).then(fill, e => { if(st.sel === i) detailEl.innerHTML = head + '<p class="empty">The details did not load (' + escHtml(String(e.message || e)) + '). Check your connection and open the module again.</p>'; });
+}
+function detailBody(i, d, mod){
+  const c = d.c || [0, 0, 0, 0, 0, 0], ic = d.ic || [0, 0, 0];
+  let h = '<div class="d-stats"><span><b>' + fmt(thmPub[i]) + '</b> public theorems' + (c[5] ? ' (+' + fmt(c[5]) + ' private)' : '') + '</span><span><b>' + fmt(c[2] + c[3]) + '</b> definitions</span>' +
+    (c[4] ? '<span><b>' + fmt(c[4]) + '</b> instances</span>' : '') + '<span><b>' + fmt(lines[i]) + '</b> lines</span>' +
+    '<span>imports: ' + ic[0] + ' Mathlib, ' + ic[1] + ' TauCeti, ' + ic[2] + ' PaperLib</span></div>';
+  if(d.mg){
+    h += '<div class="d-warn"><strong>Stated without proof.</strong> This module takes ' + (d.mg.length === 1 ? 'a result' : d.mg.length + ' results') + ' from the literature as ' + (d.mg.length === 1 ? 'a megatheorem' : 'megatheorems') + ', backed by a Lean axiom:<ul>' +
+      d.mg.map(g => '<li>' + (g[1] ? rich(g[1]) + ' ' : '') + '<code>' + escHtml(g[0]) + '</code></li>').join('') + '</ul></div>';
+  }
+  if(d.mc){
+    h += '<div class="d-warn"><strong>' + plural(d.mc.length, 'result') + ' here ' + (d.mc.length === 1 ? 'depends' : 'depend') + ' on a megatheorem</strong>, so ' + (d.mc.length === 1 ? 'it rests' : 'they rest') + ' on an unproved statement: ' +
+      d.mc.slice(0, 12).map(n => '<code>' + escHtml(n) + '</code>').join(', ') + (d.mc.length > 12 ? ' and ' + (d.mc.length - 12) + ' more' : '') + '.</div>';
+  }
+  const first = d.f || summ[i];
+  const blocks = (first ? [first] : []).concat(d.b || []);
+  h += '<h3>Description</h3><div class="prose">' + (blocks.length ? blocksHtml(blocks) : '<p>This module has no header description in the source.</p>') + '</div>';
+  if(d.m) for(const s of d.m){ h += '<h3>' + escHtml(s[0]) + '</h3><div class="prose"><ul>' + s[1].map(it => '<li>' + rich(it) + '</li>').join('') + '</ul></div>'; }
+  else if(d.p) h += '<h3>Public declarations <small>read from the source; the header lists none</small></h3><div class="prose"><p>' + d.p.map(n => '<code>' + escHtml(n) + '</code>').join(', ') + (d.p.length >= 40 ? ' …' : '') + '</p></div>';
+  const w = wids[i];
+  const cite = j => (W && w[j] !== undefined) ? citeShort(w[j]) : '';
+  if(d.r && d.r.length){
+    h += '<h3>Literature notes <small>from the annotation files</small></h3><ul class="lit">';
+    for(const r of d.r){
+      const src = r[4].map(cite).filter(Boolean).join('; ');
+      h += '<li>' + (r[2] ? rich(r[2]) : 'No note recorded.') + '<span class="who">' + (KIND[r[0]] || 'Note') + ', ' + (REL[r[1]] || r[1]) + ' · ' + plural(r[3], 'declaration') + (src ? ' · ' + escHtml(src) : '') + '</span></li>';
+    }
+    h += '</ul>';
+  }
+  if(w.length && W){
+    h += '<h3>Cited works</h3><ol class="refs">';
+    w.forEach((id, j) => { const x = W[id]; const roles = (d.wr && d.wr[j] || '').split('').map(ch => ROLE[ch] || '').filter(Boolean).join(', ');
+      h += '<li>' + citeHtml(x) + (x[4] ? ' <a href="' + escHtml(x[4]) + '" target="_blank" rel="noopener">' + (x[4].indexOf('doi.org/') >= 0 ? 'DOI' : 'link') + '</a>' : '') + (roles ? ' <span class="role">(' + roles + ')</span>' : '') +
+        ' <button class="src-n" data-w="' + id + '" title="Show every module that cites this work">' + plural(x[5], 'module') + '</button></li>'; });
+    h += '</ol>';
+  }
+  if(d.cv){
+    h += '<h3>Formalization caveats <small>where the Lean version differs from the textbook one</small></h3><ul class="cav">' +
+      d.cv.map(x => '<li>' + (x[0] ? '<code>' + escHtml(x[0]) + '</code>: ' : '') + rich(x[1]) + '</li>').join('') + '</ul>';
+  }
+  if(d.im){
+    if(!moduleByName){ moduleByName = new Map(); for(let k = 0; k < N; k++) moduleByName.set(FIELD + '.' + path[k].replace(/\//g, '.'), k); }
+    h += '<h3>Builds on <small>other PaperLib modules it imports</small></h3><div class="deps">' + d.im.map(n => { const k = moduleByName.get(n);
+      return k !== undefined ? '<button data-i="' + k + '">' + escHtml(n) + '</button>' : '<span>' + escHtml(n) + '</span>'; }).join('') + '</div>';
+  }
+  h += '<h3>Build this module</h3><div class="cmd"><code>lake build ' + escHtml(mod) + '</code><button class="btn" data-copy="lake build ' + escHtml(mod) + '">Copy</button></div>';
+  return h;
+}
+function closeDetail(){ st.sel = -1; detailEl.hidden = true; document.querySelectorAll('.row[aria-current]').forEach(r => r.removeAttribute('aria-current')); setHash(st.view === 'modules' && st.area >= 0 ? 'a-' + AREAS[st.area][0] : st.view); }
+function copyText(btn, text){
+  const done = ok => { const old = btn.textContent; btn.textContent = ok ? 'Copied' : 'Select and copy the text'; setTimeout(() => { btn.textContent = old; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch(e){ done(false); }
+}
+
+// ---------- filters ----------
+function fillAreaSelect(){
+  const s = $('f-area'); let h = '<option value="-1">All areas</option>';
+  AREAS.forEach((a, k) => { h += '<option value="' + k + '">' + escHtml(a[1]) + ' (' + fmt(a[2]) + ')</option>'; });
+  s.innerHTML = h;
+}
+function syncFilters(){
+  $('f-area').value = String(st.area);
+  const sub = $('f-sub'), subs = st.area >= 0 ? AREAS[st.area][7] : [];
+  if(subs.length){ sub.hidden = false; sub.innerHTML = '<option value="">All of ' + escHtml(AREAS[st.area][1]) + '</option>' + subs.map(x => '<option value="' + escHtml(x[0]) + '">' + escHtml(x[0]) + ' (' + x[1] + ')</option>').join(''); sub.value = st.sub; }
+  else { sub.hidden = true; st.sub = ''; }
+  $('f-mg').checked = st.mg; $('f-mc').checked = st.mc; $('f-cv').checked = st.cv; $('f-cj').checked = st.cj; $('f-sort').value = st.sort;
+  const fw = $('f-work'); fw.hidden = !(st.work >= 0 && W); if(!fw.hidden) $('f-work-t').textContent = 'Cites ' + citeShort(st.work);
+}
+function setArea(k){ st.area = k; st.sub = ''; syncFilters(); }
+
+// ---------- routing ----------
+let lastHash = '';
+function setHash(h){ lastHash = h; try { if(location.hash.slice(1) !== h) location.hash = h; } catch(e){ /* hash is a convenience only */ } }
+function applyHash(){
+  const h = location.hash.slice(1);
+  if(!h || h === lastHash) return;
+  lastHash = h; let m;
+  if((m = /^m-(\d+)$/.exec(h)) && +m[1] < N){ if(st.view === 'areas'){ st.view = 'modules'; setView('modules', true); } if(idxReady) openModule(+m[1], true); else pendingModule = +m[1]; }
+  else if((m = /^a-([A-Za-z0-9]+)$/.exec(h))){ const k = AREAS.findIndex(a => a[0] === m[1]); if(k >= 0){ setArea(k); setView('modules', true); } }
+  else if(['areas', 'modules', 'sources', 'megatheorems', 'about'].indexOf(h) >= 0) setView(h, true);
+}
+let pendingModule = -1;
+
+// ---------- events ----------
+document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
+listEl.addEventListener('click', e => {
+  let b;
+  if((b = e.target.closest('[data-as]'))){ st.areaSort = b.dataset.as; renderAreas(); return; }
+  if((b = e.target.closest('.ix button[data-a]'))){ setArea(+b.dataset.a); st.q = ''; qEl.value = ''; setView('modules'); return; }
+  if((b = e.target.closest('button[data-w]'))){ showCiting(+b.dataset.w); return; }
+  if((b = e.target.closest('button[data-i]'))) openModule(+b.dataset.i);
+});
+detailEl.addEventListener('click', e => {
+  let b;
+  if(e.target.closest('#d-close')){ closeDetail(); return; }
+  if((b = e.target.closest('[data-copy]'))){ copyText(b, b.dataset.copy); return; }
+  if((b = e.target.closest('button[data-w]'))){ showCiting(+b.dataset.w); return; }
+  if((b = e.target.closest('button[data-i]'))) openModule(+b.dataset.i);
+});
+function showCiting(w){ st.work = w; st.q = ''; qEl.value = ''; st.area = -1; st.sub = ''; st.mg = st.mc = st.cv = st.cj = false; syncFilters(); if(window.matchMedia('(max-width:1080px)').matches){ st.sel = -1; detailEl.hidden = true; } setView('modules'); }
+let qTimer = 0;
+qEl.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => {
+  st.q = qEl.value.trim();
+  if(st.view === 'areas' || st.view === 'about'){ if(st.q) setView('modules'); }
+  else render();
+}, 170); });
+$('f-area').addEventListener('change', e => { setArea(+e.target.value); renderModules(); listEl.scrollTop = 0; setHash(st.area >= 0 ? 'a-' + AREAS[st.area][0] : 'modules'); });
+$('f-sub').addEventListener('change', e => { st.sub = e.target.value; renderModules(); listEl.scrollTop = 0; });
+['mg', 'mc', 'cv', 'cj'].forEach(k => $('f-' + k).addEventListener('change', e => { st[k] = e.target.checked; renderModules(); listEl.scrollTop = 0; }));
+$('f-sort').addEventListener('change', e => { st.sort = e.target.value; renderModules(); listEl.scrollTop = 0; });
+$('f-work').addEventListener('click', () => { st.work = -1; syncFilters(); renderModules(); });
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement !== qEl && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); qEl.focus(); }
+  else if(e.key === 'Escape' && !detailEl.hidden) closeDetail();
+});
+window.addEventListener('hashchange', applyHash);
+
+// ---------- start ----------
+$('n-areas').textContent = fmt(TOT.areas); $('n-modules').textContent = fmt(TOT.modules); $('n-sources').textContent = fmt(TOT.works); $('n-megas').textContent = fmt(TOT.mega);
+$('prov').innerHTML = '<a href="../index.html">All fields</a> · An unofficial index of <code>PaperLib/' + FIELD + '</code> in Google DeepMind\'s PaperLib, a Lean 4 library: ' + fmt(TOT.modules) + ' modules and ' + fmt(TOT.thm_pub) + ' public theorems as of ' + TOT.sha_date + '. The formalizations are AI-generated, so check a statement before relying on it.';
+fillAreaSelect(); syncFilters(); ftStatus();
+renderAreas(); applyHash();
+loadIdx().then(() => {
+  ftStatus();
+  if(st.view !== 'areas' && st.view !== 'about') render();
+  if(pendingModule >= 0){ openModule(pendingModule, true); pendingModule = -1; }
+  return loadWorks().catch(() => {});
+}).then(() => {
+  if(!idxReady) return;
+  syncFilters();
+  if(st.view === 'sources' || (st.view === 'modules' && terms.length && listEl.scrollTop < 60)) render();
+  const conn = navigator.connection;
+  if(conn && conn.saveData) ftStatus(); else loadAllDet();
+}).catch(e => { idxError = String(e.message || e); ftStatus(); if(st.view !== 'areas' && st.view !== 'about') render(); });
+})();
+</script>
+</body>
+</html>
