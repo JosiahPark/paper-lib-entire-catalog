@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Abhyankar–Moh–Suzuki Epimorphism Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicGeometry/AffineSurfaceFibration/AbhyankarMohSuzuki.lean#L325"
+ },
+ {
+  "title": "Kodaira–Akizuki–Nakano Vanishing Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicGeometry/Cohomology/KodairaAkizukiNakano.lean#L651"
+ },
+ {
+  "title": "Cafure–Matera Explicit Affine Hypersurface Point-Count Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicGeometry/LangWeilHypersurface/CafureMatera.lean#L400"
+ }
+]

@@ -1,0 +1,145 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AbelianModuliSingularLocus,Abelian Moduli Singular Locus,12,301,394,62,0,0,7742
+AbelianVarieties,Abelian Varieties,2,114,123,68,0,0,2213
+AbelianVariety,Abelian Variety,79,2327,2985,777,5,39,76440
+AdicSpace,Adic Space,6,212,259,69,0,0,4159
+AdicThickeningSystem,Adic Thickening System,7,314,390,99,0,0,5810
+AffineGroupScheme,Affine Group Scheme,8,284,297,130,0,0,5988
+AffineSpace,Affine Space,19,598,819,144,0,0,17689
+AffineSurfaceFibration,Affine Surface Fibration,57,1150,1707,257,0,6,56466
+AlgebraicCycle,Algebraic Cycle,7,343,379,63,0,0,6883
+AnalyticMinimalModel,Analytic Minimal Model,6,295,312,68,0,0,4946
+AnalyticSpace,Analytic Space,6,170,259,116,0,0,5558
+Analytification,Analytification,15,497,621,145,3,16,14573
+Arakelov,Arakelov,63,4466,4935,681,0,0,68158
+ArakelovGeometry,Arakelov Geometry,4,255,313,134,0,0,5196
+Arithmetic,Arithmetic,44,1636,2233,470,0,0,49568
+ArithmeticOkounkovFujita,Arithmetic Okounkov Fujita,8,248,365,67,0,0,9492
+ArithmeticSiuDifference,Arithmetic Siu Difference,9,251,295,64,0,0,7003
+ArtinModuli,Artin Moduli,60,888,1290,441,0,12,59020
+Berkovich,Berkovich,20,775,821,143,0,0,13573
+Birational,Birational,22,1153,1419,292,2,14,24610
+BlasiusRogawskiEichlerShimura,Blasius Rogawski Eichler Shimura,7,168,244,37,0,0,7659
+Blowup,Blowup,12,373,487,109,0,0,8242
+BridgelandStability,Bridgeland Stability,10,389,519,104,0,0,10063
+BrillNoetherModuli,Brill Noether Moduli,49,1244,1747,503,0,0,55114
+CalabiYau,Calabi Yau,13,622,676,123,0,0,8578
+CartierDivisor,Cartier Divisor,3,203,220,35,0,0,2698
+Chow,Chow,4,143,167,43,0,0,3718
+ChowGroup,Chow Group,12,370,487,97,0,0,13196
+Cohomology,Cohomology,211,3630,7079,2980,1,12,238837
+Compactification,Compactification,5,218,224,51,0,0,3385
+Cover,Cover,2,163,169,15,0,0,1740
+Curves,Curves,29,1242,1445,280,0,0,27295
+DModules,D Modules,24,791,1137,235,0,0,20765
+Deformation,Deformation,11,568,646,208,0,0,11260
+DeformationTheory,Deformation Theory,8,297,331,99,0,0,5870
+DegenerationsUnobstructedFano,Degenerations Unobstructed Fano,7,359,382,92,0,0,5151
+Derived,Derived,7,229,293,119,0,0,5652
+DerivedCategory,Derived Category,21,796,951,343,0,0,19373
+DerivedFourierMukai,Derived Fourier Mukai,6,120,186,81,0,0,6682
+DerivedSheaves,Derived Sheaves,11,216,254,127,0,0,6112
+Descent,Descent,5,176,205,41,0,0,3441
+Differential,Differential,8,331,407,104,0,0,8016
+Divisor,Divisor,23,1081,1181,272,0,0,18607
+DonaldsonThomas,Donaldson Thomas,7,582,663,138,0,0,7944
+DuVal,Du Val,10,532,614,88,0,0,8002
+EffectiveCartierDivisor,Effective Cartier Divisor,6,211,243,29,0,0,4496
+EllipticCurve,Elliptic Curve,51,1792,2422,371,0,3,52302
+Endomorphism,Endomorphism,10,226,263,56,0,0,5514
+Enumerative,Enumerative,24,1401,1652,215,0,0,23683
+EquivariantCohomology,Equivariant Cohomology,5,204,244,45,0,0,5453
+EtaleCohomology,Etale Cohomology,7,298,343,128,0,0,5779
+EtaleSixFunctors,Etale Six Functors,2,68,127,47,0,2,2877
+Fano,Fano,8,453,564,136,0,0,7276
+FiniteEtale,Finite Etale,13,267,372,102,0,0,12659
+FlagVarieties,Flag Varieties,29,1211,1433,357,0,0,26163
+FlagVariety,Flag Variety,17,694,833,229,2,6,15327
+Foliation,Foliation,17,654,734,128,0,0,13837
+FormalScheme,Formal Scheme,9,367,436,131,0,0,8635
+Frobenius,Frobenius,5,155,189,59,0,0,4168
+GIT,GIT,11,790,889,178,0,0,12180
+Geometrically,Geometrically,7,184,269,34,0,0,6090
+GoodQueryLocally,Good Query Locally,5,216,220,32,0,0,2840
+Grassmannian,Grassmannian,15,440,542,154,0,0,11042
+GroupScheme,Group Scheme,9,370,404,96,0,0,6452
+HilbertScheme,Hilbert Scheme,14,437,588,148,0,0,11647
+HodgeStructure,Hodge Structure,44,1642,2201,726,1,6,45628
+IdealSheaf,Ideal Sheaf,5,276,319,35,0,0,4234
+IntersectionNumber,Intersection Number,4,143,168,35,0,0,2885
+IntersectionTheory,Intersection Theory,7,345,398,62,0,0,6100
+K3Degeneration,K3 Degeneration,3,247,268,49,0,0,2391
+K3Surface,K3 Surface,15,1211,1317,272,0,0,15555
+LangWeilHypersurface,Lang Weil Hypersurface,50,796,1282,148,0,0,48269
+LineBundle,Line Bundle,19,453,546,177,0,0,12639
+LinearSystem,Linear System,7,183,270,42,0,0,8370
+LogCrystallineCohomology,Log Crystalline Cohomology,14,456,554,173,0,0,8943
+LogGeometry,Log Geometry,3,399,412,84,0,0,3664
+MinimalModelProgram,Minimal Model Program,13,582,716,91,0,0,12323
+ModularCurve,Modular Curve,14,664,771,155,0,0,11473
+Modules,Modules,30,875,1129,385,0,0,23277
+Moduli,Moduli,20,1096,1196,334,1,3,18207
+ModuliCurveK3,Moduli Curve K3,176,2622,3494,863,5,3,150471
+Morphisms,Morphisms,27,819,991,204,0,0,22842
+Motives,Motives,24,1080,1262,416,0,0,21156
+MotivicHomotopy,Motivic Homotopy,14,505,611,281,0,0,13746
+MotivicIntegrationLogarithmic,Motivic Integration Logarithmic,10,309,331,79,0,0,5469
+NewtonOkounkov,Newton Okounkov,10,499,544,83,0,0,6079
+NodalCurveSpecialization,Nodal Curve Specialization,6,202,233,53,0,0,4082
+NonarchimedeanMongeAmpere,Nonarchimedean Monge Ampere,135,1641,2703,449,0,0,122121
+Noncommutative,Noncommutative,9,497,610,264,0,0,11285
+NoriConnectivityLefschetz,Nori Connectivity Lefschetz,62,1282,1809,515,0,0,64430
+Normalization,Normalization,6,310,341,56,0,0,5776
+OpenImmersion,Open Immersion,4,122,128,19,0,0,2259
+ParahoricFlag,Parahoric Flag,73,1783,2494,621,0,0,75398
+PerverseSheaves,Perverse Sheaves,47,1315,1629,437,2,26,38259
+Picard,Picard,9,343,434,114,0,0,8363
+PicardFunctor,Picard Functor,3,170,182,44,0,0,2909
+PlaneCurveBranch,Plane Curve Branch,7,172,278,72,0,0,8597
+PolarizationsLimitingMixed,Polarizations Limiting Mixed,12,608,748,115,0,0,12492
+Positivity,Positivity,21,926,1140,190,0,0,23490
+Prismatization,Prismatization,7,467,537,189,0,0,7005
+ProfiniteRigidityLattices,Profinite Rigidity Lattices,8,403,429,70,0,0,5777
+ProjectiveBundle,Projective Bundle,10,499,534,96,0,0,6892
+ProjectiveEmbeddings,Projective Embeddings,12,433,554,78,0,0,11553
+ProjectiveFoliation,Projective Foliation,1,38,43,4,0,0,467
+ProjectiveSpace,Projective Space,60,1752,2476,560,0,0,57179
+ProjectiveSpectrum,Projective Spectrum,17,491,686,180,0,0,15115
+QuantumFlag,Quantum Flag,7,384,423,122,0,0,6722
+RationalPoint,Rational Point,5,206,224,47,0,0,4521
+Real,Real,46,1369,1745,338,0,0,47472
+RealMatrix,Real Matrix,9,378,533,120,0,0,9543
+ReductiveGroupTorsor,Reductive Group Torsor,16,477,622,181,0,0,14663
+RegularLocus,Regular Locus,4,101,113,11,0,0,1748
+RelativeProj,Relative Proj,18,296,439,111,0,0,9341
+ResolutionOfSingularities,Resolution Of Singularities,130,1729,2912,414,1,29,135247
+RiemannRoch,Riemann Roch,13,524,681,135,0,0,11829
+Rigid,Rigid,20,1147,1253,276,0,0,18580
+Scheme,Scheme,66,3097,3430,837,0,0,58250
+SemiInfiniteFlag,Semi Infinite Flag,18,401,731,183,0,0,18068
+ShimuraVarieties,Shimura Varieties,9,645,736,194,0,0,10592
+ShimuraVariety,Shimura Variety,16,719,923,203,0,0,16889
+Singularity,Singularity,55,2013,2551,673,2,0,52088
+SingularityTheory,Singularity Theory,26,1250,1506,400,0,0,26855
+Sites,Sites,7,301,352,149,0,0,7222
+SphericalFlagVariety,Spherical Flag Variety,65,1371,2335,724,0,2,72051
+Stability,Stability,11,585,670,157,0,0,10795
+Stack,Stack,20,846,941,445,4,17,20023
+SupersingularK3Unirationality,Supersingular K3 Unirationality,6,289,353,88,0,0,7013
+Surface,Surface,34,1845,2322,371,3,10,37875
+SurfaceSingularity,Surface Singularity,12,463,611,151,0,0,12945
+TangentPositivity,Tangent Positivity,68,1001,1802,545,3,18,68827
+ThetaFunction,Theta Function,7,330,357,74,0,0,5494
+Threefold,Threefold,6,511,557,122,0,0,6368
+TiltStability,Tilt Stability,5,295,343,62,0,0,4398
+TopologicalLineArrangements,Topological Line Arrangements,14,399,573,99,0,0,10668
+Toric,Toric,62,1894,2438,587,0,0,62191
+Tropical,Tropical,17,828,990,285,0,0,18234
+UnitaryPELShimuraModuli,Unitary PEL Shimura Moduli,9,448,680,187,0,0,10173
+VanishingCycles,Vanishing Cycles,7,362,474,136,0,0,8467
+Variety,Variety,34,843,1120,106,0,0,31340
+VectorBundle,Vector Bundle,18,733,892,243,0,0,15924
+WeightedProjectiveLine,Weighted Projective Line,16,630,693,173,0,0,8611
+WeilDivisor,Weil Divisor,10,344,396,100,0,0,8088
+WeilRestriction,Weil Restriction,10,192,298,136,0,0,10522
+WonderfulModel,Wonderful Model,12,193,398,142,0,0,11881
