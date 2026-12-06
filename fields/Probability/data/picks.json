@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Sanov's large deviation theorem on Polish Borel spaces",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Probability/LargeDeviations/SanovPolish.lean#L695"
+ },
+ {
+  "title": "Neyman–Pearson Existence Theorem at Every Significance Level",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Probability/Decision/NeymanPearson.lean#L667"
+ },
+ {
+  "title": "Kolmogorov–Chentsov Hölder Modification Theorem on Compact Intervals",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Probability/StochasticProcess/KolmogorovContinuity/Modification.lean#L101"
+ }
+]

@@ -1,0 +1,156 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AffineRecurrence,Affine Recurrence,4,115,154,18,1,4,3177
+AffineTermStructure,Affine Term Structure,21,260,387,61,0,0,20680
+AncestralGraph,Ancestral Graph,9,351,529,89,0,0,9967
+AntiConcentration,Anti Concentration,21,500,757,59,0,0,20526
+ArakInequality,Arak Inequality,13,238,392,63,0,0,12189
+BanachRegularVariation,Banach Regular Variation,7,224,316,30,0,0,6421
+BivariateFractionalBrownian,Bivariate Fractional Brownian,6,123,243,36,0,0,6064
+BmIndependence,Bm Independence,1,93,102,29,0,0,1043
+BorelCantelli,Borel Cantelli,8,315,396,20,0,0,7553
+BranchingProcess,Branching Process,78,2644,3791,564,0,0,80029
+BrownianExcursion,Brownian Excursion,3,131,161,24,0,0,2867
+BrownianMotion,Brownian Motion,115,2682,3988,450,0,0,115789
+BrownianPotential,Brownian Potential,9,236,312,28,0,0,9830
+Cdf,Cdf,25,1138,1329,89,0,0,20672
+CentralLimitTheorem,Central Limit Theorem,183,2932,5015,529,1,4,178443
+CharacteristicFunction,Characteristic Function,15,304,392,16,0,0,11123
+Combinatorics,Combinatorics,217,5817,8241,1079,0,0,215479
+CompoundPoisson,Compound Poisson,3,66,86,11,0,0,3625
+Concentration,Concentration,414,8710,13825,1222,0,0,403272
+Conditional,Conditional,6,202,317,34,0,0,7190
+ConditionallyFreeProbability,Conditionally Free Probability,13,274,354,51,0,0,7944
+ConfigurationModel,Configuration Model,7,314,424,89,0,0,8195
+ContactProcessPhaseTransition,Contact Process Phase Transition,56,1430,1957,405,0,0,59270
+Contextuality,Contextuality,4,166,244,72,0,0,5160
+Control,Control,80,3700,4540,867,0,0,83404
+ConvexOrder,Convex Order,33,1275,1729,143,0,0,32975
+Copula,Copula,38,1537,1899,221,0,0,30147
+Coupling,Coupling,57,2374,2850,298,2,7,53414
+CoveringHittingTimes,Covering Hitting Times,17,545,726,66,0,0,14251
+Decision,Decision,194,7913,9626,1563,0,0,175673
+Density,Density,7,191,247,10,0,0,4224
+Diffusion,Diffusion,207,5641,8118,970,2,12,214988
+DiscreteRandomMatrix,Discrete Random Matrix,4,205,218,34,1,3,3156
+Distributions,Distributions,498,16518,21767,1851,0,0,440831
+DysonDiffusion,Dyson Diffusion,1,83,89,16,3,6,1497
+EastModel,East Model,11,469,590,106,0,0,10342
+EmpiricalProcess,Empirical Process,147,4428,6097,637,0,0,146788
+Ergodic,Ergodic,41,1469,2036,254,0,0,41026
+Exchangeability,Exchangeability,24,1027,1318,217,0,0,23328
+ExtendedExpectation,Extended Expectation,1,40,46,3,0,0,826
+ExtremeValue,Extreme Value,95,2424,3519,332,0,0,95557
+Filtering,Filtering,26,1271,1591,252,0,0,27848
+FiltrationEnlargement,Filtration Enlargement,6,314,372,51,0,0,7028
+Finance,Finance,17,437,496,91,0,0,11223
+FiniteFreeProbability,Finite Free Probability,8,234,356,27,0,0,8198
+FirstPassagePercolation,First Passage Percolation,4,152,187,52,1,2,3820
+FreeConvolution,Free Convolution,17,470,754,55,0,0,18831
+FreeProbability,Free Probability,28,1258,1631,259,0,0,28456
+FunctionalLimit,Functional Limit,45,1034,1508,162,0,0,39457
+GammaBetaThinning,Gamma Beta Thinning,4,143,186,26,0,0,4491
+Gaussian,Gaussian,112,2732,4116,428,0,0,104886
+GaussianComparison,Gaussian Comparison,9,190,343,22,0,0,9234
+GaussianConvolution,Gaussian Convolution,7,308,444,26,0,0,8134
+GaussianCorrelation,Gaussian Correlation,13,177,431,48,0,0,11478
+GaussianDiscrepancy,Gaussian Discrepancy,17,255,388,120,0,0,14341
+GaussianTail,Gaussian Tail,38,868,1299,69,0,0,28733
+GeneratingFunction,Generating Function,13,489,602,46,0,0,10942
+GenericChaining,Generic Chaining,24,757,1112,117,1,2,27666
+GraphicalModel,Graphical Model,29,1474,1865,340,0,0,30836
+GroupTesting,Group Testing,12,508,633,97,0,0,13293
+HaarFactorization,Haar Factorization,3,137,145,15,0,0,2563
+HarmonizableStable,Harmonizable Stable,4,107,166,20,0,0,3704
+HermiteProjectionGames,Hermite Projection Games,6,104,160,34,0,0,5213
+HypoellipticDiffusion,Hypoelliptic Diffusion,53,1259,1733,228,0,0,58229
+IncreasingSubsequence,Increasing Subsequence,10,245,378,53,0,0,10186
+Independence,Independence,52,1687,2242,180,0,0,46084
+InteractingParticle,Interacting Particle,16,762,1075,178,0,0,18756
+InteractingParticleSystem,Interacting Particle System,42,2083,2561,391,1,5,40907
+JacobiContinuedFraction,Jacobi Continued Fraction,4,157,206,14,0,0,3490
+JumpDirichletHeatKernel,Jump Dirichlet Heat Kernel,180,2776,4088,405,0,5,191467
+KacRiceOneDim,Kac Rice One Dim,10,186,323,45,0,0,12090
+Kernel,Kernel,40,1598,1889,271,2,18,37184
+LargeDeviations,Large Deviations,86,2568,3465,347,0,0,87444
+LevyProcess,Levy Process,116,3210,4803,591,0,0,117288
+LinearQuadraticGaussian,Linear Quadratic Gaussian,12,447,545,59,0,0,14658
+LogSobolev,Log Sobolev,33,609,1084,90,0,0,32453
+LongRangeDependence,Long Range Dependence,9,298,464,43,0,0,9926
+Malliavin,Malliavin,50,1502,1985,223,0,0,41164
+MarcumQ,Marcum Q,3,34,35,1,0,0,806
+MarkovBranching,Markov Branching,11,180,312,38,0,0,9646
+MarkovChain,Markov Chain,213,7866,9846,1341,1,0,197972
+MarkovGame,Markov Game,9,345,462,81,0,0,9551
+MarkovProcess,Markov Process,207,6874,9217,1256,0,0,219178
+MarkovianBSDEDiffusion,Markovian BSDE Diffusion,7,374,398,61,0,0,6481
+MarkovianEvolvingGraph,Markovian Evolving Graph,9,164,224,49,0,0,6920
+Martingale,Martingale,147,3693,5392,728,0,0,139825
+MatedCRT,Mated CRT,3,131,146,27,1,2,2186
+MatrixSampling,Matrix Sampling,7,96,202,20,0,0,8240
+MetricGraphSkewDiffusion,Metric Graph Skew Diffusion,9,463,558,77,0,0,7468
+MixingCutoff,Mixing Cutoff,10,301,374,39,0,0,8946
+Moments,Moments,162,4473,6057,446,0,0,141077
+MonteCarlo,Monte Carlo,66,2815,3383,477,0,0,62519
+MultivariateExtremeValue,Multivariate Extreme Value,7,230,317,52,0,0,7176
+NormSubgaussianVector,Norm Subgaussian Vector,3,78,112,10,0,0,3055
+OperatorFreeProbability,Operator Free Probability,7,170,259,56,0,0,6210
+OptimalStopping,Optimal Stopping,24,1025,1311,184,0,0,23684
+OrientedPercolation,Oriented Percolation,3,146,169,32,2,4,2421
+PacBayes,Pac Bayes,10,156,318,13,0,0,11834
+ParabolicSPDE,Parabolic SPDE,135,2540,3206,431,0,0,139443
+Percolation,Percolation,72,2748,3725,600,7,11,74682
+Permuton,Permuton,16,488,708,105,0,0,15225
+PointProcess,Point Process,94,2869,4008,492,0,0,91947
+PopoviciuVariance,Popoviciu Variance,1,22,27,2,0,0,653
+Possibility,Possibility,14,549,599,71,0,0,7880
+ProbabilisticMetric,Probabilistic Metric,10,349,399,61,0,0,5501
+ProbabilityMassFunction,Probability Mass Function,16,691,820,138,0,0,12721
+Process,Process,28,859,1186,184,0,0,26081
+PureJumpProcess,Pure Jump Process,7,274,345,45,0,0,7525
+Quantile,Quantile,9,308,413,38,0,0,9774
+Quantization,Quantization,3,173,227,20,0,0,3779
+Queueing,Queueing,76,3723,4594,617,0,0,73805
+RademacherMenshov,Rademacher Menshov,1,18,31,7,0,0,1104
+RandomAssignment,Random Assignment,14,406,444,62,0,0,13378
+RandomKeyGraph,Random Key Graph,7,117,147,23,0,0,5959
+RandomMatrix,Random Matrix,313,6417,11427,1602,2,0,319819
+RandomMatrixUniversality,Random Matrix Universality,532,9186,13859,2091,0,10,581615
+RandomMeasure,Random Measure,19,672,827,78,0,0,19252
+RandomWalk,Random Walk,177,4814,7018,1014,2,20,172425
+RegularVariation,Regular Variation,10,252,376,30,0,0,9807
+Renewal,Renewal,51,1399,1836,184,0,0,43460
+ReversibleDiffusion,Reversible Diffusion,6,142,172,20,2,4,6018
+RoughPath,Rough Path,41,1337,1656,230,0,0,33983
+SDE,SDE,14,204,368,46,0,0,14585
+SPDE,SPDE,45,427,853,110,1,3,42169
+SakhanenkoQuantile,Sakhanenko Quantile,11,188,255,12,0,0,9112
+SelfNormalized,Self Normalized,15,284,375,24,0,0,14984
+SetValuedMartingale,Set Valued Martingale,7,137,169,33,0,0,6677
+SingularSPDE,Singular SPDE,220,3988,5654,815,0,0,236987
+SkorokhodSpace,Skorokhod Space,28,1106,1491,213,0,0,29101
+SparseRandomMatrix,Sparse Random Matrix,7,106,213,19,0,0,6842
+SpikedSampleCovariance,Spiked Sample Covariance,81,1608,2225,243,0,13,87793
+SpinGlassConformalKPZ,Spin Glass Conformal KPZ,178,3895,5741,1042,3,21,197723
+StatisticalMechanics,Statistical Mechanics,115,4227,5571,1073,3,21,107795
+SteinMethod,Stein Method,44,1285,1906,133,0,0,43384
+StochasticAiry,Stochastic Airy,17,363,627,109,1,3,16567
+StochasticAiryBeta,Stochastic Airy Beta,9,172,363,46,0,0,10588
+StochasticApproximation,Stochastic Approximation,61,1135,1758,229,0,0,60620
+StochasticCalculus,Stochastic Calculus,167,3078,5047,501,1,5,161955
+StochasticControl,Stochastic Control,11,161,422,49,0,0,13237
+StochasticDifferentialEquation,Stochastic Differential Equation,68,1455,2183,225,0,0,68357
+StochasticGeometry,Stochastic Geometry,45,1601,2086,252,0,0,40883
+StochasticGroup,Stochastic Group,2,82,100,21,0,0,1538
+StochasticIntegration,Stochastic Integration,21,423,586,59,0,0,17492
+StochasticOrder,Stochastic Order,10,261,376,43,0,0,7662
+StochasticPartialDifferentialEquation,Stochastic Partial Differential Equation,12,525,636,83,0,0,12945
+StochasticProcess,Stochastic Process,79,2095,2962,369,0,0,72930
+StochasticWishart,Stochastic Wishart,19,642,799,136,0,0,18841
+SublinearExpectation,Sublinear Expectation,15,906,974,103,0,0,11704
+SuperBrownianMotion,Super Brownian Motion,13,280,387,37,0,0,12079
+Tightness,Tightness,1,79,82,4,0,0,1267
+TreeHeatKernel,Tree Heat Kernel,11,506,715,105,0,0,13093
+TreeMeasure,Tree Measure,1,65,71,15,0,0,1140
+VariationalSPDE,Variational SPDE,49,714,966,65,0,0,51584
+WassersteinCLT,Wasserstein CLT,3,77,96,15,1,6,2987
+WeakConvergence,Weak Convergence,10,215,347,48,0,0,8392
