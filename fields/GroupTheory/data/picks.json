@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Burger–Mozes Local-to-Global Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/GroupTheory/AsymptoticRigidity/TreeRigidity.lean#L917"
+ },
+ {
+  "title": "Elek–Szabó extension theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/GroupTheory/Sofic/Permanence.lean#L677"
+ },
+ {
+  "title": "Kaloujnine–Krasner Universal Extension Embedding Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/GroupTheory/WreathProduct/KaloujnineKrasnerLamplighter/KaloujnineKrasnerGrowth.lean#L170"
+ }
+]

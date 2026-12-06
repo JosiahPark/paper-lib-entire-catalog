@@ -1,0 +1,98 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Abelianization,Abelianization,10,526,543,113,0,0,7981
+AffineWeyl,Affine Weyl,6,404,496,84,0,0,6516
+Amenable,Amenable,40,1927,2246,312,0,0,37401
+ArithmeticHypergeometric,Arithmetic Hypergeometric,10,408,536,67,0,0,10307
+ArithmeticLattice,Arithmetic Lattice,8,445,527,58,0,0,8108
+Artin,Artin,14,617,1025,222,0,0,16999
+AsymptoticRigidity,Asymptotic Rigidity,119,3040,3658,714,3,15,114350
+Automorphism,Automorphism,31,1703,2094,407,0,0,29354
+BassSerre,Bass Serre,13,565,675,169,0,0,12207
+BassSerreCyclicJSJTwist,Bass Serre Cyclic JSJ Twist,10,536,746,136,0,0,11216
+BoundedCohomology,Bounded Cohomology,16,834,1007,180,0,0,14214
+BoundedConjugacy,Bounded Conjugacy,3,93,107,5,1,6,1995
+Braid,Braid,49,2211,2745,615,4,32,46920
+CP1Group,CP1 Group,5,48,95,12,1,1,3320
+Centralizer,Centralizer,10,163,317,26,0,0,9826
+Cohomology,Cohomology,7,298,396,160,0,0,8529
+Commutator,Commutator,18,598,784,110,0,0,15542
+CompactLie,Compact Lie,9,390,529,136,0,0,11038
+ComplexReflectionGroup,Complex Reflection Group,9,921,1073,218,1,0,9672
+Coset,Coset,14,605,644,80,1,3,10748
+Coxeter,Coxeter,87,3957,4977,806,1,3,87584
+DifferenceBasis,Difference Basis,2,124,132,7,1,12,1721
+ElementOrderSum,Element Order Sum,11,341,423,22,0,0,9133
+Ends,Ends,9,232,316,75,0,0,10069
+Equations,Equations,25,1007,1254,245,1,2,23092
+Exponent,Exponent,11,286,582,111,0,0,11321
+ExteriorPower,Exterior Power,13,775,884,179,0,0,13625
+Factorization,Factorization,8,486,518,64,0,0,6831
+FarrellCohomology,Farrell Cohomology,11,224,396,153,0,0,11918
+Finite,Finite,110,3312,4514,674,2,19,95711
+FiniteAbelian,Finite Abelian,21,804,1053,148,0,0,19239
+FiniteSimpleGroup,Finite Simple Group,114,2301,3291,607,15,190,101346
+FinitelyPresentedSemigroup,Finitely Presented Semigroup,8,437,575,145,0,0,7853
+FixedSubgroup,Fixed Subgroup,6,212,218,48,0,0,4482
+Formation,Formation,7,523,614,87,0,0,8262
+FreeAbelianGroup,Free Abelian Group,5,273,323,64,0,0,5762
+FreeGroup,Free Group,39,1733,2172,384,0,0,37821
+Geometric,Geometric,87,2691,3530,838,5,14,76180
+GeometricGroupTheory,Geometric Group Theory,33,1467,1794,442,0,0,30110
+GeometricHyperbolic,Geometric Hyperbolic,10,273,380,113,0,0,12237
+GraphOfGroups,Graph Of Groups,8,421,522,126,0,0,6746
+GroupAction,Group Action,91,5299,5749,1487,0,7,76557
+GroupCohomology,Group Cohomology,12,687,765,244,0,0,12697
+GroupExtension,Group Extension,9,415,481,115,0,0,8005
+GroupHomology,Group Homology,9,312,361,141,0,0,5051
+Growth,Growth,27,629,866,112,0,0,25262
+Holomorph,Holomorph,11,552,588,94,0,0,8495
+HomotopyBraid,Homotopy Braid,7,407,586,152,0,0,8251
+Hyperbolic,Hyperbolic,6,251,311,39,0,19,5441
+HyperbolicProjectionHierarchy,Hyperbolic Projection Hierarchy,58,1210,1887,385,1,23,50234
+Index,Index,9,181,269,32,0,0,6011
+InverseSemigroup,Inverse Semigroup,17,958,1311,268,0,0,18829
+Kazhdan,Kazhdan,12,355,483,96,0,0,13346
+KazhdanConstant,Kazhdan Constant,13,238,518,98,0,0,16763
+LatticeNormalReflection,Lattice Normal Reflection,23,443,519,39,0,0,21285
+LatticeSubgroup,Lattice Subgroup,5,375,401,41,0,0,5229
+LimitGroup,Limit Group,6,212,270,52,0,0,4619
+MarkedGroup,Marked Group,11,803,853,198,0,0,9841
+MeklerGroup,Mekler Group,6,299,307,30,0,0,3800
+Monoid,Monoid,21,1282,1495,260,0,0,21933
+Nilpotent,Nilpotent,34,1185,1541,332,0,0,30637
+OneRelator,One Relator,11,223,319,58,0,0,9034
+Order,Order,22,685,866,79,1,12,18410
+OrderOfElement,Order Of Element,14,330,587,44,0,5,14127
+PGroup,P Group,63,2103,2775,462,0,0,60172
+Perm,Perm,86,3106,3853,533,1,4,73483
+PowerGraph,Power Graph,14,624,789,91,1,5,12977
+Presentation,Presentation,44,1560,2157,538,0,0,39057
+Profinite,Profinite,47,1671,1973,347,4,4,40393
+PropertyTau,Property Tau,4,150,195,26,1,8,3855
+Pushout,Pushout,9,452,538,93,0,0,8619
+Quotient,Quotient,8,377,426,97,0,0,5740
+QuotientGroup,Quotient Group,5,312,333,54,0,0,4731
+Reidemeister,Reidemeister,3,109,129,17,0,0,1968
+RightAngledArtin,Right Angled Artin,14,476,759,161,0,0,14341
+Schreier,Schreier,4,189,262,67,0,0,4845
+SemidirectProduct,Semidirect Product,29,1264,1435,312,1,2,24284
+Semigroup,Semigroup,185,11033,12771,2773,1,3,178016
+Sequenceable,Sequenceable,10,345,387,53,0,0,6656
+SingerCycle,Singer Cycle,7,213,323,50,0,0,7138
+SmallCancellation,Small Cancellation,10,243,305,49,0,0,10849
+Sofic,Sofic,14,557,703,134,0,0,13121
+Solvable,Solvable,16,357,542,110,0,0,16414
+SpecialLinearTwo,Special Linear Two,24,306,660,111,0,0,22795
+SpecificGroups,Specific Groups,54,2824,3447,649,1,5,51747
+StrictlyBurnside,Strictly Burnside,3,120,135,24,1,8,2169
+Subgroup,Subgroup,75,2843,3259,513,0,0,64137
+SubgroupGrowth,Subgroup Growth,9,469,535,88,0,0,7701
+SubsetProduct,Subset Product,3,103,121,14,0,0,2606
+Sylow,Sylow,4,154,227,29,0,0,3988
+SylowIntersection,Sylow Intersection,9,194,292,29,0,7,8048
+Thompson,Thompson,14,781,1047,151,0,0,14447
+Torsion,Torsion,21,1059,1169,180,1,2,18338
+TreeInvariant,Tree Invariant,7,239,311,32,0,0,5759
+TriangleGroup,Triangle Group,9,386,512,99,0,0,7156
+VerbalConciseness,Verbal Conciseness,7,302,335,47,1,2,6617
+WreathProduct,Wreath Product,7,339,418,108,0,0,7484
