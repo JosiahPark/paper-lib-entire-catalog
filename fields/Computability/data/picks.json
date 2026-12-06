@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Hindley–Rosen Commutation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/TermRewriting/ConfluenceCriticalPairs/NewmanKnuthBendixRpo.lean#L247"
+ },
+ {
+  "title": "Cook–Levin Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/CookLevin/Reduction.lean#L143"
+ },
+ {
+  "title": "Universal Martin-Löf Test Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/AlgorithmicRandomness/UniversalTest.lean#L580"
+ }
+]

@@ -1,0 +1,24 @@
+# Megatheorems in PaperLib/Computability
+
+[← All fields](../../README.md)
+
+A *megatheorem* is a well-known result from the literature that PaperLib **states but does not prove**: it is backed by a private Lean axiom, and anything tagged `@[megatheorem_corollary]` depends on one. There are **9** in `PaperLib/Computability`, with **38** tagged corollaries across 10 modules. Because the statements are unproved, a misformulation would not be caught by Lean.
+
+
+## Algorithmic Randomness
+
+- **Nies's C.e. Low-for-Martin-Löf-Random Bounding Theorem** — `nies_ce_isLowForMartinLofRandom_cover` in [`PaperLib.Computability.AlgorithmicRandomness.NiesBounding`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/AlgorithmicRandomness/NiesBounding.lean). Sources: [Nies 2005](https://doi.org/10.1016/j.aim.2004.10.006); [Nies 2009](https://doi.org/10.1093/acprof:oso/9780199230761.001.0001); [Downey & Hirschfeldt 2010](https://doi.org/10.1007/978-0-387-68441-3)
+
+## Complexity
+
+- **Austrin--Khot--Safra Unique Games Hardness of Independent Set** — `austrin_khot_safra_independentSet_hardness` in [`PaperLib.Computability.Complexity.AustrinKhotSafra`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/AustrinKhotSafra.lean). Sources: [O'Donnell 2014](https://doi.org/10.1017/cbo9781139814782); [Trevisan 2011](https://doi.org/10.1090/s0273-0979-2011-01361-1)
+- **Chuzhoy--Gao--Li--Nanongkai--Peng--Saranurak Deterministic Bicriteria Balanced Cut Theorem** — `cglnps_bicriteria_balancedEdgeCut` in [`PaperLib.Computability.Complexity.BalancedCut.Pillar`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/BalancedCut/Pillar.lean). Sources: [Khandekar, Rao & Vazirani 2009](https://doi.org/10.1145/1538902.1538903); [Hoory, Linial & Wigderson 2006](https://doi.org/10.1090/s0273-0979-06-01126-8); [Yao 1981](https://doi.org/10.1145/322261.322274)
+- **Jerrum–Sinclair–Vigoda Almost-Uniform Bipartite Perfect-Matching Sampler** — `jerrumSinclairVigoda_almostUniform_bipartite_perfectMatching` in [`PaperLib.Computability.Complexity.BipartiteMatchingSampling`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/BipartiteMatchingSampling.lean). Sources: [Jerrum, Sinclair & Vigoda 2004](https://doi.org/10.1145/1008731.1008738)
+- **Babai's Quasipolynomial-Time Theorem for Graph Isomorphism** — `babai_graphIso_quasiPolyTime` in [`PaperLib.Computability.Complexity.GraphIsomorphismPillar`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/GraphIsomorphismPillar.lean). Sources: [Babai 2016](https://doi.org/10.1145/2897518.2897542)
+- **Polynomial-gap approximate graph coloring $\mathrm{NP}$-hardness pillar: for every exponent $k \ge 1$, there exists a threshold $N \ge 3$ such that for all $N \** — `khotHuangKowz_clique_pow_isPromiseNPHard` in [`PaperLib.Computability.Complexity.PromiseCSP.CliqueColoringHardness`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/PromiseCSP/CliqueColoringHardness.lean). Sources: [Khot 2001](https://doi.org/10.1109/sfcs.2001.959936); [Huang 2013](https://doi.org/10.1007/978-3-642-40328-6_17); [Krokhin, Opršal, Wrochna & Živný 2023](https://doi.org/10.1137/20m1378223)
+- **Raghavendra--Tan Randomized Polynomial-Time Minimum Bisection Approximation** — `raghavendra_tan_minBisection` in [`PaperLib.Computability.Complexity.RaghavendraTan`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/RaghavendraTan.lean). Sources: [Raghavendra & Tan 2012](https://doi.org/10.1137/1.9781611973099.33)
+- **Dinur–Steurer Sharp Logarithmic Set Cover Gap Reduction** — `dinurSteurer_threeSAT_to_setCover` in [`PaperLib.Computability.Complexity.RazSafra`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/Complexity/RazSafra.lean). Sources: [Dinur & Steurer 2013](https://doi.org/10.48550/arxiv.1305.1979); [Arora & Barak 2009](https://doi.org/10.1017/cbo9780511804090)
+
+## Turing Degree
+
+- **Blass–Hirst–Simpson $(\omega + 1)$-Jump Upper Bound for Hindman's Theorem** — `blassHirstSimpson_omegaPlusOne_upperBound` in [`PaperLib.Computability.TuringDegree.EffectiveHindman`](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/TuringDegree/EffectiveHindman.lean). Sources: [Blass, Hirst & Simpson 1987](https://doi.org/10.1090/conm/065/891245)
