@@ -1,0 +1,20 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Capacity,Capacity,22,1019,1217,168,0,0,18060
+Constructions,Constructions,53,1852,2111,315,0,0,37812
+Covering,Covering,29,999,1219,109,0,0,27866
+Current,Current,2,131,177,36,0,0,2279
+Decomposition,Decomposition,2,33,56,4,0,0,2026
+EuclideanConfiguration,Euclidean Configuration,5,82,147,45,1,1,4389
+Function,Function,172,5983,7732,858,0,0,161777
+Geometric,Geometric,208,6097,8371,1181,3,12,202457
+Group,Group,51,1835,2205,283,0,0,46585
+Integral,Integral,182,6286,8157,979,1,1,169901
+MeasurableSpace,Measurable Space,15,632,667,85,0,0,9611
+Measure,Measure,156,6216,7574,1066,1,3,135369
+OptimalTransport,Optimal Transport,235,6820,9189,1046,0,0,234696
+OuterMeasure,Outer Measure,5,308,337,44,0,0,4973
+PiSystem,Pi System,3,77,119,10,0,0,3310
+RadialProjection,Radial Projection,6,82,147,19,1,8,6099
+Selection,Selection,5,104,160,16,0,0,4507
+SetAlgebra,Set Algebra,7,510,530,46,0,0,6706
+VectorMeasure,Vector Measure,15,434,574,88,0,0,13007

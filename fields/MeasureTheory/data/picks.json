@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Daniell–Stone representation theorem on integration lattices",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/MeasureTheory/Integral/DaniellStone.lean#L898"
+ },
+ {
+  "title": "Chewi–Pooladian Entropic Contraction Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/MeasureTheory/OptimalTransport/EntropicContraction.lean#L567"
+ },
+ {
+  "title": "Lorentz–Luxemburg Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/MeasureTheory/Function/BanachFunctionSpace/FatouKoethe.lean#L1332"
+ }
+]
