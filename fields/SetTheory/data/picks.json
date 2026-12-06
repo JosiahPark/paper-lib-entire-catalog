@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Arsenin–Kunugui Uniformization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/SetTheory/Descriptive/ArseninKunugui/Pillar.lean#L47"
+ },
+ {
+  "title": "Bartoszyński–Hrušák Theorem for the Asymptotic Density-Zero Ideal",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/SetTheory/Cardinal/BartoszynskiAdditivity.lean#L348"
+ },
+ {
+  "title": "Miller–Truss Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/SetTheory/Cofinality/BartoszynskiSlalomCichon.lean#L1176"
+ }
+]
