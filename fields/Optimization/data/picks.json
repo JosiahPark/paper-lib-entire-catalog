@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Dennis–Moré theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Optimization/FirstOrder/BFGSConvergence.lean#L530"
+ },
+ {
+  "title": "Ghouila–Houri theorem in row-bipartition form",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Optimization/IntegerProgramming/EquitableBicoloring.lean#L717"
+ },
+ {
+  "title": "Taylor–Hendrickx–Glineur interpolation theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Optimization/Convex/ConvexInterpolation/Interpolation.lean#L481"
+ }
+]

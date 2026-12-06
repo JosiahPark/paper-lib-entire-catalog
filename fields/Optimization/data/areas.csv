@@ -1,0 +1,110 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+ADMM,ADMM,11,397,463,72,0,0,11989
+AcceleratedGradientFlow,Accelerated Gradient Flow,10,355,487,83,0,0,11632
+AdaptiveSubmodular,Adaptive Submodular,10,271,410,104,0,0,8579
+AffinelyConstrained,Affinely Constrained,2,119,146,26,0,0,2065
+AlphaFairness,Alpha Fairness,1,49,54,4,0,0,945
+AugmentedLagrangian,Augmented Lagrangian,13,377,421,70,0,0,9824
+Benders,Benders,9,346,361,62,0,0,6899
+BigM,Big M,15,721,739,71,0,0,8669
+Bilevel,Bilevel,32,1160,1300,249,0,0,26022
+BlockCoordinateDescent,Block Coordinate Descent,3,93,117,11,0,0,2370
+BoxProjection,Box Projection,14,742,817,103,0,0,11471
+BranchFlow,Branch Flow,8,369,434,85,0,0,7265
+BurerMonteiro,Burer Monteiro,9,159,192,40,0,0,7587
+CardinalityConstrained,Cardinality Constrained,1,58,64,8,0,0,940
+ChanceConstrained,Chance Constrained,26,948,1171,157,0,0,24075
+Combinatorial,Combinatorial,180,8491,9947,1911,1,2,167743
+Complementarity,Complementarity,31,1347,1618,237,0,0,29431
+Compression,Compression,14,468,570,55,0,0,10511
+Conic,Conic,198,8015,9844,1316,0,0,179986
+ConsensusBased,Consensus Based,6,199,223,36,0,0,5427
+ConservativeJacobian,Conservative Jacobian,9,115,185,29,0,0,7727
+Control,Control,429,15741,19992,3016,1,1,421037
+Convex,Convex,110,4570,5278,769,0,0,98509
+CoordinateDescent,Coordinate Descent,8,217,247,43,0,0,6379
+CrossEntropy,Cross Entropy,1,84,88,14,0,0,1140
+DecisionDiagram,Decision Diagram,13,995,1153,280,0,0,15398
+DifferenceSystem,Difference System,1,39,59,13,0,0,1424
+DiscreteAllocation,Discrete Allocation,5,289,339,51,0,0,4360
+DistributionallyRobust,Distributionally Robust,4,88,110,14,0,0,4256
+DynamicNetworkTransport,Dynamic Network Transport,7,147,203,32,0,0,6012
+DynamicProgramming,Dynamic Programming,15,629,757,209,0,0,14716
+EdgeConcave,Edge Concave,1,74,85,11,0,0,932
+EllipsoidSimplex,Ellipsoid Simplex,1,53,64,8,0,0,808
+FeedbackLinearization,Feedback Linearization,7,272,341,56,0,0,7059
+FirstOrder,First Order,471,17050,20412,2462,0,0,421140
+Fractional,Fractional,24,1071,1205,138,0,0,18463
+FrankWolfe,Frank Wolfe,9,280,364,33,0,0,9212
+GameTheory,Game Theory,157,7771,9080,1755,0,0,147859
+GaussianEllipsoid,Gaussian Ellipsoid,1,23,28,1,0,0,1077
+GeometricProgramming,Geometric Programming,8,343,399,56,0,0,6230
+GlobalOptimization,Global Optimization,17,1104,1218,210,0,0,16030
+GomoryCut,Gomory Cut,4,285,316,59,0,0,3872
+HighOrder,High Order,21,754,913,100,0,0,18876
+InputConvexNetwork,Input Convex Network,9,448,523,111,0,0,8021
+IntegerProgramming,Integer Programming,152,6795,8152,1385,0,0,136579
+InteriorPoint,Interior Point,11,575,679,91,0,0,11775
+IntervalContractor,Interval Contractor,3,310,332,51,0,0,3284
+InventoryControl,Inventory Control,12,299,397,70,0,0,12255
+LatticeFree,Lattice Free,12,266,400,37,0,0,11142
+LinearProgramming,Linear Programming,91,3765,4531,937,2,3,87528
+MatrixCompletion,Matrix Completion,3,107,147,17,0,0,2967
+MeanAmbiguity,Mean Ambiguity,1,36,46,8,0,0,970
+MetricRegularity,Metric Regularity,8,407,432,57,0,0,6162
+Minimax,Minimax,54,1364,1770,157,0,0,44520
+ModelFreeControl,Model Free Control,3,85,94,17,0,0,2489
+MomentDuality,Moment Duality,7,152,223,18,0,0,6259
+MonotoneEquation,Monotone Equation,7,355,385,35,0,0,6803
+MonotoneOperator,Monotone Operator,97,3864,4409,439,0,0,88716
+MultiPointControl,Multi Point Control,1,5,14,1,0,0,758
+Multiobjective,Multiobjective,48,2619,2851,347,0,0,41255
+NaturalGradient,Natural Gradient,7,274,291,56,0,0,5025
+Nonconvex,Nonconvex,73,3045,3613,448,0,0,68547
+NonconvexProximal,Nonconvex Proximal,1,61,77,11,0,0,1381
+NonlinearProgramming,Nonlinear Programming,128,5118,5982,851,0,0,114429
+NonsmoothOptimization,Nonsmooth Optimization,32,1144,1360,117,0,0,26057
+Online,Online,5,241,319,47,0,0,5821
+OnlineConvex,Online Convex,16,610,777,98,0,0,16285
+OptimalControl,Optimal Control,5,172,250,23,0,0,6845
+OptimalSearch,Optimal Search,7,303,358,50,0,0,6568
+Performative,Performative,8,273,294,27,0,0,6780
+PiecewiseLinear,Piecewise Linear,13,648,729,86,0,0,11985
+PrimalDual,Primal Dual,25,914,1083,180,0,0,24043
+PseudoConvex,Pseudo Convex,1,27,28,2,0,0,589
+QuadricSeparation,Quadric Separation,8,85,116,7,0,0,6744
+QuantizedSplitting,Quantized Splitting,1,51,51,8,0,0,730
+QuasiFejer,Quasi Fejer,5,182,213,16,0,0,4450
+QuasiVariationalInequality,Quasi Variational Inequality,1,21,23,3,0,0,627
+Quasidifferential,Quasidifferential,7,432,535,52,0,0,9566
+Qubo,Qubo,10,598,721,171,0,0,10465
+RiemannianGradient,Riemannian Gradient,8,199,241,36,0,0,6202
+Robust,Robust,28,904,1119,159,0,0,26987
+RobustControl,Robust Control,14,488,649,122,0,0,13118
+SONC,SONC,11,297,427,80,0,0,11747
+ScaledRelativeGraph,Scaled Relative Graph,9,665,829,120,0,0,9315
+Scheduling,Scheduling,30,1467,1916,429,0,0,30607
+SecondOrder,Second Order,19,835,1010,131,0,0,20506
+SelfConcordant,Self Concordant,14,390,636,86,0,0,12589
+SetOptimization,Set Optimization,8,530,569,56,0,0,6203
+SimplexPolynomial,Simplex Polynomial,1,111,120,20,0,0,1167
+SlidingMode,Sliding Mode,7,215,267,44,0,0,5044
+Sparse,Sparse,4,190,228,27,0,0,3156
+SparseSphere,Sparse Sphere,1,70,77,9,0,0,921
+StateTriggered,State Triggered,1,83,93,12,0,0,1022
+SteepestDescent,Steepest Descent,7,431,466,38,0,0,6727
+Stochastic,Stochastic,39,1494,1991,259,0,0,40078
+StochasticCompositional,Stochastic Compositional,7,147,210,38,0,0,6010
+StochasticProgramming,Stochastic Programming,19,844,965,191,0,0,15662
+Submodular,Submodular,15,570,784,105,0,0,14117
+SubmodularityRatio,Submodularity Ratio,15,525,609,101,0,0,13776
+SuccessiveConvex,Successive Convex,8,205,262,16,0,0,7560
+SumOfSquares,Sum Of Squares,58,2166,2835,360,0,0,59030
+Superiorization,Superiorization,1,63,75,10,0,0,1463
+SupportVectorMachine,Support Vector Machine,1,98,109,20,0,0,1025
+TrustRegion,Trust Region,34,1700,1965,208,0,0,33374
+UnitVectorControl,Unit Vector Control,2,118,128,11,0,0,1739
+VariationalAnalysis,Variational Analysis,265,8716,10998,884,0,0,251198
+VariationalStability,Variational Stability,14,526,618,58,0,0,10993
+WassersteinDRO,Wasserstein DRO,17,355,495,45,0,0,14580
+Waterfilling,Waterfilling,1,37,56,6,0,0,1347
