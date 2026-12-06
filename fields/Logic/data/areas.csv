@@ -1,0 +1,32 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AlgebraicLogic,Algebraic Logic,19,1223,1420,311,0,0,21135
+AnswerSet,Answer Set,7,528,531,139,0,0,6258
+Arithmetic,Arithmetic,16,684,1088,361,0,0,17936
+Bisimulation,Bisimulation,15,834,937,182,0,0,12969
+Constructive,Constructive,16,597,728,375,0,0,10854
+Denumerable,Denumerable,6,292,385,97,0,0,6777
+Equiv,Equiv,7,185,189,20,0,0,2481
+FirstOrder,First Order,7,346,516,226,0,0,7519
+Function,Function,7,169,172,9,0,0,2192
+Fuzzy,Fuzzy,3,216,274,60,0,0,3469
+Godel,Godel,5,251,420,97,0,0,6089
+HoareRefinement,Hoare Refinement,2,94,102,19,0,0,1743
+Intuitionistic,Intuitionistic,34,3212,3615,578,0,0,37093
+LinearLogic,Linear Logic,11,973,1050,215,0,0,11904
+ManyValued,Many Valued,49,4832,5173,970,0,0,48060
+MatrixLogic,Matrix Logic,26,1345,1750,617,0,0,24649
+Modal,Modal,72,6580,7296,1417,0,0,74629
+NeighborhoodModal,Neighborhood Modal,11,1215,1271,235,0,0,12209
+NonClassical,Non Classical,49,4300,4582,940,0,0,45628
+ProofComplexity,Proof Complexity,9,505,651,205,0,0,9770
+ProofTheory,Proof Theory,82,4081,4997,1545,1,2,73431
+Propositional,Propositional,20,1417,1568,234,0,0,18535
+QuantumAlgebra,Quantum Algebra,20,1422,1506,382,0,0,17540
+Realizability,Realizability,6,257,505,267,0,0,8205
+ReverseMathematics,Reverse Mathematics,42,2599,3314,775,0,0,43583
+SecondOrder,Second Order,27,807,1207,730,0,0,32191
+SmallObject,Small Object,3,280,283,29,0,0,3396
+Substructural,Substructural,18,1051,1227,278,0,0,17483
+TeamSemantics,Team Semantics,7,597,642,145,0,0,7054
+Temporal,Temporal,20,840,1045,259,0,0,20356
+TransitionSystem,Transition System,14,916,1059,154,0,0,13582

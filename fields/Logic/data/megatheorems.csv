@@ -1,0 +1,2 @@
+declaration,title,module,sources,source_url
+milnerSystem_isCompleteFor_procSemEq,Grabmayer's Completeness Theorem for Milner's Proof System,PaperLib.Logic.ProofTheory.MilnerCompleteness,Grabmayer 2022,https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Logic/ProofTheory/MilnerCompleteness.lean

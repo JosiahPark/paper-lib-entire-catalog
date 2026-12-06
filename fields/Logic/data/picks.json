@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Goldblatt–Thomason Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Logic/Modal/KripkeGoldblattThomason.lean#L336"
+ },
+ {
+  "title": "Kirby–Paris Hydra termination theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Logic/Arithmetic/FastGrowingWainerKetSolov/WainerHydraHierarchy.lean#L1218"
+ },
+ {
+  "title": "Kruskal–Buchholz Termination Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Logic/ProofTheory/LexicographicPathOrder/Basic.lean#L550"
+ }
+]
