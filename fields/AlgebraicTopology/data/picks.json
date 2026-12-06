@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Bestvina–Mess Boundary Cohomology Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/Cohomology/BestvinaMess.lean#L244"
+ },
+ {
+  "title": "Alexander–Newman Edge-Move Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/SimplicialComplex/AlexanderNewman.lean#L791"
+ },
+ {
+  "title": "Bagchi–Datta combinatorial sphere recognition theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/SimplicialComplex/BagchiDatta.lean#L784"
+ }
+]
