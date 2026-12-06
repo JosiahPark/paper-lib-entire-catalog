@@ -1,0 +1,49 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Asymptotic,Asymptotic,99,2321,3389,406,0,0,90629
+Bayesian,Bayesian,77,3123,3736,534,0,0,69582
+Causal,Causal,43,2505,3049,566,0,0,41864
+Classification,Classification,16,933,1044,125,0,0,12836
+ClopperPearson,Clopper Pearson,1,47,50,2,0,0,705
+Clustering,Clustering,12,606,672,111,0,0,9034
+CoinBetting,Coin Betting,7,456,557,42,0,0,6301
+Confidence,Confidence,10,656,767,112,0,0,11746
+Conformal,Conformal,14,356,470,66,0,0,10925
+DecisionTheory,Decision Theory,9,388,486,114,0,0,9457
+Dependence,Dependence,43,1337,1852,181,0,0,34967
+Depth,Depth,14,408,598,61,0,0,14558
+Estimation,Estimation,69,2796,3396,487,0,0,61994
+ExperimentalDesign,Experimental Design,4,207,251,34,0,0,4625
+ExponentialFamily,Exponential Family,8,361,446,56,0,0,8040
+ExtremeValue,Extreme Value,3,226,264,33,0,0,4013
+GaussianProcess,Gaussian Process,34,1145,1464,194,0,0,33010
+GeneralizedLinear,Generalized Linear,10,482,556,91,0,0,10522
+GoodnessOfFit,Goodness Of Fit,22,651,881,123,0,0,20115
+GraphicalModel,Graphical Model,4,294,370,51,0,0,5614
+Hierarchical,Hierarchical,1,79,79,10,0,0,1082
+HighDimensional,High Dimensional,145,3871,5523,594,0,0,144340
+HypothesisTesting,Hypothesis Testing,14,605,722,130,0,0,13360
+InferentialModel,Inferential Model,14,598,653,78,0,0,10061
+IsotonicRegression,Isotonic Regression,9,572,682,90,0,0,9016
+KernelDiscrepancy,Kernel Discrepancy,9,132,245,37,0,0,8564
+KernelMethod,Kernel Method,9,279,412,51,0,0,9395
+LinearModel,Linear Model,32,1409,1771,240,0,0,32109
+LowDegree,Low Degree,7,288,353,59,0,0,6435
+Minimax,Minimax,9,225,294,48,0,0,7916
+MultipleTesting,Multiple Testing,21,1010,1236,177,0,0,20936
+Multivariate,Multivariate,21,908,1106,143,0,0,20488
+Nonparametric,Nonparametric,144,4685,5992,725,0,0,126048
+OptimalDesign,Optimal Design,16,486,586,86,0,0,11520
+Resampling,Resampling,22,777,1007,113,0,0,20694
+RidgeRegression,Ridge Regression,1,39,41,5,0,0,672
+Robust,Robust,22,911,1096,145,0,0,20027
+SampleCovariance,Sample Covariance,8,172,226,19,0,0,6241
+Semiparametric,Semiparametric,11,365,445,77,0,0,7607
+Sequential,Sequential,42,1694,2202,277,0,0,43738
+Spatial,Spatial,4,188,226,46,0,0,3610
+SpatialPeriodogram,Spatial Periodogram,10,390,493,56,0,0,9081
+Sufficiency,Sufficiency,12,402,511,64,0,0,12911
+SurveySampling,Survey Sampling,8,345,420,66,0,0,8204
+Survival,Survival,49,1721,2161,198,0,0,47632
+TimeSeries,Time Series,65,1999,2815,347,0,0,63457
+TwoSampleTest,Two Sample Test,18,715,901,120,0,0,17974
+Whitening,Whitening,5,152,157,23,0,0,2609

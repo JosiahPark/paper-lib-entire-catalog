@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Lehmann–Scheffé UMVUE theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Statistics/Sufficiency/GaussianCompleteness.lean#L913"
+ },
+ {
+  "title": "Neyman–Fisher Factorization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Statistics/Sufficiency/LehmannScheffe.lean#L502"
+ },
+ {
+  "title": "Pokorný–Laketa–Nagy (2022) Minimization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Statistics/Depth/HalfspaceDepth/FlagHalfspace.lean#L1204"
+ }
+]
