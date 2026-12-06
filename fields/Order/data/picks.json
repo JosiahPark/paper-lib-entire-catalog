@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Hofmann–Mislove Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Order/Domain/HofmannMislove.lean#L1010"
+ },
+ {
+  "title": "Emerson–Jutla Parity-Game Evaluation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Order/FixedPoint/BekicMuCalculus.lean#L1229"
+ },
+ {
+  "title": "Doignon–Ducamp–Falmagne Biorder Representation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Order/Interval/BiorderRepresentation.lean#L285"
+ }
+]
