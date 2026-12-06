@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Plan: a reference catalog read like the back-of-book index of an analysis text. Titles and prose in a
+   scientific-publishing serif, controls in a plain sans, Lean identifiers in mono. One loud element: the
+   highlighter yellow that marks search hits and the selected entry. Layout: header, filter strip, list | detail. */
+:root{--bg:#EDF0F4;--surface:#FBFCFD;--ink:#121926;--muted:#566174;--line:#D0D7E1;--accent:#2343A6;--mark:#F7DB5E;--mark-ink:#121926;--warn:#9A4208;--warn-bg:#FBEEDF;--chip:#E2E7EE;
+  --display:"STIX Two Text","Times New Roman",serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F131A;--surface:#161C26;--ink:#E4E9F0;--muted:#97A3B4;--line:#2A3443;--accent:#9DB2FF;--mark:#7C6712;--mark-ink:#FFF6CF;--warn:#F2A766;--warn-bg:#2C2014;--chip:#222B38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F131A;--surface:#161C26;--ink:#E4E9F0;--muted:#97A3B4;--line:#2A3443;--accent:#9DB2FF;--mark:#7C6712;--mark-ink:#FFF6CF;--warn:#F2A766;--warn-bg:#2C2014;--chip:#222B38;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px 0;display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:10px 28px;align-items:end}
+.brand h1{font:600 24px/1.15 var(--display);margin:0;letter-spacing:-.005em;text-wrap:balance}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:13px;max-width:62ch}
+.search{display:flex;flex-direction:column;gap:4px;min-width:0}
+.search input{width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);font-size:16px}
+.search input::placeholder{color:var(--muted)}
+.search small{color:var(--muted);font-size:12px;min-height:18px}
+.views{grid-column:1/-1;display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px 7px;cursor:pointer;color:var(--muted);font-weight:500}
+.views button:hover{color:var(--ink)}
+.views button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--mark)}
+.views .n{font-variant-numeric:tabular-nums;font-weight:400;margin-left:5px;color:var(--muted)}
+.views .about{margin-left:auto}
+@media (max-width:760px){.top{grid-template-columns:1fr;padding:12px 16px 0}.views .about{margin-left:0}}
+</style>
+<header class="top">
+  <div class="brand">
+    <h1 id="h1">PaperLib Catalog</h1>
+    <p id="prov">An index of results in Google DeepMind's PaperLib, a Lean 4 library.</p>
+  </div>
+  <div class="search">
+    <label for="q" hidden>Search the catalog</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search titles, declaration names, authors: Riesz-Thorin, lpOfFinsupp, Hörmander">
+    <small id="ftstatus" aria-live="polite"></small>
+  </div>
+  <nav class="views" role="tablist" aria-label="Views">
+    <button role="tab" data-view="areas" aria-selected="true">Areas<span class="n" id="n-areas"></span></button>
+    <button role="tab" data-view="modules" aria-selected="false">Modules<span class="n" id="n-modules"></span></button>
+    <button role="tab" data-view="sources" aria-selected="false">Cited works<span class="n" id="n-sources"></span></button>
+    <button role="tab" data-view="megatheorems" aria-selected="false">Megatheorems<span class="n" id="n-megas"></span></button>
+    <button role="tab" data-view="about" aria-selected="false" class="about">About this catalog</button>
+  </nav>
+</header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+.filters select{padding:5px 8px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:100%}
+.filters label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+.filters .grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--mark);color:var(--mark-ink);border:0;border-radius:3px;padding:3px 8px;cursor:pointer;font-size:13px;max-width:100%}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){.filters{padding:9px 16px}}
+</style>
+<div class="filters" id="filters" hidden>
+  <select id="f-area" aria-label="Area"></select>
+  <select id="f-sub" aria-label="Sub-area" hidden></select>
+  <label title="Modules that state a literature theorem without proving it"><input type="checkbox" id="f-mg"> states a megatheorem</label>
+  <label title="Modules with results tagged as depending on a megatheorem"><input type="checkbox" id="f-mc"> depends on one</label>
+  <label title="Modules whose annotations note a divergence between the Lean definition and the textbook one"><input type="checkbox" id="f-cv"> has caveats</label>
+  <label title="Modules whose annotations link a declaration to a conjecture"><input type="checkbox" id="f-cj"> states a conjecture</label>
+  <button class="pill" id="f-work" hidden title="Remove this filter"><span id="f-work-t"></span> ✕</button>
+  <span class="grow"></span>
+  <label>Sort <select id="f-sort" aria-label="Sort"><option value="rel">Best match</option><option value="name">Module name</option><option value="size">Most theorems</option></select></label>
+</div>
+
+<style>
+.panes{flex:1;min-height:0;display:flex}
+.list{flex:1;min-width:0;overflow:auto;padding:14px 20px 40px;scroll-behavior:auto}
+.count{color:var(--muted);font-size:13.5px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.count button{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.empty{max-width:60ch;color:var(--muted);padding:24px 0}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:900px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-bottom:1px solid var(--line);padding:11px 12px 12px 12px;cursor:pointer}
+.row:hover{background:var(--surface)}
+.row[aria-current="true"]{background:var(--surface);border-left-color:var(--mark)}
+.row-title{display:block;font:600 17.5px/1.3 var(--display);text-wrap:balance}
+.row-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:3px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row-meta .mod{font-family:var(--mono);font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.row-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font:400 15px/1.45 var(--display);color:var(--ink);max-width:78ch}
+.tag{display:inline-block;background:var(--chip);border-radius:2px;padding:0 6px;font-size:12px;line-height:1.6;white-space:nowrap}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.katex{font-size:1em}
+.tex{font-family:var(--mono);font-size:.85em}
+.more{margin:14px 0;color:var(--muted);font-size:13px}
+
+/* Areas: a back-of-book index */
+.ix{columns:270px;column-gap:36px;max-width:1500px}
+.ix h2{font:600 20px/1 var(--display);margin:16px 0 4px;break-after:avoid;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ix h2:first-child{margin-top:0}
+.ix button{display:flex;align-items:baseline;gap:6px;width:100%;background:none;border:0;padding:2.5px 0;cursor:pointer;text-align:left;break-inside:avoid;font-size:14.5px}
+.ix button:hover .ix-name{text-decoration:underline}
+.ix-dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:16px;opacity:.6}
+.ix-n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.ix-name sup{color:var(--warn);font-weight:600;line-height:0}
+.ixbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{background:var(--surface);border:0;padding:4px 10px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Sources and megatheorems */
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:9px 12px;border-bottom:1px solid var(--line);max-width:900px}
+.src-cite{font:400 15.5px/1.4 var(--display)}
+.src-cite b{font-weight:600}
+.src-n{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src-link{font-size:12.5px;grid-column:1/-1;overflow-wrap:anywhere}
+.mg-name{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+
+/* About */
+.about-body{max-width:68ch;font:400 16px/1.55 var(--display)}
+.about-body h2{font:600 19px/1.25 var(--display);margin:22px 0 6px}
+.about-body h2:first-child{margin-top:0}
+.about-body p{margin:0 0 10px}
+.about-body dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 10px;font-family:var(--body);font-size:14.5px}
+.about-body dt{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.about-body dd{margin:0}
+@media (max-width:760px){.list{padding:12px 16px 40px}.src{grid-template-columns:1fr}}
+</style>
+<main class="panes">
+  <section class="list" id="list" tabindex="-1" aria-label="Results"></section>
+
+<style>
+.detail{width:min(47%,760px);min-width:380px;border-left:1px solid var(--line);background:var(--surface);overflow:auto;padding:16px 24px 48px}
+.d-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.d-head h2{font:600 23px/1.2 var(--display);margin:0;text-wrap:balance}
+.d-close{background:none;border:1px solid var(--line);border-radius:3px;padding:3px 9px;cursor:pointer;white-space:nowrap;font-size:13px}
+.d-mod{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 0}
+.d-mod code{font-size:13px;background:var(--bg);padding:3px 7px;border-radius:2px}
+.btn{background:var(--surface);border:1px solid var(--ink);border-radius:3px;padding:3px 9px;cursor:pointer;font-size:13px;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover{background:var(--bg)}
+.d-stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}
+.d-stats b{font-weight:600}
+.d-warn{background:var(--warn-bg);border-left:4px solid var(--warn);padding:9px 12px;margin:14px 0 0;font-size:14px}
+.d-warn strong{color:var(--warn)}
+.d-warn ul{margin:6px 0 0;padding-left:18px}
+.detail h3{font:600 15px/1.3 var(--body);margin:22px 0 6px}
+.detail h3 small{font-weight:400;color:var(--muted);margin-left:6px}
+.prose{font:400 16px/1.55 var(--display);max-width:70ch}
+.prose p{margin:0 0 9px}
+.prose ul,.prose ol{margin:0 0 9px;padding-left:22px}
+.prose li{margin:0 0 6px}
+.lit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;max-width:70ch}
+.lit li{font:400 15.5px/1.5 var(--display)}
+.lit .who{display:block;font:400 12.5px/1.4 var(--body);color:var(--muted);margin-top:1px}
+.refs{margin:0;padding-left:20px;max-width:70ch;font:400 15px/1.45 var(--display)}
+.refs li{margin:0 0 6px}
+.refs .role{font:400 12px var(--body);color:var(--muted)}
+.cav{margin:0;padding-left:20px;max-width:70ch;font-size:14px}
+.cav li{margin:0 0 6px}
+.deps{display:flex;flex-wrap:wrap;gap:5px 8px;font-family:var(--mono);font-size:12px}
+.deps button{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font:inherit;overflow-wrap:anywhere;text-align:left}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.cmd code{background:var(--bg);padding:4px 8px;border-radius:2px;font-size:12.5px}
+.loading{color:var(--muted);padding:12px 0}
+@media (max-width:1080px){.detail{position:fixed;inset:0;width:auto;min-width:0;border-left:0;z-index:5;padding:14px 16px 48px}}
+</style>
+  <aside class="detail" id="detail" hidden aria-label="Module details" tabindex="-1"></aside>
+</main>
+
+<script type="application/json" id="meta">{"totals":{"modules":5075,"areas":104,"thm_pub":174310,"thm_tot":230520,"defs":42507,"lines":5044253,"instances":4512,"mega":75,"megacor":319,"megacor_modules":49,"caveats":1320,"caveat_modules":769,"conj_modules":61,"works":3346,"lit_records":10281,"tauceti_modules":3004,"sha":"91adefe6461210c45db016e24d90cbff62062886","sha_date":"2026-12-05"},"areas":[["Affine","Affine",15,0,950,127,0,[["CevaMenelausFundamental",1],["CubeSimplexChainInterop",1],["Galilean",5],["OrderedAffine",3],["PseudoGalilean",2],["ToricNewtonFanInterop",1],["TorusOrbitSaturationInterop",1]]],["AffineDifferentialGeometry","Affine Differential Geometry",64,15,1554,294,0,[["ChengYauClassification",39],["HyperbolicSphere",3],["LorentzModel",3]]],["AffineIsoperimetric","Affine Isoperimetric",3,79,62,9,0,[]],["BlaschkePetkantschin","Blaschke Petkantschin",14,82,384,116,0,[]],["BoundedSymmetricDomain","Bounded Symmetric Domain",20,96,784,129,0,[]],["BrakkeFlow","Brakke Flow",8,116,465,78,0,[]],["Building","Building",15,124,744,178,0,[]],["CRHypersurface","CR Hypersurface",11,139,469,108,0,[]],["CirclePacking","Circle Packing",5,150,464,74,0,[]],["CohnElkies","Cohn Elkies",12,155,307,99,0,[]],["Complex","Complex",138,167,5845,1424,4,[["Analytic",2],["CRHypersurface",9],["CRManifold",10],["ChernWeilDegree",3],["ComplexGeometricAnalysis",1],["FanoKStability",2],["GeneralizedCircle",2],["GeneralizedComplex",2],["HigherComplexStructure",3],["Hyperkahler",1],["JoyceStructure",6],["KahlerRicci",2],["Norden",6],["OeljeklausToma",3],["Pluripotential",2]]],["ComplexAnalytic","Complex Analytic",9,305,153,16,0,[]],["ComplexGeometricAnalysis","Complex Geometric Analysis",192,314,3891,1102,0,[["BandoMabuchi",39],["DonaldsonUhlenbeckYau",2],["KahlerRicci",1],["MabuchiEnergy",2],["SlopeStability",2]]],["Contact","Contact",100,506,5070,1382,1,[["ContactHerglotz",2],["FloerPeriodPSSInterop",1],["Kenmotsu",3]]],["Convex","Convex",481,606,14891,2325,8,[["BanaszczykLatticeWidth",1],["BodyQuermassInterop",2],["BorsukCovering",4],["Busemann",5],["CentroaffineSupport",9],["ConeSectionVolume",2],["ConeSubgroup",4],["ConicIntrinsicVolume",6],["ConstantWidth",3],["ConvexPosition",2],["ConvolutionBody",3],["DualCurvature",4],["DynFarkhi",1],["EdgewiseSubdivision",2],["Epigraph",4],["FlatAsymptote",3],["Heilbronn",4],["Helly",3],["HomotheticBoundary",2],["HomotheticCovering",4],["HypercubeTiling",1],["InnerParallel",10],["IntegerPointTransform",3],["IsotropicPosition",1],["JohnEllipsoid",2],["LatticeBrunnMinkowski",2],["LogConcaveHMinusOne",2],["LpMinkowski",7],["LpProjectionBody",4],["MahalanobisEllipsoid",1],["MahlerVolume",2],["MeasureNetwork",1],["MinimalEllipsoid",2],["MixedIntegerVolume",3],["MixedVolume",46],["Parallelohedron",7],["Peeling",1],["Piercing",5],["Plank",10],["PointTriangulation",3],["PolyhedralCone",3],["PolyhedralCutting",6],["PolyhedralFan",7],["PolyhedralFrame",2],["Polyhedron",2],["Polytope",50],["PolytopeTriangulation",4],["Position",5],["PseudoCone",13],["Schmuckenschlager",5],["Soltan",3],["SpaceForm",1],["SphericalPolytope",4],["StarDualMixed",3],["Tomography",15],["Transversal",5],["TropicalConvexity",4],["UnconditionalConvex",4],["VenkovMcMullenFdn",1],["Zonoid",10]]],["ConvexBoundary","Convex Boundary",13,1087,258,27,0,[]],["CurvatureFlow","Curvature Flow",15,1100,693,118,0,[]],["Diffeology","Diffeology",16,1115,995,382,0,[]],["Diffeomorphism","Diffeomorphism",14,1131,489,101,0,[["CubeReflection",3]]],["DifferentialGeometry","Differential Geometry",66,1145,3040,495,0,[["ComplexSubmanifold",2],["DoubleForm",5],["FramedCurve",4],["MovingFrame",2],["ParametricSurface",13],["SlantHelix",3],["SurfaceFlex",3],["SurfaceFourFrame",2],["SurfaceFourSpace",3]]],["Discrete","Discrete",56,1211,1406,369,0,[["AperiodicOrder",6],["CoxeterRootAbsOrderInterop",1],["CutAndProject",2],["Delone",4],["HexagonTiling",6],["LatticeCubeTilingFdn",2],["MassPartition",4],["OrientedMatroidZaslavsky",5],["PolynomialPartitionCore",22],["RadonHellyTverberg",2],["VoronoiVertex",2]]],["DiscreteConformal","Discrete Conformal",24,1267,1182,258,0,[]],["DiscreteDifferential","Discrete Differential",11,1291,658,174,0,[["DeRhamHodgeCochainInterop",1],["DiscreteExterior",3],["PiecewiseFlat",3],["WhitneyFormGaussBonnet",4]]],["Euclidean","Euclidean",329,1302,13142,2253,5,[["AffineGrassmannian",2],["AllEven",4],["Bieberbach",6],["BirkhoffPlane",3],["CevianSimplex",2],["CirclePackingFdn",3],["Concircular",2],["ConeSurface",14],["ConfocalConic",2],["CupCap",3],["Curve",1],["DescartesCircle",3],["DisjointAnnuliTree",1],["DistanceSet",5],["ElasticCurve",2],["EllipsoidCovering",2],["EquilateralSet",3],["FermatTorricelli",4],["HilbertBetweenness",1],["HortonSet",2],["HypersurfaceRigidity",8],["IndefiniteDistance",1],["LineEnvelope",2],["MeanValuePotential",2],["NoncrossingTour",2],["OrderType",6],["OrientedCircle",6],["OrigamiConstructibility",4],["OrthocentricSimplex",2],["PermutohedralLattice",3],["PlanarTriangulation",6],["PlanarTrilateration",2],["PointVisibility",2],["PolygonalLinkage",3],["PolygonalVisibility",3],["QuadrilateralMetric",2],["RadicalLine",2],["RationalDistance",5],["RectangularPeg",2],["ReifenbergFlat",2],["RotationalSurface",3],["RuledSurface",2],["RulerCompass",3],["SignedDistance",9],["Simplex",2],["SimplexFacetNormal",3],["SmoothBoundary",1],["SpecialEuclidean",6],["SquareCovering",2],["SquareDiskArea",3],["SteinerTree",3],["Tensegrity",2],["TetrahedronCayleyMenger",3],["TetrahedronTrigonometry",2],["TubularCollar",6],["TwoDistance",2],["WaveFront",1]]],["EuclideanConeSurface","Euclidean Cone Surface",26,1631,621,215,0,[]],["ExteriorCalculus","Exterior Calculus",10,1657,361,56,0,[]],["Finsler","Finsler",64,1667,2992,517,1,[["Complex",5],["LagrangeHamilton",5],["LorentzFinsler",5],["WeakFinsler",1]]],["Foliation","Foliation",21,1731,819,286,0,[["SolvableStructure",3]]],["FractionalPerimeter","Fractional Perimeter",25,1752,453,77,0,[]],["GeneralizedPolygon","Generalized Polygon",12,1777,335,308,0,[]],["GeometricFlow","Geometric Flow",49,1789,1225,253,16,[["BallExteriorBoundaryActInterop",1],["CurveShorteningRicci",1],["EmbedNormalSliceInterop",1],["MorseFlowCategory",2],["WeylSchoutenMultiJetPert",1]]],["GeometricFlowsMinMax","Geometric Flows Min Max",59,1838,1454,359,0,[]],["GeometricStructures","Geometric Structures",7,1897,255,77,0,[["ConfocalQuadric",2]]],["Group","Group",15,1904,489,78,0,[]],["HamiltonianCircle","Hamiltonian Circle",8,1919,326,79,0,[]],["HarmonicSurface","Harmonic Surface",8,1927,308,62,0,[]],["HermitianLie","Hermitian Lie",7,1935,300,87,0,[]],["HermitianManifold","Hermitian Manifold",13,1942,543,198,0,[]],["Hodge","Hodge",13,1955,655,144,0,[["RealSplitting",3]]],["HomogeneousPseudoRiemannian","Homogeneous Pseudo Riemannian",7,1968,500,85,0,[]],["Horofunction","Horofunction",8,1975,357,76,0,[]],["Hyperbolic","Hyperbolic",140,1983,5948,1308,13,[["BallIntersection",2],["CarrierGraph",5],["ComplexHyperbolic",4],["DigitalMetricSpace",1],["HyperbolicPrism",4],["HyperidealTetrahedron",5],["MeanCurvature",6],["Mobius",2],["PattersonSullivan",1],["PoincareIsoperimetric",4],["Quaternionic",5],["SiegelSpace",3],["Simplex",6],["SpinorHorosphere",4],["Trigonometry",3],["WeilPetersson",23]]],["HyperbolicPolyhedra","Hyperbolic Polyhedra",8,2123,681,132,0,[]],["HypercubeTiling","Hypercube Tiling",1,2131,104,21,0,[]],["HyperkahlerHarmonicMorphisms","Hyperkahler Harmonic Morphisms",11,2132,574,83,0,[]],["HyperplaneArrangement","Hyperplane Arrangement",68,2143,2576,681,0,[["Pseudoline",10]]],["HypersurfaceRigidity","Hypersurface Rigidity",20,2211,660,150,0,[]],["Incidence","Incidence",109,2231,2716,5764,0,[["Buekenhout",3],["CircleGeometry",6],["CosetGeometry",7],["GeneralizedQuadrangle",2],["LaguerrePlane",4],["NeutralGeometry",3],["PointConfiguration",68],["PointLine",4],["PolarSpace",6]]],["IndexTheory","Index Theory",102,2340,2557,604,0,[["NormalSynchronousGauge",10],["SphereThreeDirac",3]]],["InformationGeometry","Information Geometry",11,2442,569,159,0,[["Core",3],["FisherRao",8]]],["Integral","Integral",28,2453,1327,187,0,[["GeodesicXRayTransform",7]]],["IsotropicConvex","Isotropic Convex",30,2481,852,101,0,[["Berwald",4]]],["Kahler","Kahler",26,2511,708,161,0,[["DelzantGuilleminPotentialInterop",1],["KodairaHyperkahlerInterop",1],["KolodziejCapacity",6],["LinearHodge",8],["OrientedLines",2],["Submanifold",6]]],["Lie","Lie",154,2537,6316,1493,12,[["BorelIwasawa",2],["CartanConnection",3],["CasimirOperator",2],["CayleyKlein",3],["Cohomology",6],["ComplexGroup",13],["CoregularDual",1],["DamekRicci",3],["ExpLogChartInterop",2],["Exponential",3],["FlagManifold",2],["HermitianLieAlgebra",4],["HomogeneousSpace",5],["IntegralLeaf",4],["LieGroupoidCourant",1],["MatrixLieGroup",3],["MostowCompact",2],["MovingFrame",2],["ParaKahler",2],["RotationGroup",6],["SpecialEuclidean",7],["SymmetricSpace",6]]],["LieGroupoidCourant","Lie Groupoid Courant",9,2691,539,208,0,[]],["LipschitzSingularity","Lipschitz Singularity",2,2700,128,20,0,[]],["Lorentzian","Lorentzian",85,2702,2991,757,0,[["MorseSpacetime",3]]],["Manifold","Manifold",269,2787,9668,2482,2,[["AffineConnection",4],["BundleJet",3],["CompactLieSlice",5],["ConalOrder",3],["CourantAlgebroid",5],["CurvilinearWeb",3],["DeRham",15],["DeRhamCartanInterop",1],["Diffeomorphism",1],["DifferentialOperator",4],["EmbeddedSubmanifold",14],["EulerPoincare",3],["FAlgebroid",4],["FeedbackLinearization",2],["Foliation",1],["Haantjes",4],["HolomorphicForms",3],["InfiniteDimManifolds",13],["JacobiManifold",2],["JetBundle",17],["Kirillov",5],["LieAlgebroid",6],["LieGroupoid",7],["LocalProductSplitting",1],["Morse",1],["MorsePoincare",2],["MovingFrame",1],["OsculatorBundle",4],["PlanarWeb",3],["PoincareHopf",6],["PoissonManifold",10],["QuasiPoisson",3],["StatisticalManifold",3],["Transversality",6],["VBGroupoid",5],["WhitneyTopology",6]]],["MeanCurvatureBernstein","Mean Curvature Bernstein",60,3056,1092,224,0,[]],["MeasureTheory","Measure Theory",50,3116,860,134,3,[["ApproximateTangent",4],["DeGiorgiStructure",3],["IsoperimetricStability",7],["NormalFlowDecomposition",6],["Quasiminimizer",5],["RectifiableCurrent",3],["ReducedBoundary",3],["SphericalPoincare",2],["TangentialDerivative",2],["WeightedPerimeter",7]]],["Metric","Metric",210,3166,7895,1462,0,[["AffineSeparation",2],["Alexandrov",8],["CATKappa",8],["CATZeroPacking",3],["CATZeroSplitting",5],["ComparisonAngle",3],["ConicalBicombing",3],["CutMetric",4],["DeltaConvergence",2],["DiscreteFamily",1],["Diversity",2],["EquivariantGH",5],["FermatSteiner",3],["GromovHausdorff",11],["GromovHausdorffCloud",8],["GromovInterop",2],["HadamardProximal",4],["HilbertMetric",3],["LambdaMetric",2],["LpCompression",5],["MeasureSpace",3],["MedianCubeCompletion",7],["MengerEmbedding",3],["NegativeType",4],["PUniformlyConvex",6],["RealTree",2],["ReshetnyakGluing",3],["ThinSpace",6],["TreeGraded",7],["TreeMetric",4],["TreeOfSpaces",4],["UltralimitCompletion",1],["UniformHyperbolic",5],["WHyperbolic",5]]],["MetricLieGroup","Metric Lie Group",15,3376,1047,210,0,[]],["MetricMagnitude","Metric Magnitude",18,3391,628,99,0,[]],["MinimalSurface","Minimal Surface",27,3409,1162,195,4,[["Allard",4],["FractionalPerimeter",1],["Weierstrass",7]]],["Neutral","Neutral",10,3436,428,54,0,[]],["Orbifold","Orbifold",18,3446,522,244,0,[["AnalyticToricConeInterop",1],["Triangulation",12]]],["Packing","Packing",28,3464,898,144,1,[["AssouadDoublingDimension",1],["BlichfeldtMinkowskiHlawka",1],["DelsarteGegenbauerCohnElk",1],["RectanglePacking",3],["SpherePackingBounds",1],["SquarePacking",5]]],["PlanarCurve","Planar Curve",11,3492,503,76,0,[]],["Poisson","Poisson",8,3503,424,114,0,[["DiracStructure",2],["Metriplectic",4],["PoissonBracket",1]]],["Polygon","Polygon",29,3511,1086,161,0,[["Chord",3],["Convex",3],["Regular",3]]],["PolyhedralNorm","Polyhedral Norm",1,3540,54,4,0,[]],["Polyhedron","Polyhedron",1,3541,30,6,0,[]],["Projective","Projective",28,3542,595,278,0,[["OrbitHilbertMumfordInterop",1],["TopologicalLineArrangements",15]]],["PseudoRiemannian","Pseudo Riemannian",136,3570,6858,1490,0,[["Conformal",11],["Homogeneous",1],["HypersurfaceConstraints",2],["LightlikeSubmanifold",6],["Lorentzian",3],["LorentzianSpacetime",7],["Paracomplex",4]]],["RandomPolytope","Random Polytope",8,3706,164,16,0,[]],["RealAlgebraic","Real Algebraic",80,3714,2334,372,0,[["Neuromanifold",4],["SOSInterop",1],["Subanalytic",4],["Triangular",4]]],["RealAnalytic","Real Analytic",8,3794,366,23,0,[]],["RetractRational","Retract Rational",15,3802,392,64,0,[]],["Riemannian","Riemannian",613,3817,16135,3518,2,[["BoundedEmbedding",2],["BoundedVariation",9],["ClairautSurface",3],["ConformalRigidity",5],["DeRhamVolumeInterop",1],["DiskUniformization",5],["GeodesicConvex",3],["GeodesicFlow",4],["GeodesicTree",4],["GroveShiohamaFlow",1],["Hadamard",10],["HeatKernel",15],["HilbertStiefel",5],["IntrinsicVolume",4],["Isoparametric",5],["Ivory",2],["JacobiMaupertuis",2],["LatticeFlatTorus",6],["LipschitzRigidity",5],["ModelManifold",1],["PohozaevSchoen",2],["PolyLaplacian",6],["Quantization",3],["QuotientSubmersion",3],["RadialCurvatureComparison",4],["RiemannianMetric",1],["SaloffCoste",4],["SemiSymmetricNonMetric",3],["SphereExitTime",1],["SphereHelmholtz",5],["SphereSobolev",9],["SubmanifoldTensor",2],["SubmanifoldVariation",2],["Systole",5],["TorusDirac",8],["TubularVolume",2],["VanishingCotangentOrientInterop",1],["WarpedSlice",3],["WeightedBishopGromov",2],["Yamabe",5]]],["RiemannianMetric","Riemannian Metric",19,4430,534,97,0,[["ConeTransport",11]]],["RobertsonWalker","Robertson Walker",8,4449,213,36,0,[]],["ScatteringDiagram","Scattering Diagram",13,4457,561,161,0,[]],["SchottkySurface","Schottky Surface",10,4470,527,166,0,[]],["SemialgebraicFunction","Semialgebraic Function",6,4480,134,36,0,[]],["SmoothBoundary","Smooth Boundary",24,4486,728,92,0,[]],["SpaceForm","Space Form",30,4510,681,211,0,[["BlaschkeRolling",5],["Quermassintegral",17],["RadialArea",3]]],["SpecialHolonomy","Special Holonomy",8,4540,670,186,0,[]],["Sphere","Sphere",97,4548,3652,567,0,[["LambertProjection",4],["Simplex",3],["SphericalCurve",3],["SphericalDistanceGraph",5],["SphericalPartition",4]]],["SpherePacking","Sphere Packing",33,4645,1117,178,0,[]],["StrebelDessinModuli","Strebel Dessin Moduli",104,4678,1868,502,0,[["CellComplex",2],["MetricRibbon",3],["QuadraticDifferential",3],["RibbonModuli",3],["StrebelPredicate",3]]],["SubRiemannian","Sub Riemannian",71,4782,2338,522,0,[["CayleyHeisenberg",3],["HorizontalConnectivity",8],["QuaternionicHeisenberg",3],["SharpHLS",8]]],["Symmetrization","Symmetrization",7,4853,311,38,0,[["SteinerSchwarzRearrange",1]]],["Symplectic","Symplectic",73,4860,3058,711,0,[["CapacityInterop",1],["ClarkeContactTorunczykCore",11],["FomenkoZieschang",2],["Groupoid",6],["HamiltonianCircle",2],["LiouvilleCompletionCollar",1],["LorentzFinslerMetricsSymplectic",2],["QuantumCohomSeidelModule",1],["RabinowitzChord",4],["ReductiveMetricLie",1]]],["SymplecticContact","Symplectic Contact",10,4933,304,81,0,[]],["SymplecticFloer","Symplectic Floer",50,4943,1112,264,0,[["ConleyZehnder",3],["ContactEnergySurface",2],["ContactOpenBook",2],["HoferCocycle",3],["LagrangianFloer",2],["SpectralInvariant",5],["WeinsteinConjecture",1]]],["TangentialCalculus","Tangential Calculus",8,4993,506,99,0,[]],["ToleratedTverberg","Tolerated Tverberg",4,5001,108,10,1,[]],["Toric","Toric",27,5005,1450,331,0,[["NewtonPolyhedron",2],["ReflexivePolytope",5]]],["ToricArrangement","Toric Arrangement",3,5032,163,49,1,[]],["TorseForming","Torse Forming",2,5035,215,32,0,[]],["TranslatingSoliton","Translating Soliton",6,5037,176,33,1,[]],["Wachspress","Wachspress",1,5043,88,10,0,[]],["WaveFront","Wave Front",23,5044,962,221,0,[]],["WeakFinsler","Weak Finsler",8,5067,558,80,0,[]]],"idx":[["idx-00.json.gz",0,2884],["idx-01.json.gz",2884,2191]],"det":[["det-00.json.gz",0,738],["det-01.json.gz",738,586],["det-02.json.gz",1324,652],["det-03.json.gz",1976,718],["det-04.json.gz",2694,660],["det-05.json.gz",3354,639],["det-06.json.gz",3993,675],["det-07.json.gz",4668,407]],"megas":[["bishop_isPureDimComplexAnalyticSetIn_closure_inter","Bishop's complex-analytic extension theorem",170],["shiffman_isPureDimComplexAnalyticSetIn_closure_inter","Shiffman's metric removability theorem",170],["chenDonaldsonSun_exists_kahlerEinstein_iff_isKPolystableFano","Chen–Donaldson–Sun Theorem",196],["guedjZeriahi_weightedEnergy_existsUnique_iff","Guedj–Zeriahi–Dinew Weighted Finite-Energy Monge–Ampère Characterization and Uniqueness Theorem",279],["bennequin_eliashberg_isTight_sphereContactForm","Bennequin–Eliashberg Tightness Theorem on the 3-Sphere",558],["minkowski_hajos","The Minkowski–Hajós theorem",725],["venkov_mcmullen_parallelohedron","Venkov--McMullen Characterization of Parallelohedra",850],["brendle_guan_li_sphere_wn","Spherical Alexandrov–Fenchel top inequality",1017],["chen_sun_sphere_step_two","Spherical step-two Alexandrov–Fenchel inequality",1017],["wang_xia_hu_li_wei_hyp_hconvex","Hyperbolic $h$-convex Alexandrov–Fenchel inequality",1017],["li_wei_xiong_hyp_w3","Hyperbolic $2$-convex starshaped $W_3$–$W_1$ inequality",1017],["lambert_scheuer_deSitter_w1_w0","Lambert–Scheuer de Sitter isoperimetric inequality",1017],["scheuer_deSitter_w1_w2","Scheuer de Sitter Minkowski inequality",1017],["nonlocal_alexandrov","Nonlocal Alexandrov Sphere Rigidity",1427],["ciraolo_maggi_bubbling","Ciraolo–Maggi Quantitative Multi-Bubble Stability and Near-Tangency Theorem",1432],["ciraolo_roncoroni_vezzoni_spaceForm_linear","Sharp linear `C¹` space-form nonlinear curvature quantitative stability",1434],["ascherBrauneTurchet_uniform_rationalDistance","Ascher--Braune--Turchet Uniformity Theorem",1516],["agostinianiFogagnoloMazzieri_minkowski_strict_of_ne_closedBall","Strict Huisken–Minkowski Inequality for Non-Ball Outer-Minimizing Smooth Domains",1568],["ohta_needle_decomposition","Ohta's Balanced Finsler Needle Decomposition Theorem",1674],["allard_epsilon_regularity","Allard's `ε`-Regularity Theorem for Rectifiable `k`-Varifolds (Allard 1972, Ann. of Math. 95, §8.1; Simon 1983, Theorem 23.1)",1789],["deGiorgi_simons_federer_codimOne_regularity","De Giorgi–Simons–Federer–Schoen–Simon–Wickramasekara Codimension-One Regularity Theorem",1789],["sphere_polar_duality","Spherical Hadamard & Gauss-map polar duality",1800],["hypDeSitterDual_duality","Forward hyperbolic/de Sitter Gauss-map polar duality",1800],["deSitterHypDual_duality","Backward de Sitter/hyperbolic Gauss-map polar duality",1800],["reilly_euclidean_variation","Euclidean first variation of volume and curvature integrals",1800],["reilly_sphere_variation","Spherical first variation of volume and curvature integrals",1800],["reilly_hyp_variation","Hyperbolic first variation of volume and curvature integrals",1800],["hyp_hmcf_convergence","Hyperbolic harmonic mean curvature flow convergence",1800],["hoffman_ilmanen_martin_white_complete_vertical_translator_2d","Complete Classification of Two-Dimensional Vertical Graphical Translating Solitons",1807],["exists_finite_cwComplex_unstableSet","Qin's Morse–Smale CW Complex Decomposition Theorem",1823],["zhu_diffeomorph_euclideanSpace_three","Schoen–Yau–Zhu–Liu diffeomorphism theorem for open `Ric ≥ 0` 3-manifolds",1826],["agostiniani_fogagnolo_mazzieri_willmore_ge","Agostiniani–Fogagnolo–Mazzieri sharp Willmore lower bound",1826],["agostiniani_fogagnolo_mazzieri_willmore_infimum","Agostiniani–Fogagnolo–Mazzieri sharp Willmore infimum",1826],["mondino_huisken_ilmanen_small_sphere_hull","Mondino–Huisken–Ilmanen small-sphere outward-minimizing Willmore hull",1826],["hamilton_chow_surface_normalizedRicciFlow","Hamilton–Chow Global Existence and Constant-Curvature Convergence on Surfaces",1832],["fraczyk_hurtado_raimbault_degreeInjRadiusBound","Degree-to-Injectivity-Radius Lower Bound",1985],["bowditch_maclachlan_reid_cyclicCommensurability_finiteness","Bowditch–Maclachlan–Reid Cyclic Commensurability Finiteness",1985],["buser_schottky_double","Schottky Double Isometric Sheet Inclusion for Compact Bordered Hyperbolic Surfaces",2102],["casson_bleiler_filling_curve_cutting","Boundary-Length and Area Bounds for Filling Closed Geodesics",2102],["buser_nonsimple_convex_core","Minimal Geodesic Convex-Core Subsurface Hull of Non-Simple Closed Geodesics",2102],["parlier_boundary_collar_pants_gluing","Parlier–Buser Maximal Boundary Half-Collar Dichotomy and Seam-Glued Pants Deformation",2102],["wolpert_global_wp_measure","Wolpert's Global Fenchel–Nielsen Symplectic Measure Theorem",2113],["mirzakhani_wpVolume_polynomial","Mirzakhani's Weil–Petersson Volume Polynomial Theorem",2113],["mirzakhaniZograf_wpCoeff_asymptotic","Mirzakhani–Zograf Large-Genus Asymptotic for Normalized Volume-Polynomial Coefficients",2113],["mirzakhani_cuspVolume_le_refVol","Uniform Genus-Trading Cusped Volume Bound",2113],["farb_margalit_multicurve_change_of_coordinates","Change-of-Coordinates Classification of Ordered Multicurve Orbits",2113],["selberg_compact_trace_formula","Selberg's Compact-Surface Trace Formula",2120],["selberg_pretrace_kernel_expansion","Selberg's Compact-Surface Pre-Trace Point-Pair Kernel Expansion",2120],["vanEstCohomologyMap_bijective","The Van Est Isomorphism Theorem",2564],["morimoto_holomorphic_reduction","Morimoto's Holomorphic Reduction Theorem",2572],["hofmann_neeb_exists_isCompact_closure_eq_top","Hofmann--Neeb compact generation of closed solvable subgroups",2577],["aristov_isComplexLinear_of_solvableRadical","Aristov's radical linearity theorem",2577],["hilgert_neeb_isComplexLinear_iff_totallyReal_and_semidirect","Hochschild--Mostow / Hilgert--Neeb characterization of connected complex-linear Lie groups",2577],["harishChandra_elementarySpherical_representation","Harish-Chandra's Elementary Spherical Function Theorem",2674],["harishChandra_spherical_zero_upper_bound","Harish-Chandra's Asymptotic Upper Bound for `φ₀`",2674],["kostant_rankOne_spherical_unitary_dual","Kostant's Spherical Unitary Dual Theorem in Rank One",2674],["borel_exists_compact_riemannianGaloisCovering","Borel's Compact Clifford--Klein Forms Theorem",2678],["humeMackayTessera_higherRank_dl22_embedding","Higher-Rank `DL(2, 2)` Quasi-Isometric Embedding Theorem",2678],["humeMackayTessera_higherRank_separation","Higher-Rank Separation Profile Theorem",2678],["humeMackayTessera_rankOne_separation","Rank-One and Euclidean-Product Separation Profile Theorem",2678],["mather_1971_proper_smooth_stability_dense","Mather's Nice Dimensions Theorem (Mather 1971)",3053],["mather_1973_proper_topological_stability_dense","Mather's Topological Stability Density Theorem (Mather 1973)",3053],["brancolini_wirth_gilbert_representation","Brancolini–Wirth Gilbert Integral Representation Theorem",3138],["tamanini_quasiminimizer_c1Half_regularity","Tamanini's $C^{1,1/2}$ Perimeter Quasiminimizer Regularity and Convergence Theorem",3145],["chambers_logConvex_ball_isoperimetry","Chambers's Log-Convex Radial Ball Isoperimetric Theorem",3160],["dipierro_savin_valdinoci_exists_minimalGraph","Existence and interior smoothness of 2D nonlocal minimal graphs",3416],["dipierro_savin_valdinoci_cont_implies_diff","Continuity at the boundary implies `C^{1,η}` regularity for 2D nonlocal minimal graphs",3416],["liokumovich_marques_neves_weyl_law","Liokumovich–Marques–Neves Weyl Law for the Volume Spectrum",3425],["marques_neves_song_equidistribution","Marques–Neves–Song Equidistribution of Minimal Hypersurfaces for Generic Metrics",3425],["machadoOliveiraFilho_kissingNumber_sixteen_le","Machado--de Oliveira Filho (2018) dimension-16 kissing number upper bound",3473],["schoen_yau_positive_mass","Schoen–Yau Positive Mass Theorem",4218],["exists_rescale_const_scalarCurvature_yamabe","The Yamabe Theorem",4421],["soberon_strausz_toleratedTverbergNumber_le","Soberón–Strausz Prime-Power Tolerated Tverberg Theorem",5004],["IsComplexified.isMinimalCWSpace_complement","Minimality of complexified toric arrangement complements",5033],["ilmanen_white_brendle_small_entropy_blowdown_2d","Small-Entropy Blowdown Dichotomy for Complete 2D Graphical Translators",5040]],"src":"https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Geometry/","field":"Geometry","fieldHuman":"Geometry"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+'use strict';
+const META = JSON.parse(document.getElementById('meta').textContent);
+const TOT = META.totals, N = TOT.modules, AREAS = META.areas, SRC = META.src, FIELD = META.field || 'Analysis';
+document.title = 'PaperLib ' + (META.fieldHuman || FIELD) + ' Catalog'; document.getElementById('h1').textContent = document.title;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const listEl = $('list'), detailEl = $('detail'), filtersEl = $('filters'), qEl = $('q');
+
+// ---------- state ----------
+const st = {view:'areas', q:'', area:-1, sub:'', mg:false, mc:false, cv:false, cj:false, sort:'rel', work:-1, sel:-1, areaSort:'az'};
+let idxReady = false, idxError = '';
+let path, title, summ, titleL, pathL, sumL, thmPub, thmTot, defs, lines, nMg, nMc, nCv, nCj, wids, areaOf;
+let W = null, WL = null;                 // cited works and their lowercase search strings
+const D = new Array(N);                  // raw JSON line of each module's detail record (full-text haystack)
+const detPromise = {}; let detDone = 0, detFailed = 0, detAuto = false;
+let results = [], shown = 0, terms = [], hlRe = null, moduleByName = null;
+
+// ---------- text rendering ----------
+const escMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const escHtml = s => s.replace(/[&<>"]/g, c => escMap[c]);
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Search ignores case, accents and dash style, so "hormander" finds Hörmander and "riesz-thorin" finds Riesz–Thorin.
+const FOLD = {'ł':'l','ø':'o','đ':'d','ı':'i','ß':'ss','æ':'ae','œ':'oe'};
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[łøđıßæœ]/g, c => FOLD[c]);
+const VAR = {a:'àáâãäåāăą',c:'çćč',e:'èéêëēėęě',i:'ìíîïīı',l:'ł',n:'ñńň',o:'òóôõöøōő',s:'śšş',u:'ùúûüūůű',y:'ýÿ',z:'źżž',g:'ğ',r:'ř',d:'đ','-':'‐‑‒–—―−'};
+const tolerant = t => { let o = ''; for(const ch of t) o += VAR[ch] ? '[' + escRe(ch) + VAR[ch] + ']' : escRe(ch); return o; };
+function hl(t, on){
+  if(!on || !hlRe) return escHtml(t);
+  let out = '', last = 0, m; hlRe.lastIndex = 0;
+  while((m = hlRe.exec(t))){
+    if(m[0] === ''){ hlRe.lastIndex++; continue; }
+    out += escHtml(t.slice(last, m.index)) + '<mark>' + escHtml(m[0]) + '</mark>'; last = hlRe.lastIndex;
+  }
+  return out + escHtml(t.slice(last));
+}
+function tex(src, display){
+  if(window.katex){
+    try { return window.katex.renderToString(src, {throwOnError:false, displayMode:!!display, strict:'ignore'}).replace(/\*/g, '&#42;'); }
+    catch(e){ /* fall through to raw TeX */ }
+  }
+  return '<span class="tex">' + escHtml(src).replace(/\*/g, '&#42;') + '</span>';
+}
+// Docstring text to HTML: `code`, $math$, **bold**, *italic*; optional search-hit highlighting.
+function rich(s, on){
+  const re = /`([^`]+)`|\$\$([^$]+)\$\$|\$([^$\n]+)\$/g;
+  let out = '', last = 0, m;
+  while((m = re.exec(s))){
+    out += hl(s.slice(last, m.index), on);
+    if(m[1] !== undefined) out += '<code>' + hl(m[1], on).replace(/\*/g, '&#42;') + '</code>';
+    else out += tex(m[2] !== undefined ? m[2] : m[3], m[2] !== undefined);
+    last = re.lastIndex;
+  }
+  out += hl(s.slice(last), on);
+  if(out.indexOf('**') >= 0){
+    const parts = out.split('**');
+    if(parts.length % 2 === 1){ out = parts.map((p, k) => k % 2 ? '<strong>' + p + '</strong>' : p).join(''); }
+    else out = parts.join('');
+  }
+  return out.replace(/(^|[\s(>])\*([^*<\s][^*<]*?)\*(?=[\s).,;:<]|$)/g, '$1<em>$2</em>');
+}
+const plural = (n, w, ws) => fmt(n) + ' ' + (n === 1 ? w : (ws || w + 's'));
+
+// ---------- loading ----------
+// Data files are gzip-compressed. Some servers decompress them in transit and some do not, so look at the bytes.
+async function getText(f){
+  const r = await fetch('data/' + f); if(!r.ok) throw new Error(f + ': HTTP ' + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if(buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b){
+    if(typeof DecompressionStream === 'undefined') throw new Error('this browser cannot unpack gzip data');
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return new TextDecoder('utf-8').decode(buf);
+}
+function getJson(f){ return getText(f).then(t => JSON.parse(t)); }
+function loadIdx(){
+  return Promise.all(META.idx.map(c => getJson(c[0]))).then(parts => {
+    path = new Array(N); title = new Array(N); summ = new Array(N); titleL = new Array(N); pathL = new Array(N); sumL = new Array(N); wids = new Array(N);
+    thmPub = new Int32Array(N); thmTot = new Int32Array(N); defs = new Int32Array(N); lines = new Int32Array(N);
+    nMg = new Uint16Array(N); nMc = new Uint16Array(N); nCv = new Uint16Array(N); nCj = new Uint16Array(N); areaOf = new Uint16Array(N);
+    let i = 0;
+    for(const part of parts) for(const r of part){
+      path[i] = r[0]; title[i] = r[1]; summ[i] = r[2]; thmPub[i] = r[3]; thmTot[i] = r[4]; defs[i] = r[5]; lines[i] = r[6];
+      nMg[i] = r[7]; nMc[i] = r[8]; nCv[i] = r[9]; nCj[i] = r[10]; wids[i] = r[11];
+      titleL[i] = norm(r[1]); sumL[i] = norm(r[2]);
+      const dotted = r[0].replace(/\//g, '.');
+      pathL[i] = norm('paperlib.' + FIELD + '.' + dotted + ' ' + r[0]);
+      i++;
+    }
+    if(i !== N) throw new Error('module index is incomplete (' + i + ' of ' + N + ')');
+    AREAS.forEach((a, k) => { for(let j = a[3]; j < a[3] + a[2]; j++) areaOf[j] = k; });
+    idxReady = true;
+  });
+}
+function loadWorks(){ return getJson('works.json.gz').then(w => { W = w; WL = w.map(x => norm(x[0] + ' ' + x[1] + ' ' + x[2] + ' ' + x[3])); }); }
+function chunkOf(i){ const c = META.det; let lo = 0, hi = c.length - 1; while(lo < hi){ const mid = (lo + hi + 1) >> 1; if(c[mid][1] <= i) lo = mid; else hi = mid - 1; } return lo; }
+function loadDet(c){
+  if(detPromise[c]) return detPromise[c];
+  const spec = META.det[c];
+  detPromise[c] = getText(spec[0]).then(t => {
+    let k = 0, pos = 0;
+    while(pos < t.length){
+      let nl = t.indexOf('\n', pos); if(nl < 0) nl = t.length;
+      if(nl - pos > 2){ const end = t.charCodeAt(nl - 1) === 44 ? nl - 1 : nl; D[spec[1] + k] = t.slice(pos, end); k++; }
+      pos = nl + 1;
+    }
+    detDone++; ftStatus(); onDetChunk();
+  }).catch(e => { detFailed++; delete detPromise[c]; ftStatus(); throw e; });
+  return detPromise[c];
+}
+function loadAllDet(){
+  detAuto = true; let next = 0;
+  const run = () => { if(next >= META.det.length) return Promise.resolve(); const c = next++; return loadDet(c).catch(() => {}).then(run); };
+  ftStatus();
+  return Promise.all([run(), run()]);
+}
+function ftStatus(){
+  const el = $('ftstatus'), n = META.det.length;
+  if(!idxReady){ el.textContent = idxError ? '' : 'Loading the module index…'; return; }
+  if(detDone >= n){ el.textContent = 'Searching titles, summaries, declaration names, literature notes and cited works.'; return; }
+  if(detAuto){ el.textContent = 'Searching titles, summaries and cited works. Declaration names and notes: ' + Math.round(100 * detDone / n) + '% loaded.'; return; }
+  el.innerHTML = 'Searching titles, summaries and cited works. <button class="src-n" id="ft-go">Load declaration names too</button>';
+  const b = $('ft-go'); if(b) b.onclick = () => loadAllDet();
+}
+let detTimer = 0;
+function onDetChunk(){
+  if(st.view !== 'modules' || !terms.length) return;
+  if(detDone >= META.det.length || !detTimer){
+    clearTimeout(detTimer);
+    detTimer = setTimeout(() => { detTimer = 0; if(listEl.scrollTop < 60) renderModules(true); else noteStale(); }, detDone >= META.det.length ? 50 : 1500);
+  }
+}
+function noteStale(){
+  const c = listEl.querySelector('.count'); if(!c || c.querySelector('button')) return;
+  const b = document.createElement('button'); b.textContent = 'Update results'; b.onclick = () => { listEl.scrollTop = 0; renderModules(true); };
+  c.append(' More of the index has loaded. ', b);
+}
+
+// ---------- search ----------
+function parseQuery(q){ const out = []; const re = /"([^"]+)"|(\S+)/g; let m; while((m = re.exec(q))){ const t = norm(m[1] || m[2]); if(t.length >= 2 && out.indexOf(t) < 0) out.push(t); } return out; }
+function setTerms(){ terms = parseQuery(st.q); hlRe = terms.length ? new RegExp(terms.map(tolerant).join('|'), 'gi') : null; }
+function searchModules(){
+  const out = [], score = new Float32Array(N);
+  const nT = terms.length;
+  const wsets = terms.map(t => { if(!WL) return null; const u = new Uint8Array(WL.length); let any = false; for(let j = 0; j < WL.length; j++) if(WL[j].indexOf(t) >= 0){ u[j] = 1; any = true; } return any ? u : null; });
+  const dre = terms.map(t => new RegExp(tolerant(t), 'i'));
+  const phrase = nT > 1 ? terms.join(' ') : '';
+  let lo = 0, hi = N;
+  if(st.area >= 0){ lo = AREAS[st.area][3]; hi = lo + AREAS[st.area][2]; }
+  const subPrefix = st.area >= 0 && st.sub ? AREAS[st.area][0] + '/' + st.sub + '/' : '';
+  for(let i = lo; i < hi; i++){
+    if(st.mg && !nMg[i]) continue; if(st.mc && !nMc[i]) continue; if(st.cv && !nCv[i]) continue; if(st.cj && !nCj[i]) continue;
+    if(subPrefix && path[i].lastIndexOf(subPrefix, 0) !== 0) continue;
+    if(st.work >= 0 && wids[i].indexOf(st.work) < 0) continue;
+    let sc = 0, ok = true;
+    for(let k = 0; k < nT; k++){
+      const t = terms[k]; let p;
+      if((p = titleL[i].indexOf(t)) >= 0) sc += (p === 0 || !/[a-z0-9]/.test(titleL[i][p - 1])) ? 14 : 10;
+      else if(pathL[i].indexOf(t) >= 0) sc += 7;
+      else if(sumL[i].indexOf(t) >= 0) sc += 4;
+      else {
+        let hit = false; const ws = wsets[k];
+        if(ws){ const w = wids[i]; for(let j = 0; j < w.length; j++) if(ws[w[j]]){ hit = true; break; } }
+        if(hit) sc += 2; else if(D[i] !== undefined && dre[k].test(D[i])) sc += 1; else { ok = false; break; }
+      }
+    }
+    if(!ok) continue;
+    if(phrase && titleL[i].indexOf(phrase) >= 0) sc += 8;
+    score[i] = sc; out.push(i);
+  }
+  const mode = st.sort === 'rel' && !nT ? 'name' : st.sort;
+  if(mode === 'rel') out.sort((a, b) => score[b] - score[a] || thmPub[b] - thmPub[a] || a - b);
+  else if(mode === 'size') out.sort((a, b) => thmPub[b] - thmPub[a] || a - b);
+  return out;
+}
+
+// ---------- views ----------
+function setView(v, keepHash){
+  st.view = v;
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false'));
+  filtersEl.hidden = v !== 'modules';
+  render();
+  if(!keepHash) setHash(v === 'modules' && st.area >= 0 ? 'a-' + AREAS[st.area][0] : v);
+}
+function render(){
+  listEl.scrollTop = 0;
+  if(st.view === 'areas') renderAreas();
+  else if(st.view === 'modules') renderModules();
+  else if(st.view === 'sources') renderSources();
+  else if(st.view === 'megatheorems') renderMegas();
+  else renderAbout();
+}
+function waitMsg(){
+  if(idxError) return '<p class="empty">The module index did not load (' + escHtml(idxError) + '). Reload the page to try again.</p>';
+  return '<p class="loading">Loading the module index…</p>';
+}
+
+function renderAreas(){
+  const order = AREAS.map((a, k) => k);
+  if(st.areaSort === 'size') order.sort((x, y) => AREAS[y][2] - AREAS[x][2] || x - y);
+  else order.sort((x, y) => AREAS[x][1].localeCompare(AREAS[y][1], 'en', {sensitivity:'base'}));
+  let h = '<div class="ixbar"><span>' + fmt(TOT.areas) + ' areas of <code>PaperLib.' + FIELD + '</code>, with the number of modules in each. <sup style="color:var(--warn);font-weight:600">†</sup> marks areas that contain megatheorems.</span>' +
+    '<span class="seg" role="group" aria-label="Order"><button data-as="az" aria-pressed="' + (st.areaSort === 'az') + '">A to Z</button><button data-as="size" aria-pressed="' + (st.areaSort === 'size') + '">Largest first</button></span></div><div class="ix">';
+  let letter = '';
+  for(const k of order){
+    const a = AREAS[k];
+    if(st.areaSort === 'az' && a[1][0].toUpperCase() !== letter){ letter = a[1][0].toUpperCase(); h += '<h2>' + letter + '</h2>'; }
+    h += '<button data-a="' + k + '" title="' + escHtml(a[0]) + ': ' + fmt(a[4]) + ' public theorems, ' + fmt(a[5]) + ' definitions"><span class="ix-name">' + escHtml(a[1]) + (a[6] ? '<sup>†</sup>' : '') + '</span><span class="ix-dots"></span><span class="ix-n">' + fmt(a[2]) + '</span></button>';
+  }
+  listEl.innerHTML = h + '</div>';
+}
+
+function rowHtml(i){
+  let meta = '<span class="mod">' + hl(path[i].replace(/\//g, '.'), true) + '</span><span>' + plural(thmPub[i], 'public theorem') + '</span>';
+  if(defs[i]) meta += '<span>' + plural(defs[i], 'definition') + '</span>';
+  if(nMg[i]) meta += '<span class="tag warn" title="States a literature result without proving it">' + plural(nMg[i], 'megatheorem') + '</span>';
+  if(nMc[i]) meta += '<span class="tag warn" title="Results tagged as depending on a megatheorem">' + nMc[i] + ' depend on a megatheorem</span>';
+  if(nCv[i]) meta += '<span class="tag" title="Annotations note where a Lean definition diverges from the textbook one">' + plural(nCv[i], 'caveat') + '</span>';
+  if(nCj[i]) meta += '<span class="tag">conjecture</span>';
+  return '<li><button class="row" data-i="' + i + '"' + (i === st.sel ? ' aria-current="true"' : '') + '><span class="row-title">' + rich(title[i], true) + '</span><span class="row-meta">' + meta + '</span>' +
+    (summ[i] ? '<span class="row-sum">' + rich(summ[i], true) + '</span>' : '') + '</button></li>';
+}
+let io = null;
+function appendRows(ul, items, htmlOf){
+  const end = Math.min(shown + 60, items.length); let h = '';
+  for(let k = shown; k < end; k++) h += htmlOf(items[k]);
+  ul.insertAdjacentHTML('beforeend', h); shown = end;
+  const more = listEl.querySelector('.more');
+  if(more){ if(shown >= items.length){ more.remove(); if(io) io.disconnect(); } }
+}
+function paged(items, htmlOf, cls){
+  shown = 0;
+  const ul = document.createElement(cls === 'rows' ? 'ul' : 'div'); ul.className = cls || 'rows';
+  listEl.appendChild(ul);
+  const more = document.createElement('p'); more.className = 'more'; more.textContent = 'Loading more…'; listEl.appendChild(more);
+  appendRows(ul, items, htmlOf);
+  if(io) io.disconnect();
+  if(shown < items.length){
+    io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) appendRows(ul, items, htmlOf); }, {root:listEl, rootMargin:'600px'});
+    io.observe(more);
+  }
+}
+function renderModules(keep){
+  if(!idxReady){ listEl.innerHTML = waitMsg(); return; }
+  setTerms();
+  results = searchModules();
+  let ctx = '';
+  if(st.area >= 0) ctx += ' in ' + escHtml(AREAS[st.area][1]) + (st.sub ? ' / ' + escHtml(st.sub) : '');
+  if(st.work >= 0 && W) ctx += ' citing ' + escHtml(citeShort(st.work));
+  let h = '<p class="count">' + plural(results.length, 'module') + ctx + (terms.length ? ' matching ' + terms.map(t => '“' + escHtml(t) + '”').join(' and ') : '') + '.</p>';
+  if(!results.length){
+    h += '<p class="empty">No module matches. ' + (terms.length && detDone < META.det.length ? 'Declaration names are still loading, so a name search may succeed in a moment. ' : '') +
+      'Try fewer or shorter words, or clear the filters above. Search needs every word to appear somewhere in the module\'s title, summary, declarations, notes or cited works.</p>';
+    listEl.innerHTML = h; return;
+  }
+  listEl.innerHTML = h;
+  paged(results, rowHtml, 'rows');
+}
+
+function citeShort(w){ const x = W[w]; return (x[0] || x[2].slice(0, 40) || 'Untitled') + (x[1] ? ' ' + x[1] : ''); }
+function citeHtml(x, on){ return (x[0] ? '<b>' + hl(x[0], on) + '</b> ' : '') + (x[1] ? '(' + x[1] + '). ' : '') + '<i>' + rich(x[2] || 'Untitled', on) + '</i>' + (x[3] ? '. ' + hl(x[3], on) : '') + '.'; }
+function renderSources(){
+  if(!W){ listEl.innerHTML = idxError ? waitMsg() : '<p class="loading">Loading the list of cited works…</p>'; return; }
+  setTerms();
+  const items = [];
+  for(let j = 0; j < W.length; j++){ let ok = true; for(const t of terms) if(WL[j].indexOf(t) < 0){ ok = false; break; } if(ok) items.push(j); }
+  listEl.innerHTML = '<p class="count">' + plural(items.length, 'cited work') + (terms.length ? ' matching ' + terms.map(t => '“' + escHtml(t) + '”').join(' and ') : ', most cited first') +
+    '. These are the books and papers that the modules\' literature annotations point to.</p>' +
+    (items.length ? '' : '<p class="empty">No cited work matches. Search here looks at authors, year, title and venue.</p>');
+  if(items.length) paged(items, j => { const x = W[j];
+    return '<div class="src"><span class="src-cite">' + citeHtml(x, true) + '</span><button class="src-n" data-w="' + j + '">' + plural(x[5], 'module') + '</button>' +
+      (x[4] ? '<a class="src-link" href="' + escHtml(x[4]) + '" target="_blank" rel="noopener">' + escHtml(x[4].replace(/^https?:\/\//, '')) + '</a>' : '') + '</div>'; }, 'srcs');
+}
+function renderMegas(){
+  setTerms();
+  const items = META.megas.filter(g => { const s = norm(g[0] + ' ' + g[1]); return terms.every(t => s.indexOf(t) >= 0); });
+  let h = '<p class="count" style="max-width:78ch">' + plural(items.length, 'megatheorem') + (terms.length ? ' matching your search' : '') +
+    '. A megatheorem is a known result from the literature that PaperLib states but does not prove: Lean accepts it through a private axiom, so a mis-stated one would go unnoticed. ' +
+    fmt(TOT.megacor) + ' further results in ' + fmt(TOT.megacor_modules) + ' modules are tagged as depending on one.</p><ul class="rows">';
+  for(const g of items){
+    h += '<li><button class="row" data-i="' + g[2] + '"><span class="row-title">' + rich(g[1] || g[0], true) + '</span><span class="mg-name">' + hl(g[0], true) + '</span>' +
+      '<span class="row-meta"><span class="mod">' + (idxReady ? escHtml(path[g[2]].replace(/\//g, '.')) : '') + '</span></span></button></li>';
+  }
+  listEl.innerHTML = h + '</ul>' + (items.length ? '' : '<p class="empty">No megatheorem matches. Clear the search box to see all of them.</p>');
+}
+function renderAbout(){
+  const up = 'https://github.com/google-deepmind/formal-papers';
+  listEl.innerHTML = '<div class="about-body">' +
+    '<h2>What this is</h2><p>A searchable index of <code>PaperLib/' + FIELD + '</code>, one field of PaperLib, the shared Lean 4 library behind Google DeepMind\'s <a href="' + up + '" target="_blank" rel="noopener">formal-papers</a> project. It covers the repository as of commit <a href="' + up + '/tree/' + TOT.sha + '" target="_blank" rel="noopener"><code>' + TOT.sha.slice(0, 7) + '</code></a> (' + TOT.sha_date + ').</p>' +
+    '<dl><dt>' + fmt(TOT.modules) + '</dt><dd>Lean modules in ' + fmt(TOT.areas) + ' areas, ' + fmt(TOT.lines) + ' lines</dd>' +
+    '<dt>' + fmt(TOT.thm_pub) + '</dt><dd>public theorems and lemmas (' + fmt(TOT.thm_tot) + ' counting private ones)</dd>' +
+    '<dt>' + fmt(TOT.defs) + '</dt><dd>definitions, structures and classes</dd>' +
+    '<dt>' + fmt(TOT.works) + '</dt><dd>distinct books and papers cited in the literature annotations</dd>' +
+    '<dt>' + fmt(TOT.mega) + '</dt><dd>megatheorems, with ' + fmt(TOT.megacor) + ' tagged dependent results</dd>' +
+    '<dt>' + fmt(TOT.caveats) + '</dt><dd>formalization caveats across ' + fmt(TOT.caveat_modules) + ' modules</dd></dl>' +
+    '<h2>How to read an entry</h2><p>Each entry is one Lean module. The title, description and main declarations come from the module\'s own header comment. Literature notes, cited works and caveats come from the repository\'s annotation files, which link declarations to books and papers. Open a module to copy its import line or jump to the source.</p>' +
+    '<h2>Read this before relying on anything</h2><p>PaperLib\'s formalizations, documentation and annotations were generated autonomously by AI systems, and its maintainers say plainly that they expect mistakes. Lean checks the proofs, but a definition or statement can still differ from the mathematics it is named after. Megatheorems are not proved at all. Check the statement in the source before you cite or build on a result.</p>' +
+    '<p>The counts here come from scanning the source text for declarations. Nothing was compiled, so they can differ slightly from what Lean itself would report. A theorem counts as public when its module exports it: it is marked <code>public</code>, or it sits in a <code>public section</code> and is not marked <code>private</code>.</p>' +
+    '<h2>Provenance</h2><p>This catalog is unofficial and is not affiliated with Google or Google DeepMind. PaperLib is licensed under Apache 2.0; the excerpts shown here are reproduced under that license.</p></div>';
+}
+
+// ---------- detail ----------
+function blocksHtml(blocks){
+  let h = '', open = '';
+  const close = () => { if(open){ h += '</' + open + '>'; open = ''; } };
+  for(const b of blocks){
+    let m;
+    if(b.lastIndexOf('• ', 0) === 0){ if(open !== 'ul'){ close(); h += '<ul>'; open = 'ul'; } h += '<li>' + rich(b.slice(2)) + '</li>'; }
+    else if((m = /^(\d+)\. /.exec(b))){ if(open !== 'ol'){ close(); h += '<ol start="' + m[1] + '">'; open = 'ol'; } h += '<li>' + rich(b.slice(m[0].length)) + '</li>'; }
+    else { close(); h += '<p>' + rich(b) + '</p>'; }
+  }
+  close(); return h;
+}
+const REL = {e:'exact match', c:'close match', r:'related', n:'narrower than the source', b:'broader than the source'};
+const KIND = {t:'Theorem', c:'Conjecture', d:'Definition', o:'Related material'};
+const ROLE = {p:'proves', d:'defines', e:'exposition', s:'states', c:'conjectures', o:'cited'};
+function openModule(i, fromHash){
+  if(!idxReady) return;
+  st.sel = i; detailEl.hidden = false; detailEl.scrollTop = 0;
+  document.querySelectorAll('.row[aria-current]').forEach(r => r.removeAttribute('aria-current'));
+  const row = listEl.querySelector('.row[data-i="' + i + '"]'); if(row) row.setAttribute('aria-current', 'true');
+  const mod = 'PaperLib.' + FIELD + '.' + path[i].replace(/\//g, '.');
+  const head = '<div class="d-head"><h2>' + rich(title[i]) + '</h2><button class="d-close" id="d-close">Close</button></div>' +
+    '<div class="d-mod"><code>' + escHtml(mod) + '</code><button class="btn" data-copy="import ' + escHtml(mod) + '">Copy import</button>' +
+    '<a class="btn" href="' + SRC + path[i] + '.lean" target="_blank" rel="noopener">View source on GitHub</a></div>';
+  detailEl.innerHTML = head + '<p class="loading">Loading details…</p>';
+  if(!fromHash) setHash('m-' + i);
+  if(window.matchMedia('(max-width:1080px)').matches) detailEl.focus({preventScroll:true});
+  const fill = () => { if(st.sel !== i) return; let d; try { d = JSON.parse(D[i]); } catch(e){ d = null; }
+    detailEl.innerHTML = head + (d ? detailBody(i, d, mod) : '<p class="empty">The details for this module could not be read.</p>'); };
+  if(D[i] !== undefined) fill();
+  else loadDet(chunkOf(i)).then(fill, e => { if(st.sel === i) detailEl.innerHTML = head + '<p class="empty">The details did not load (' + escHtml(String(e.message || e)) + '). Check your connection and open the module again.</p>'; });
+}
+function detailBody(i, d, mod){
+  const c = d.c || [0, 0, 0, 0, 0, 0], ic = d.ic || [0, 0, 0];
+  let h = '<div class="d-stats"><span><b>' + fmt(thmPub[i]) + '</b> public theorems' + (c[5] ? ' (+' + fmt(c[5]) + ' private)' : '') + '</span><span><b>' + fmt(c[2] + c[3]) + '</b> definitions</span>' +
+    (c[4] ? '<span><b>' + fmt(c[4]) + '</b> instances</span>' : '') + '<span><b>' + fmt(lines[i]) + '</b> lines</span>' +
+    '<span>imports: ' + ic[0] + ' Mathlib, ' + ic[1] + ' TauCeti, ' + ic[2] + ' PaperLib</span></div>';
+  if(d.mg){
+    h += '<div class="d-warn"><strong>Stated without proof.</strong> This module takes ' + (d.mg.length === 1 ? 'a result' : d.mg.length + ' results') + ' from the literature as ' + (d.mg.length === 1 ? 'a megatheorem' : 'megatheorems') + ', backed by a Lean axiom:<ul>' +
+      d.mg.map(g => '<li>' + (g[1] ? rich(g[1]) + ' ' : '') + '<code>' + escHtml(g[0]) + '</code></li>').join('') + '</ul></div>';
+  }
+  if(d.mc){
+    h += '<div class="d-warn"><strong>' + plural(d.mc.length, 'result') + ' here ' + (d.mc.length === 1 ? 'depends' : 'depend') + ' on a megatheorem</strong>, so ' + (d.mc.length === 1 ? 'it rests' : 'they rest') + ' on an unproved statement: ' +
+      d.mc.slice(0, 12).map(n => '<code>' + escHtml(n) + '</code>').join(', ') + (d.mc.length > 12 ? ' and ' + (d.mc.length - 12) + ' more' : '') + '.</div>';
+  }
+  const first = d.f || summ[i];
+  const blocks = (first ? [first] : []).concat(d.b || []);
+  h += '<h3>Description</h3><div class="prose">' + (blocks.length ? blocksHtml(blocks) : '<p>This module has no header description in the source.</p>') + '</div>';
+  if(d.m) for(const s of d.m){ h += '<h3>' + escHtml(s[0]) + '</h3><div class="prose"><ul>' + s[1].map(it => '<li>' + rich(it) + '</li>').join('') + '</ul></div>'; }
+  else if(d.p) h += '<h3>Public declarations <small>read from the source; the header lists none</small></h3><div class="prose"><p>' + d.p.map(n => '<code>' + escHtml(n) + '</code>').join(', ') + (d.p.length >= 40 ? ' …' : '') + '</p></div>';
+  const w = wids[i];
+  const cite = j => (W && w[j] !== undefined) ? citeShort(w[j]) : '';
+  if(d.r && d.r.length){
+    h += '<h3>Literature notes <small>from the annotation files</small></h3><ul class="lit">';
+    for(const r of d.r){
+      const src = r[4].map(cite).filter(Boolean).join('; ');
+      h += '<li>' + (r[2] ? rich(r[2]) : 'No note recorded.') + '<span class="who">' + (KIND[r[0]] || 'Note') + ', ' + (REL[r[1]] || r[1]) + ' · ' + plural(r[3], 'declaration') + (src ? ' · ' + escHtml(src) : '') + '</span></li>';
+    }
+    h += '</ul>';
+  }
+  if(w.length && W){
+    h += '<h3>Cited works</h3><ol class="refs">';
+    w.forEach((id, j) => { const x = W[id]; const roles = (d.wr && d.wr[j] || '').split('').map(ch => ROLE[ch] || '').filter(Boolean).join(', ');
+      h += '<li>' + citeHtml(x) + (x[4] ? ' <a href="' + escHtml(x[4]) + '" target="_blank" rel="noopener">' + (x[4].indexOf('doi.org/') >= 0 ? 'DOI' : 'link') + '</a>' : '') + (roles ? ' <span class="role">(' + roles + ')</span>' : '') +
+        ' <button class="src-n" data-w="' + id + '" title="Show every module that cites this work">' + plural(x[5], 'module') + '</button></li>'; });
+    h += '</ol>';
+  }
+  if(d.cv){
+    h += '<h3>Formalization caveats <small>where the Lean version differs from the textbook one</small></h3><ul class="cav">' +
+      d.cv.map(x => '<li>' + (x[0] ? '<code>' + escHtml(x[0]) + '</code>: ' : '') + rich(x[1]) + '</li>').join('') + '</ul>';
+  }
+  if(d.im){
+    if(!moduleByName){ moduleByName = new Map(); for(let k = 0; k < N; k++) moduleByName.set(FIELD + '.' + path[k].replace(/\//g, '.'), k); }
+    h += '<h3>Builds on <small>other PaperLib modules it imports</small></h3><div class="deps">' + d.im.map(n => { const k = moduleByName.get(n);
+      return k !== undefined ? '<button data-i="' + k + '">' + escHtml(n) + '</button>' : '<span>' + escHtml(n) + '</span>'; }).join('') + '</div>';
+  }
+  h += '<h3>Build this module</h3><div class="cmd"><code>lake build ' + escHtml(mod) + '</code><button class="btn" data-copy="lake build ' + escHtml(mod) + '">Copy</button></div>';
+  return h;
+}
+function closeDetail(){ st.sel = -1; detailEl.hidden = true; document.querySelectorAll('.row[aria-current]').forEach(r => r.removeAttribute('aria-current')); setHash(st.view === 'modules' && st.area >= 0 ? 'a-' + AREAS[st.area][0] : st.view); }
+function copyText(btn, text){
+  const done = ok => { const old = btn.textContent; btn.textContent = ok ? 'Copied' : 'Select and copy the text'; setTimeout(() => { btn.textContent = old; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch(e){ done(false); }
+}
+
+// ---------- filters ----------
+function fillAreaSelect(){
+  const s = $('f-area'); let h = '<option value="-1">All areas</option>';
+  AREAS.forEach((a, k) => { h += '<option value="' + k + '">' + escHtml(a[1]) + ' (' + fmt(a[2]) + ')</option>'; });
+  s.innerHTML = h;
+}
+function syncFilters(){
+  $('f-area').value = String(st.area);
+  const sub = $('f-sub'), subs = st.area >= 0 ? AREAS[st.area][7] : [];
+  if(subs.length){ sub.hidden = false; sub.innerHTML = '<option value="">All of ' + escHtml(AREAS[st.area][1]) + '</option>' + subs.map(x => '<option value="' + escHtml(x[0]) + '">' + escHtml(x[0]) + ' (' + x[1] + ')</option>').join(''); sub.value = st.sub; }
+  else { sub.hidden = true; st.sub = ''; }
+  $('f-mg').checked = st.mg; $('f-mc').checked = st.mc; $('f-cv').checked = st.cv; $('f-cj').checked = st.cj; $('f-sort').value = st.sort;
+  const fw = $('f-work'); fw.hidden = !(st.work >= 0 && W); if(!fw.hidden) $('f-work-t').textContent = 'Cites ' + citeShort(st.work);
+}
+function setArea(k){ st.area = k; st.sub = ''; syncFilters(); }
+
+// ---------- routing ----------
+let lastHash = '';
+function setHash(h){ lastHash = h; try { if(location.hash.slice(1) !== h) location.hash = h; } catch(e){ /* hash is a convenience only */ } }
+function applyHash(){
+  const h = location.hash.slice(1);
+  if(!h || h === lastHash) return;
+  lastHash = h; let m;
+  if((m = /^m-(\d+)$/.exec(h)) && +m[1] < N){ if(st.view === 'areas'){ st.view = 'modules'; setView('modules', true); } if(idxReady) openModule(+m[1], true); else pendingModule = +m[1]; }
+  else if((m = /^a-([A-Za-z0-9]+)$/.exec(h))){ const k = AREAS.findIndex(a => a[0] === m[1]); if(k >= 0){ setArea(k); setView('modules', true); } }
+  else if(['areas', 'modules', 'sources', 'megatheorems', 'about'].indexOf(h) >= 0) setView(h, true);
+}
+let pendingModule = -1;
+
+// ---------- events ----------
+document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
+listEl.addEventListener('click', e => {
+  let b;
+  if((b = e.target.closest('[data-as]'))){ st.areaSort = b.dataset.as; renderAreas(); return; }
+  if((b = e.target.closest('.ix button[data-a]'))){ setArea(+b.dataset.a); st.q = ''; qEl.value = ''; setView('modules'); return; }
+  if((b = e.target.closest('button[data-w]'))){ showCiting(+b.dataset.w); return; }
+  if((b = e.target.closest('button[data-i]'))) openModule(+b.dataset.i);
+});
+detailEl.addEventListener('click', e => {
+  let b;
+  if(e.target.closest('#d-close')){ closeDetail(); return; }
+  if((b = e.target.closest('[data-copy]'))){ copyText(b, b.dataset.copy); return; }
+  if((b = e.target.closest('button[data-w]'))){ showCiting(+b.dataset.w); return; }
+  if((b = e.target.closest('button[data-i]'))) openModule(+b.dataset.i);
+});
+function showCiting(w){ st.work = w; st.q = ''; qEl.value = ''; st.area = -1; st.sub = ''; st.mg = st.mc = st.cv = st.cj = false; syncFilters(); if(window.matchMedia('(max-width:1080px)').matches){ st.sel = -1; detailEl.hidden = true; } setView('modules'); }
+let qTimer = 0;
+qEl.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => {
+  st.q = qEl.value.trim();
+  if(st.view === 'areas' || st.view === 'about'){ if(st.q) setView('modules'); }
+  else render();
+}, 170); });
+$('f-area').addEventListener('change', e => { setArea(+e.target.value); renderModules(); listEl.scrollTop = 0; setHash(st.area >= 0 ? 'a-' + AREAS[st.area][0] : 'modules'); });
+$('f-sub').addEventListener('change', e => { st.sub = e.target.value; renderModules(); listEl.scrollTop = 0; });
+['mg', 'mc', 'cv', 'cj'].forEach(k => $('f-' + k).addEventListener('change', e => { st[k] = e.target.checked; renderModules(); listEl.scrollTop = 0; }));
+$('f-sort').addEventListener('change', e => { st.sort = e.target.value; renderModules(); listEl.scrollTop = 0; });
+$('f-work').addEventListener('click', () => { st.work = -1; syncFilters(); renderModules(); });
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement !== qEl && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); qEl.focus(); }
+  else if(e.key === 'Escape' && !detailEl.hidden) closeDetail();
+});
+window.addEventListener('hashchange', applyHash);
+
+// ---------- start ----------
+$('n-areas').textContent = fmt(TOT.areas); $('n-modules').textContent = fmt(TOT.modules); $('n-sources').textContent = fmt(TOT.works); $('n-megas').textContent = fmt(TOT.mega);
+$('prov').innerHTML = '<a href="../index.html">All fields</a> · An unofficial index of <code>PaperLib/' + FIELD + '</code> in Google DeepMind\'s PaperLib, a Lean 4 library: ' + fmt(TOT.modules) + ' modules and ' + fmt(TOT.thm_pub) + ' public theorems as of ' + TOT.sha_date + '. The formalizations are AI-generated, so check a statement before relying on it.';
+fillAreaSelect(); syncFilters(); ftStatus();
+renderAreas(); applyHash();
+loadIdx().then(() => {
+  ftStatus();
+  if(st.view !== 'areas' && st.view !== 'about') render();
+  if(pendingModule >= 0){ openModule(pendingModule, true); pendingModule = -1; }
+  return loadWorks().catch(() => {});
+}).then(() => {
+  if(!idxReady) return;
+  syncFilters();
+  if(st.view === 'sources' || (st.view === 'modules' && terms.length && listEl.scrollTop < 60)) render();
+  const conn = navigator.connection;
+  if(conn && conn.saveData) ftStatus(); else loadAllDet();
+}).catch(e => { idxError = String(e.message || e); ftStatus(); if(st.view !== 'areas' && st.view !== 'about') render(); });
+})();
+</script>
+</body>
+</html>

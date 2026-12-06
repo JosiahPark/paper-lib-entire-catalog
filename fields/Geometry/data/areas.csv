@@ -1,0 +1,105 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Affine,Affine,15,950,1036,127,0,0,13067
+AffineDifferentialGeometry,Affine Differential Geometry,64,1554,2071,294,0,0,63949
+AffineIsoperimetric,Affine Isoperimetric,3,62,116,9,0,0,3548
+BlaschkePetkantschin,Blaschke Petkantschin,14,384,638,116,0,0,15462
+BoundedSymmetricDomain,Bounded Symmetric Domain,20,784,1068,129,0,0,19801
+BrakkeFlow,Brakke Flow,8,465,535,78,0,0,8308
+Building,Building,15,744,897,178,0,0,16196
+CRHypersurface,CR Hypersurface,11,469,575,108,0,0,8431
+CirclePacking,Circle Packing,5,464,569,74,0,0,5768
+CohnElkies,Cohn Elkies,12,307,564,99,0,0,12135
+Complex,Complex,138,5845,7285,1424,4,34,141149
+ComplexAnalytic,Complex Analytic,9,153,231,16,0,10,7238
+ComplexGeometricAnalysis,Complex Geometric Analysis,192,3891,5558,1102,0,4,198911
+Contact,Contact,100,5070,6312,1382,1,5,104576
+Convex,Convex,481,14891,20363,2325,8,46,474389
+ConvexBoundary,Convex Boundary,13,258,398,27,0,0,11721
+CurvatureFlow,Curvature Flow,15,693,806,118,0,0,14522
+Diffeology,Diffeology,16,995,1065,382,0,0,15848
+Diffeomorphism,Diffeomorphism,14,489,603,101,0,0,15059
+DifferentialGeometry,Differential Geometry,66,3040,3775,495,0,0,63770
+Discrete,Discrete,56,1406,2229,369,0,0,54727
+DiscreteConformal,Discrete Conformal,24,1182,1614,258,0,0,29519
+DiscreteDifferential,Discrete Differential,11,658,790,174,0,0,13591
+Euclidean,Euclidean,329,13142,16237,2253,5,29,298664
+EuclideanConeSurface,Euclidean Cone Surface,26,621,982,215,0,0,30029
+ExteriorCalculus,Exterior Calculus,10,361,422,56,0,0,9908
+Finsler,Finsler,64,2992,3668,517,1,10,65770
+Foliation,Foliation,21,819,1041,286,0,0,22634
+FractionalPerimeter,Fractional Perimeter,25,453,748,77,0,0,25680
+GeneralizedPolygon,Generalized Polygon,12,335,807,308,0,0,14926
+GeometricFlow,Geometric Flow,49,1225,1750,253,16,55,52678
+GeometricFlowsMinMax,Geometric Flows Min Max,59,1454,1863,359,0,0,62407
+GeometricStructures,Geometric Structures,7,255,311,77,0,0,6356
+Group,Group,15,489,663,78,0,0,14957
+HamiltonianCircle,Hamiltonian Circle,8,326,369,79,0,0,7415
+HarmonicSurface,Harmonic Surface,8,308,369,62,0,0,8853
+HermitianLie,Hermitian Lie,7,300,476,87,0,0,6792
+HermitianManifold,Hermitian Manifold,13,543,801,198,0,0,17325
+Hodge,Hodge,13,655,750,144,0,0,12231
+HomogeneousPseudoRiemannian,Homogeneous Pseudo Riemannian,7,500,581,85,0,0,8944
+Horofunction,Horofunction,8,357,407,76,0,0,7434
+Hyperbolic,Hyperbolic,140,5948,7789,1308,13,28,140771
+HyperbolicPolyhedra,Hyperbolic Polyhedra,8,681,807,132,0,0,8763
+HypercubeTiling,Hypercube Tiling,1,104,112,21,0,0,1383
+HyperkahlerHarmonicMorphisms,Hyperkahler Harmonic Morphisms,11,574,636,83,0,0,9171
+HyperplaneArrangement,Hyperplane Arrangement,68,2576,3771,681,0,0,74446
+HypersurfaceRigidity,Hypersurface Rigidity,20,660,912,150,0,5,19012
+Incidence,Incidence,109,2716,6883,5764,0,0,113637
+IndexTheory,Index Theory,102,2557,3362,604,0,0,100209
+InformationGeometry,Information Geometry,11,569,749,159,0,0,12406
+Integral,Integral,28,1327,1514,187,0,0,21605
+IsotropicConvex,Isotropic Convex,30,852,1250,101,0,0,34836
+Kahler,Kahler,26,708,1004,161,0,0,29836
+Lie,Lie,154,6316,7915,1493,12,28,159438
+LieGroupoidCourant,Lie Groupoid Courant,9,539,619,208,0,0,12107
+LipschitzSingularity,Lipschitz Singularity,2,128,140,20,0,0,1872
+Lorentzian,Lorentzian,85,2991,3878,757,0,0,84515
+Manifold,Manifold,269,9668,11600,2482,2,2,235330
+MeanCurvatureBernstein,Mean Curvature Bernstein,60,1092,1706,224,0,0,63271
+MeasureTheory,Measure Theory,50,860,1316,134,3,7,42237
+Metric,Metric,210,7895,9635,1462,0,0,195656
+MetricLieGroup,Metric Lie Group,15,1047,1168,210,0,0,16778
+MetricMagnitude,Metric Magnitude,18,628,824,99,0,0,14990
+MinimalSurface,Minimal Surface,27,1162,1411,195,4,8,20801
+Neutral,Neutral,10,428,570,54,0,0,9435
+Orbifold,Orbifold,18,522,680,244,0,0,20318
+Packing,Packing,28,898,1107,144,1,3,30348
+PlanarCurve,Planar Curve,11,503,638,76,0,0,12072
+Poisson,Poisson,8,424,476,114,0,0,8556
+Polygon,Polygon,29,1086,1508,161,0,0,25307
+PolyhedralNorm,Polyhedral Norm,1,54,58,4,0,0,982
+Polyhedron,Polyhedron,1,30,31,6,0,0,732
+Projective,Projective,28,595,995,278,0,0,30357
+PseudoRiemannian,Pseudo Riemannian,136,6858,8202,1490,0,0,141400
+RandomPolytope,Random Polytope,8,164,233,16,0,0,7938
+RealAlgebraic,Real Algebraic,80,2334,3155,372,0,0,77330
+RealAnalytic,Real Analytic,8,366,411,23,0,0,6873
+RetractRational,Retract Rational,15,392,549,64,0,8,14622
+Riemannian,Riemannian,613,16135,22865,3518,2,7,623566
+RiemannianMetric,Riemannian Metric,19,534,653,97,0,0,21785
+RobertsonWalker,Robertson Walker,8,213,290,36,0,0,6209
+ScatteringDiagram,Scattering Diagram,13,561,685,161,0,0,10990
+SchottkySurface,Schottky Surface,10,527,801,166,0,0,10775
+SemialgebraicFunction,Semialgebraic Function,6,134,195,36,0,0,6016
+SmoothBoundary,Smooth Boundary,24,728,976,92,0,0,24988
+SpaceForm,Space Form,30,681,1053,211,0,0,32939
+SpecialHolonomy,Special Holonomy,8,670,814,186,0,0,9819
+Sphere,Sphere,97,3652,4835,567,0,0,92462
+SpherePacking,Sphere Packing,33,1117,1491,178,0,9,29827
+StrebelDessinModuli,Strebel Dessin Moduli,104,1868,2713,502,0,0,95055
+SubRiemannian,Sub Riemannian,71,2338,3195,522,0,0,70329
+Symmetrization,Symmetrization,7,311,416,38,0,0,8575
+Symplectic,Symplectic,73,3058,3739,711,0,0,71053
+SymplecticContact,Symplectic Contact,10,304,366,81,0,0,11771
+SymplecticFloer,Symplectic Floer,50,1112,1377,264,0,0,42806
+TangentialCalculus,Tangential Calculus,8,506,588,99,0,0,9770
+ToleratedTverberg,Tolerated Tverberg,4,108,123,10,1,6,2247
+Toric,Toric,27,1450,1723,331,0,0,28042
+ToricArrangement,Toric Arrangement,3,163,204,49,1,12,2578
+TorseForming,Torse Forming,2,215,240,32,0,0,2529
+TranslatingSoliton,Translating Soliton,6,176,225,33,1,3,6888
+Wachspress,Wachspress,1,88,99,10,0,0,1316
+WaveFront,Wave Front,23,962,1262,221,0,0,28891
+WeakFinsler,Weak Finsler,8,558,635,80,0,0,8999

@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Aubin–Yau Positive-Coefficient Complex Monge–Ampère Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Geometry/ComplexGeometricAnalysis/MongeAmpere.lean#L327"
+ },
+ {
+  "title": "Bando–Mabuchi Uniqueness Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Geometry/ComplexGeometricAnalysis/BandoMabuchi.lean#L240"
+ },
+ {
+  "title": "Cartan–Hadamard bijectivity theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Geometry/Riemannian/HadamardManifold.lean#L857"
+ }
+]
