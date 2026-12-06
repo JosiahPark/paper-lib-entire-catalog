@@ -1,0 +1,2 @@
+declaration,title,module,sources,source_url
+garciaTafazolian_regularCartierIterate_eq_zero,The Garcia–Tafazolian Cartier Criterion for Maximal and Minimal Curves,PaperLib.FieldTheory.FunctionField.GarciaTafazolian,Garcia & Tafazolian 2008,https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/FieldTheory/FunctionField/GarciaTafazolian.lean

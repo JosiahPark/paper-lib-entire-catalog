@@ -1,0 +1,28 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AbelRuffini,Abel Ruffini,3,115,164,23,0,0,3878
+ArtinSchreier,Artin Schreier,6,247,360,82,0,0,7270
+DifferentialGalois,Differential Galois,23,466,704,129,0,0,21246
+Finite,Finite,80,2660,3569,400,0,0,70278
+FiniteDirection,Finite Direction,9,149,175,13,0,0,8849
+FunctionField,Function Field,61,1720,2290,312,1,4,61666
+Galois,Galois,54,1732,2252,435,0,1,49798
+GaloisCohomology,Galois Cohomology,8,349,384,65,0,0,7054
+GaloisGroups,Galois Groups,21,495,660,99,0,0,19676
+IndexThreeSubgroup,Index Three Subgroup,1,22,45,1,0,0,1452
+IntermediateField,Intermediate Field,10,372,445,31,0,0,7321
+IsAlgClosed,Is Alg Closed,24,891,1053,99,0,0,19690
+IsRealClosed,Is Real Closed,7,286,329,30,0,0,5946
+KrullTopology,Krull Topology,3,150,187,23,0,0,4037
+KummerExtension,Kummer Extension,15,334,459,65,0,0,14156
+Minpoly,Minpoly,6,193,220,8,0,0,4267
+Normal,Normal,3,132,156,6,0,0,3230
+OrderedField,Ordered Field,7,462,526,72,0,0,7607
+PermutationPolynomial,Permutation Polynomial,3,109,133,14,0,0,2395
+PurelyInseparable,Purely Inseparable,9,359,408,70,0,0,7424
+QuadraticForm,Quadratic Form,17,554,715,89,0,0,14904
+RatFunc,Rat Func,19,705,933,129,0,0,16951
+RealClosure,Real Closure,8,389,454,68,0,0,7938
+Separable,Separable,6,145,158,9,0,0,3323
+SplittingField,Splitting Field,1,35,48,4,0,0,1143
+Transcendence,Transcendence,12,357,402,28,0,0,7804
+Valuation,Valuation,5,146,186,20,0,0,4928

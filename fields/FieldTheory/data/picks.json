@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Ax–Grothendieck theorem for affine space",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/FieldTheory/IsAlgClosed/AxGrothendieck.lean#L724"
+ },
+ {
+  "title": "Blessenohl–Johnsen Completely Normal Basis Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/FieldTheory/Finite/CompletelyNormalBasis.lean#L60"
+ },
+ {
+  "title": "Hasse–Witt / Cartier rank theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/FieldTheory/FunctionField/PRank.lean#L693"
+ }
+]
