@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Hodge–Riemann Continuity Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RepresentationTheory/GeometricKazhdanLusztig/SoergelHodge/Lefschetz.lean#L1136"
+ },
+ {
+  "title": "Crawley-Boevey (1993) / Ringel (1994) Left Mutation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RepresentationTheory/Quiver/ExceptionalSequence/Mutation.lean#L287"
+ },
+ {
+  "title": "Heckenberger–Schneider Weyl groupoid simplicity theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RepresentationTheory/NicholsAlgebraClassification/HeckenbergerTable.lean#L879"
+ }
+]

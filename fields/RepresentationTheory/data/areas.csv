@@ -1,0 +1,93 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Action,Action,12,457,558,134,0,0,11743
+Algebra,Algebra,12,383,480,97,0,0,11191
+AlgebraRepresentation,Algebra Representation,9,407,439,79,0,0,8001
+AlgebraicGroup,Algebraic Group,23,499,784,303,0,0,20777
+ArchimedeanDoublingHoweKType,Archimedean Doubling Howe K Type,11,344,570,129,0,0,11777
+ArtinAlgebra,Artin Algebra,13,424,524,128,0,0,11560
+AuslanderReiten,Auslander Reiten,9,231,320,83,0,0,8403
+BanachPropertyT,Banach Property T,12,267,490,86,0,0,15083
+Braid,Braid,8,313,348,57,0,0,5334
+BrauerBlock,Brauer Block,29,895,1170,194,0,0,29065
+BrauerConfiguration,Brauer Configuration,19,1041,1219,262,0,0,18379
+BurnsideRing,Burnside Ring,18,893,1036,296,0,0,15416
+CategoryO,Category O,1,56,79,17,0,0,1152
+Character,Character,33,1452,1680,295,0,0,30651
+CharacterTable,Character Table,13,355,437,38,0,0,9917
+ClassicalGroups,Classical Groups,76,3503,4551,1031,0,0,78606
+Compact,Compact,32,1376,1688,307,0,0,32038
+ConjugateSelfDualBaseChange,Conjugate Self Dual Base Change,2,81,88,38,0,0,1693
+Continuous,Continuous,27,1117,1267,203,0,0,24850
+Crystal,Crystal,22,937,1122,165,0,0,18348
+DeligneLusztig,Deligne Lusztig,2,127,132,7,0,0,2729
+EndoscopicOrbitalStabilization,Endoscopic Orbital Stabilization,2,69,90,33,0,0,2227
+FDRep,FD Rep,7,371,418,110,0,0,7370
+FusionQuiver,Fusion Quiver,27,956,1412,474,0,0,27602
+GaloisDeformation,Galois Deformation,4,242,250,39,0,0,2937
+GaloisLattice,Galois Lattice,7,319,378,121,0,0,5974
+GarsiaHaiman,Garsia Haiman,4,182,198,41,1,19,3127
+GeometricKazhdanLusztig,Geometric Kazhdan Lusztig,34,1271,1479,451,0,0,35256
+GeometricSatake,Geometric Satake,12,508,537,68,0,0,6076
+GrothendieckGroup,Grothendieck Group,16,303,392,131,0,0,10198
+GroupCohomology,Group Cohomology,3,152,166,58,0,0,3365
+HallAlgebra,Hall Algebra,10,734,772,177,0,0,8934
+HeckeAlgebra,Hecke Algebra,45,2247,2916,697,0,0,47021
+Homological,Homological,9,216,247,80,0,0,5337
+Induction,Induction,11,511,597,129,0,0,11140
+Invariant,Invariant,12,731,830,147,0,0,11975
+InvariantTheory,Invariant Theory,15,424,633,180,0,0,15020
+JacquetShalikaSatakeBounds,Jacquet Shalika Satake Bounds,7,191,246,47,0,0,7254
+KazhdanLusztig,Kazhdan Lusztig,14,621,673,159,0,0,8837
+KottwitzModuli,Kottwitz Moduli,1,90,90,44,0,0,980
+Langlands,Langlands,8,560,594,147,0,0,6406
+LapidRallisDoublingGamma,Lapid Rallis Doubling Gamma,5,262,302,72,0,0,5769
+Lie,Lie,43,2035,2484,588,0,0,42961
+LinearGroup,Linear Group,5,230,269,80,0,0,4485
+LocallyAnalytic,Locally Analytic,7,289,317,106,0,0,4476
+Maschke,Maschke,4,176,194,31,0,0,3913
+ModPGeometricSatake,Mod P Geometric Satake,40,1069,1394,415,0,0,43335
+Modular,Modular,34,1308,1608,448,0,0,31767
+NicholsAlgebra,Nichols Algebra,17,399,877,249,2,13,18850
+NicholsAlgebraClassification,Nichols Algebra Classification,66,2301,3047,713,0,2,68715
+NilpotentOrbit,Nilpotent Orbit,23,791,1244,228,0,0,26142
+PAdicGroups,P Adic Groups,3,204,239,108,0,0,4253
+PSHAlgebra,PSH Algebra,9,359,472,103,0,0,10005
+Padic,Padic,36,1043,1476,352,0,0,37991
+PadicGL,Padic GL,18,495,681,220,0,0,18404
+PadicGroups,Padic Groups,32,1083,1400,345,0,0,34649
+ParitySheaves,Parity Sheaves,2,74,94,25,0,0,1756
+PolynomialFunctor,Polynomial Functor,7,401,450,109,0,0,5596
+PositiveDefinite,Positive Definite,10,594,613,80,0,0,7646
+ProjectiveRepresentation,Projective Representation,12,513,595,109,0,0,10783
+QuantumGroup,Quantum Group,6,385,501,102,0,0,6680
+QuantumVertex,Quantum Vertex,7,380,538,169,0,0,7678
+QuasiSplitUnitaryEndoscopy,Quasi Split Unitary Endoscopy,11,372,503,140,0,0,13724
+Quiver,Quiver,79,2439,3427,1022,2,7,76872
+RealReductive,Real Reductive,19,1114,1487,744,0,0,26162
+Reductive,Reductive,55,1410,2039,586,1,1,57796
+ReductiveGroup,Reductive Group,12,357,526,217,0,7,12766
+Rep,Rep,69,3041,3587,746,0,0,72700
+RepresentationRing,Representation Ring,7,401,445,79,0,0,6261
+RepresentationStability,Representation Stability,11,995,1087,374,0,0,12281
+RepresentationType,Representation Type,7,201,237,66,0,0,7173
+SU2,SU2,20,628,914,219,0,0,20329
+SchurSuperalgebra,Schur Superalgebra,7,399,414,99,0,0,6075
+Semilinear,Semilinear,6,309,315,73,0,0,5100
+SiltingMutation,Silting Mutation,6,383,426,92,0,0,6324
+SmoothAdmissible,Smooth Admissible,16,546,661,172,0,0,14907
+SphericalUnitaryBaseChangeHecke,Spherical Unitary Base Change Hecke,5,204,240,81,0,0,5240
+Spin,Spin,8,347,422,64,0,0,6951
+Symmetric,Symmetric,41,1498,2017,362,0,0,43536
+SymmetricAlgebra,Symmetric Algebra,9,301,349,68,0,0,7003
+SymmetricGroup,Symmetric Group,65,2060,3060,553,0,0,68109
+TauTilting,Tau Tilting,15,373,518,103,0,0,14465
+Tensor,Tensor,11,314,381,133,0,0,8830
+Tilting,Tilting,15,423,499,74,0,0,12421
+TwistedTraceGeometricElliptic,Twisted Trace Geometric Elliptic,5,194,230,83,0,0,5793
+Unipotent,Unipotent,2,89,97,12,0,0,1594
+UnramifiedUnitaryDoublingEuler,Unramified Unitary Doubling Euler,3,54,55,17,0,0,2096
+VirasoroModule,Virasoro Module,12,262,370,118,0,0,9687
+WeilRepresentation,Weil Representation,4,251,289,163,0,0,5136
+Weingarten,Weingarten,13,420,666,137,0,0,12749
+WreathProduct,Wreath Product,11,397,541,184,0,0,11126
+ZelevinskySegmentLanglands,Zelevinsky Segment Langlands,10,552,640,163,0,0,11360
