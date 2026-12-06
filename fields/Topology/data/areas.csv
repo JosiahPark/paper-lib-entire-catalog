@@ -1,0 +1,82 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Algebra,Algebra,92,4770,5244,1001,1,1,83852
+ApproachSpace,Approach Space,13,587,621,115,0,0,9280
+BMetricSpace,B Metric Space,8,312,341,38,0,0,5336
+Baire,Baire,43,1578,1763,229,0,0,33986
+BooleanSpace,Boolean Space,9,359,489,143,0,0,9397
+Bornology,Bornology,8,646,648,94,0,0,6216
+BornologyConvergence,Bornology Convergence,1,88,90,13,0,0,1077
+BorsukUlam,Borsuk Ulam,38,1830,2089,418,1,0,29030
+CWComplex,CW Complex,32,976,1631,503,0,0,35137
+Cardinal,Cardinal,31,1265,1463,173,2,14,25426
+Category,Category,10,401,410,87,0,0,6061
+CategoryTheory,Category Theory,7,286,301,55,0,0,4943
+CellStructure,Cell Structure,2,74,79,31,0,0,1320
+Circle,Circle,5,346,395,35,0,0,5179
+ClosureSpace,Closure Space,1,146,147,21,0,0,1041
+Coarse,Coarse,32,1986,2176,285,0,0,29613
+CompactGroup,Compact Group,11,240,295,49,0,6,12608
+CompactOpen,Compact Open,11,727,750,131,0,0,9490
+Compactification,Compactification,27,1528,1655,303,0,0,24382
+Compactness,Compactness,55,2106,2352,280,0,0,39508
+ComplementPolyhedralProduct,Complement Polyhedral Product,6,364,373,52,0,0,4512
+ComplexProjectiveSpace,Complex Projective Space,8,367,402,57,0,0,5045
+Connected,Connected,50,1842,2191,310,1,12,38507
+ConstrainedRoughPaths,Constrained Rough Paths,8,432,458,60,0,0,7111
+Constructions,Constructions,22,1187,1279,155,0,0,17105
+ContinuousMap,Continuous Map,42,1693,1939,353,0,0,34848
+Continuum,Continuum,1,54,57,3,0,0,772
+Convenient,Convenient,6,307,334,100,0,0,6025
+Covering,Covering,12,774,830,161,0,0,11794
+Digital,Digital,15,1009,1131,264,0,0,15722
+Dimension,Dimension,38,1417,1727,185,0,0,31791
+DomainTopology,Domain Topology,31,1507,1619,293,0,0,26236
+EMetricSpace,E Metric Space,8,464,493,131,0,0,6956
+EtaleGroupoid,Etale Groupoid,7,657,685,130,0,0,7470
+FellMetric,Fell Metric,1,41,42,5,0,0,583
+FiberBundle,Fiber Bundle,20,1098,1148,283,0,0,17661
+FixedPoint,Fixed Point,97,5221,5581,643,0,0,75186
+GeneralizedOpen,Generalized Open,10,827,858,83,0,0,6808
+GeodesicQuasiIsometry,Geodesic Quasi Isometry,1,60,75,14,0,0,1247
+GeometricManifolds,Geometric Manifolds,18,713,870,214,0,0,19231
+Grassmannian,Grassmannian,23,1056,1325,282,0,0,25330
+Homeomorph,Homeomorph,15,884,1017,161,0,0,14372
+Homotopy,Homotopy,32,1869,2189,700,0,0,35333
+Hyperspace,Hyperspace,36,2286,2410,334,0,0,31008
+InfiniteDimensionalManifolds,Infinite Dimensional Manifolds,13,489,606,79,0,42,11622
+Instances,Instances,10,667,708,91,0,0,8722
+JordanCurve,Jordan Curve,26,570,941,120,0,0,22094
+LawvereMetric,Lawvere Metric,4,431,458,52,0,0,4062
+LeibnizCohomology,Leibniz Cohomology,9,330,335,111,0,0,5521
+Locale,Locale,3,208,225,34,0,0,3614
+LocallyCompact,Locally Compact,3,208,220,35,0,0,3343
+LocallyCompactGroupLie,Locally Compact Group Lie,48,1285,1620,285,1,18,46767
+Manifold,Manifold,30,859,1110,197,7,79,27778
+ManifoldStabilization,Manifold Stabilization,2,30,31,3,1,11,768
+Maps,Maps,13,417,444,33,0,0,6981
+MetricLike,Metric Like,6,310,330,60,0,0,4959
+MetricSpace,Metric Space,271,12192,13810,1923,0,0,225349
+Metrizable,Metrizable,18,892,1067,169,0,0,14676
+Order,Order,24,827,942,109,0,0,16711
+PL,PL,7,282,298,26,0,0,3850
+Paracompact,Paracompact,4,205,232,56,0,0,4284
+Path,Path,18,760,831,99,0,0,13946
+ProjectiveConfiguration,Projective Configuration,3,99,135,43,1,2,3195
+ProperMetric,Proper Metric,1,36,39,4,0,0,584
+Proximity,Proximity,7,359,364,59,0,0,4599
+QuaternionicProjectiveSpace,Quaternionic Projective Space,7,250,293,55,0,0,4272
+SelectionPrinciples,Selection Principles,25,1269,1479,246,0,0,18263
+Semicontinuity,Semicontinuity,22,1308,1391,117,0,0,19535
+Separation,Separation,27,1178,1286,221,0,0,20824
+Sets,Sets,31,1480,1583,171,0,0,21889
+Sheaves,Sheaves,25,980,1110,294,0,0,20812
+SoftTopology,Soft Topology,9,745,752,106,0,0,7196
+Spectral,Spectral,10,891,923,218,0,0,9916
+SubsetMetric,Subset Metric,3,61,74,14,0,0,2040
+Surface,Surface,25,600,917,275,1,1,24526
+SurfaceMappingClass,Surface Mapping Class,256,3764,5808,1473,1,22,235867
+TopologicalGroup,Topological Group,32,742,1092,231,1,7,32050
+TopologicalSpace,Topological Space,43,2746,2935,510,0,0,32963
+UniformSpace,Uniform Space,46,2741,2862,470,0,0,35187
+VectorBundle,Vector Bundle,12,580,646,225,0,0,10917
+ZeroDimBaire,Zero Dim Baire,6,165,183,15,0,0,4316

@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Dehn–Lickorish Finite Dehn Twist Generation Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Topology/SurfaceMappingClass/TwistGeneration.lean#L96"
+ },
+ {
+  "title": "Dixmier–Malliavin Smooth Factorization Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Topology/LocallyCompactGroupLie/DixmierMalliavin.lean#L864"
+ },
+ {
+  "title": "Hatcher–Thurston Pants Complex Connectivity Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Topology/SurfaceMappingClass/PantsComplex.lean#L166"
+ }
+]
