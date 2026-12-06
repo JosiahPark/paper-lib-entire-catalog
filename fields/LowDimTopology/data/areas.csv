@@ -1,0 +1,22 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Bordered,Bordered,8,356,395,74,0,0,5450
+Casson,Casson,5,217,332,55,0,0,6048
+Contact,Contact,8,305,382,139,0,0,9807
+Cork,Cork,3,233,265,95,0,0,3715
+DehnSurgery,Dehn Surgery,7,365,423,67,0,0,6508
+Foliation,Foliation,3,129,196,63,0,0,4189
+FourManifold,Four Manifold,13,585,722,196,6,23,12720
+GeneralisedTriangulation,Generalised Triangulation,4,58,125,96,0,0,4238
+Heegaard,Heegaard,22,1006,1132,289,0,0,17090
+HeegaardFloer,Heegaard Floer,2,94,117,23,0,0,2214
+Hyperbolic,Hyperbolic,4,187,200,25,0,0,2631
+JSJ,JSJ,1,82,105,48,0,0,1498
+KirbyCalculus,Kirby Calculus,3,215,296,60,0,0,4291
+MappingClassGroup,Mapping Class Group,18,677,930,174,5,63,18325
+MorseHandle,Morse Handle,5,248,365,209,0,0,5487
+Plumbing,Plumbing,17,769,855,131,0,0,11741
+QuantumInvariant,Quantum Invariant,10,804,951,246,0,0,13127
+Seifert,Seifert,5,233,288,66,1,5,5068
+Surface,Surface,5,359,437,90,0,0,5656
+ThreeManifold,Three Manifold,13,648,843,195,0,0,12564
+Triangulation,Triangulation,6,274,379,96,0,0,7405

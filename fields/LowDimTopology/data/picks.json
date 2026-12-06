@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Perron–Frobenius stretch factor theorem for smooth recurrent train tracks",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LowDimTopology/MappingClassGroup/NielsenThurstonPerronFrob/PseudoAnosovDilatation.lean#L556"
+ },
+ {
+  "title": "Brieskorn–Hirzebruch Dedekind sum formula",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LowDimTopology/Plumbing/HirzebruchJungDuality.lean#L500"
+ },
+ {
+  "title": "Keen–Halpern–Buser Hyperbolic Collar Lemma",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LowDimTopology/Surface/HyperbolicCollarMcShane/CollarPantsIdentity.lean#L545"
+ }
+]
