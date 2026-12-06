@@ -1,0 +1,42 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AbstractElementary,Abstract Elementary,5,231,323,114,0,0,6379
+AbstractLogic,Abstract Logic,10,484,531,121,0,0,7558
+Algebra,Algebra,53,1230,2119,682,2,11,55058
+Arithmetic,Arithmetic,41,1724,2377,549,0,0,42056
+AutomaticStructure,Automatic Structure,7,271,413,116,0,0,7622
+BackAndForth,Back And Forth,21,983,1277,345,0,0,21611
+Buchi,Buchi,12,687,985,248,0,0,12525
+Classification,Classification,10,412,525,102,0,0,9971
+Compactness,Compactness,4,206,256,58,0,0,5614
+ContinuousLogic,Continuous Logic,7,405,511,159,0,0,8385
+Counting,Counting,8,523,574,114,0,0,8140
+Decidability,Decidability,18,528,1031,361,0,0,19093
+Definability,Definability,7,159,225,64,0,0,6944
+Encoding,Encoding,15,929,1083,261,0,0,16547
+FiniteExtension,Finite Extension,2,92,98,25,0,0,2117
+FiniteModelTheory,Finite Model Theory,41,2179,2449,789,0,0,40669
+Fraisse,Fraisse,9,503,575,138,0,0,10803
+Geometric,Geometric,13,498,579,130,0,0,9616
+GuardedFragment,Guarded Fragment,11,892,978,297,0,0,12159
+Infinitary,Infinitary,21,1134,1230,239,0,0,18189
+Interpretation,Interpretation,30,1140,1441,427,0,0,27023
+LinearOrder,Linear Order,9,488,545,142,0,0,7734
+ManySorted,Many Sorted,10,524,555,208,0,0,6931
+MultiSorted,Multi Sorted,43,1586,1881,597,0,0,34765
+NIP,NIP,16,418,563,169,0,0,17585
+OMinimality,O Minimality,18,411,631,106,0,0,13710
+QuantifierElimination,Quantifier Elimination,6,317,430,209,0,0,6560
+Quotient,Quotient,7,168,237,155,0,0,7359
+Saturation,Saturation,35,1414,1613,287,0,0,28683
+Scott,Scott,7,244,278,17,0,0,4403
+Semantics,Semantics,31,1267,1520,332,0,0,25045
+SequentialTheory,Sequential Theory,42,1533,2433,577,0,0,45231
+Simple,Simple,6,235,285,57,0,0,6222
+Skolem,Skolem,3,106,161,57,0,0,3527
+Stability,Stability,22,1168,1362,193,0,0,22031
+Substructures,Substructures,3,93,127,33,0,0,3147
+Syntax,Syntax,9,376,483,113,0,0,9384
+TypeSpace,Type Space,13,356,525,83,0,0,12568
+Ultraproduct,Ultraproduct,7,194,281,87,0,0,6813
+UniversalAlgebra,Universal Algebra,30,2039,2250,642,0,0,30742
+ValuedField,Valued Field,8,263,370,125,0,0,8157

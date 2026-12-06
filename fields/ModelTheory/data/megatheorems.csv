@@ -1,0 +1,3 @@
+declaration,title,module,sources,source_url
+realize_existential_of_henselian_equalChar,Existential Ax–Kochen–Ershov Transfer for Equicharacteristic Henselian Valued Fields,PaperLib.ModelTheory.Algebra.EquicharHenselianExistential,Anscombe & Fehm 2016,https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Algebra/EquicharHenselianExistential.lean
+exists_valEmbedding_of_isTame_saturated,Relative Embedding Lemma for Tame Valued Fields,PaperLib.ModelTheory.Algebra.TameValuedField,Kuhlmann 2016,https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Algebra/TameValuedField.lean

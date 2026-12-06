@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Büchi–Bruyère theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Buchi/Definability.lean#L1145"
+ },
+ {
+  "title": "Feferman–Vaught Theorem for direct powers",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Semantics/TarskiUnionpreservation/KeislerSandwichVaught.lean#L1057"
+ },
+ {
+  "title": "Keisler–Shelah Ultrapower Isomorphism Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Saturation/KeislerShelah.lean#L1035"
+ }
+]
