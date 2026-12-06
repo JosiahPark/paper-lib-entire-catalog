@@ -1,13 +1,13 @@
-PaperLib Analysis Catalog
+PaperLib Catalog
 
 Scripts and original documentation: MIT License (LICENSE).
 
-Catalog content (results/, RESULTS.md, MEGATHEOREMS.md, data/, docs/data/, the
-table of results in README.md and the metadata embedded in docs/index.html) is
-derived from https://github.com/google-deepmind/formal-papers at commit
-91adefe6461210c45db016e24d90cbff62062886, copyright 2026 Google LLC and the
-PaperLib contributors, under the Apache License, Version 2.0 (LICENSE-APACHE).
-It was extracted by script, excerpted and reformatted. No Lean source files are
-redistributed.
+Catalog content (fields/, RESULTS.md, MEGATHEOREMS.md, data/, the data and
+embedded metadata of the pages in docs/, and the tables of results in
+README.md) is derived from https://github.com/google-deepmind/formal-papers at
+commit 91adefe6461210c45db016e24d90cbff62062886, copyright 2026 Google LLC and
+the PaperLib contributors, under the Apache License, Version 2.0
+(LICENSE-APACHE). It was extracted by script, excerpted and reformatted. No
+Lean source files are redistributed.
 
 Not affiliated with or endorsed by Google or Google DeepMind.
