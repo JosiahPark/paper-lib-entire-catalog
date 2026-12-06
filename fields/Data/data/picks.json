@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Crittenden–Vanden Eynden Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Data/Int/ArithmeticProgressionCover.lean#L219"
+ },
+ {
+  "title": "Glaisher's theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Data/Nat/Popcount.lean#L385"
+ },
+ {
+  "title": "Fox's Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Data/Prod/StoreComonadLens.lean#L693"
+ }
+]

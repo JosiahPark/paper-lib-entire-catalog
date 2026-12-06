@@ -1,0 +1,31 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+Array,Array,5,365,450,106,0,0,5819
+BitVec,Bit Vec,5,305,431,71,0,0,6461
+Bool,Bool,7,655,865,169,0,0,9297
+Countable,Countable,4,263,342,61,0,0,5222
+ENNReal,ENN Real,3,210,245,24,0,0,3610
+EReal,E Real,8,472,483,21,0,0,4534
+Fin,Fin,9,397,426,64,0,0,4901
+Finset,Finset,15,615,694,100,0,0,9201
+Finsupp,Finsupp,3,90,92,9,0,0,943
+Fintype,Fintype,7,153,158,40,0,0,2592
+Int,Int,15,832,913,80,0,0,10702
+List,List,3,113,145,12,0,0,2283
+Multiset,Multiset,5,317,415,63,0,0,5360
+NNReal,NN Real,3,158,213,20,0,0,3779
+Nat,Nat,25,1276,1429,119,0,0,17062
+Num,Num,6,344,429,50,0,0,4979
+Option,Option,5,523,561,114,0,0,6900
+PFun,P Fun,4,397,427,102,0,0,5166
+Prod,Prod,4,384,401,139,0,0,4910
+Rat,Rat,9,601,667,98,0,0,7536
+Real,Real,3,226,293,49,0,0,3979
+Rel,Rel,4,579,598,90,0,0,5583
+Seq,Seq,4,267,334,52,0,0,4306
+Set,Set,4,155,157,15,0,0,1935
+Stream,Stream,4,378,426,73,0,0,5037
+Sum,Sum,5,449,520,229,0,0,6858
+Tree,Tree,8,574,662,207,0,0,8197
+Vector,Vector,5,419,548,133,0,0,6058
+W,W,7,469,501,238,0,0,5736
+ZMod,Z Mod,12,473,550,43,0,0,9011
