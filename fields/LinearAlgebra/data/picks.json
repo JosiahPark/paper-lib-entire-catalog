@@ -1,0 +1,14 @@
+[
+ {
+  "title": "Storme–Sziklai Rédei-Type Line-Multiplicity Theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/LinearSet/StormeSziklai.lean#L234"
+ },
+ {
+  "title": "Berger–Wang spectral theorem",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Matrix/JointSpectralContinuity.lean#L694"
+ },
+ {
+  "title": "Sylvester–Franke theorem for compound matrices",
+  "url": "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Determinant/Compound.lean#L308"
+ }
+]

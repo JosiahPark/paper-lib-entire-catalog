@@ -1,0 +1,12 @@
+{
+ "Lean modules": 1902,
+ "Areas (top-level directories and files)": 74,
+ "Public theorems and lemmas": 82085,
+ "of which named in their docstring": 6129,
+ "Theorems and lemmas including private ones": 99142,
+ "Definitions, structures and classes": 13890,
+ "Lines of Lean": 1694446,
+ "Distinct books and papers cited in the annotations": 1416,
+ "Megatheorems (stated, not proved)": 1,
+ "Results tagged as depending on a megatheorem": 8
+}

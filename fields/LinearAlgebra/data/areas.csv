@@ -1,0 +1,75 @@
+area,name,modules,public_theorems,all_theorems,definitions,megatheorems,megatheorem_corollaries,lines
+AffineSpace,Affine Space,8,383,412,49,0,0,6476
+Alternating,Alternating,12,439,546,93,0,0,10621
+Basis,Basis,11,538,586,75,0,0,9726
+BilinearForm,Bilinear Form,45,2487,2873,455,0,0,43286
+BilinearMap,Bilinear Map,9,269,305,41,0,0,5129
+BlockFilter,Block Filter,7,518,590,109,0,0,7985
+Charpoly,Charpoly,20,696,806,61,0,0,14110
+CliffordAlgebra,Clifford Algebra,34,1616,1937,353,0,0,31123
+ColFiniteMatrix,Col Finite Matrix,3,210,214,30,0,0,1994
+Determinant,Determinant,58,2135,2680,287,0,0,51089
+Dimension,Dimension,5,149,165,34,0,0,3440
+DirectSum,Direct Sum,11,577,605,76,0,0,9102
+Dual,Dual,8,376,418,73,0,0,6870
+Eigenspace,Eigenspace,15,653,769,74,0,0,12387
+End,End,11,442,505,47,0,0,8271
+Endomorphism,Endomorphism,9,371,428,76,0,0,7099
+ExteriorAlgebra,Exterior Algebra,19,903,1069,150,0,0,18304
+ExteriorPower,Exterior Power,18,502,610,88,0,0,14337
+FermionicFock,Fermionic Fock,1,63,67,16,0,0,996
+FiniteBilinearModule,Finite Bilinear Module,13,684,807,155,0,0,12105
+FiniteDimensional,Finite Dimensional,25,663,857,66,0,0,19871
+Flag,Flag,4,162,192,35,0,0,3443
+FreeAlgebra,Free Algebra,8,420,447,80,0,0,6017
+FreeModule,Free Module,21,941,1032,175,0,0,15560
+GeneralLinearGroup,General Linear Group,23,913,1111,149,0,0,18362
+Graded,Graded,6,272,295,52,0,0,4912
+Grassmannian,Grassmannian,25,1315,1459,217,0,0,24722
+HalfDiagDominant,Half Diag Dominant,1,23,24,2,0,0,410
+HodgeStructure,Hodge Structure,6,466,523,86,0,0,5619
+HomogeneousMap,Homogeneous Map,1,45,46,8,0,0,571
+IntegralLattice,Integral Lattice,43,1157,1697,411,1,8,40750
+Jordan,Jordan,12,706,809,98,0,0,12491
+JordanNormalForm,Jordan Normal Form,13,412,498,69,0,0,11864
+KalmanObservability,Kalman Observability,2,80,82,9,0,0,1233
+LeonardPair,Leonard Pair,12,561,684,101,0,0,10780
+LinearIndependent,Linear Independent,12,500,532,35,0,0,8405
+LinearMap,Linear Map,7,387,410,50,0,0,5941
+LinearSet,Linear Set,21,609,825,129,0,0,22108
+Matrix,Matrix,661,26403,31936,3543,0,0,562794
+Multilinear,Multilinear,15,1046,1132,100,0,0,12876
+NearVectorSpace,Near Vector Space,7,476,510,80,0,0,7491
+NoncommMatrix,Noncomm Matrix,8,486,534,101,0,0,7614
+NonnegativeTensor,Nonnegative Tensor,24,1047,1342,176,0,0,22886
+OperatorScaling,Operator Scaling,16,352,584,130,0,0,17940
+Permanent,Permanent,14,409,489,66,0,0,9236
+PiTensorProduct,Pi Tensor Product,29,1242,1447,227,0,0,27323
+Projection,Projection,4,272,329,31,0,0,4269
+Projective,Projective,5,279,320,43,0,0,4537
+Projectivization,Projectivization,66,1819,2657,383,0,0,64431
+QuadraticForm,Quadratic Form,58,1696,2585,771,0,0,54195
+QuantumInformation,Quantum Information,123,6353,7740,1213,0,0,117545
+Quaternion,Quaternion,33,1590,2040,221,0,0,31102
+Quotient,Quotient,5,167,177,29,0,0,2527
+RankEnumeration,Rank Enumeration,1,24,26,4,0,0,493
+Reflection,Reflection,3,215,265,38,0,0,3928
+RootSystem,Root System,42,2003,2530,423,0,0,44604
+SemiTensorProduct,Semi Tensor Product,10,664,756,105,0,0,9090
+SesquilinearForm,Sesquilinear Form,24,1300,1627,266,0,0,24787
+Span,Span,3,117,134,20,0,0,2959
+StructuredTensor,Structured Tensor,19,1279,1511,187,0,0,17945
+Submodule,Submodule,29,1423,1587,244,0,0,23901
+SymmetricAlgebra,Symmetric Algebra,14,647,715,106,0,0,11216
+SymmetricPower,Symmetric Power,5,252,272,35,0,0,4117
+SymmetricScaling,Symmetric Scaling,1,69,75,8,0,0,831
+SymplecticGroup,Symplectic Group,14,334,526,67,0,0,9905
+Tensor,Tensor,15,1023,1160,184,0,0,17057
+TensorAlgebra,Tensor Algebra,14,861,960,147,0,0,13687
+TensorCoalgebra,Tensor Coalgebra,8,274,311,46,0,0,5390
+TensorProduct,Tensor Product,49,2923,3365,563,0,0,48514
+ThinSystem,Thin System,1,67,76,12,0,0,853
+TimeVaryingStochastic,Time Varying Stochastic,2,82,104,8,0,0,2005
+Trace,Trace,10,442,484,53,0,0,7736
+TraceNorm,Trace Norm,3,143,172,12,0,0,2824
+TubalTensor,Tubal Tensor,8,663,749,134,0,0,8329

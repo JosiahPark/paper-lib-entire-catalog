@@ -1,0 +1,730 @@
+# Submodule
+
+Area `PaperLib.LinearAlgebra.Submodule` of DeepMind's PaperLib: 29 modules, 1,423 public theorems, 244 definitions.
+
+[← All areas](../RESULTS.md) · snapshot of [`google-deepmind/formal-papers`](https://github.com/google-deepmind/formal-papers) at [`91adefe`](https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886) · AI-generated formalizations — statements may diverge from the cited literature.
+
+| Module | Public theorems | Title |
+|---|---:|---|
+| `AdaptedBasis` | 19 | Adapted Bases for Distributive Sublattices of Submodules |
+| `AdditiveQuadruple` | 12 | Additive Quadruples of Subspaces and Disjointness Vanishing |
+| `AdjointRelation` | 96 | Scalar Multiples, Hilbert Adjoints, and Symmetries of Linear Relations |
+| `CauchyRiemannEdge` | 36 | Cauchy--Riemann Edge Subquotient Reduction, Codimension Balance, and Real Hyperplane Genericity |
+| `CauchyRiemannSubspace` | 93 | Complex Cores, Complex Hulls, and Cauchy--Riemann Linear Subspaces |
+| `CompleteFiltration` | 48 | Uniqueness of Limits, Products, Equivalences, and Closed Submodules for Complete Filtrations |
+| `Endomorphism/Corner` | 59 | Idempotent Corners, Summand Homomorphisms, and Peirce Block Decompositions |
+| `EndomorphismOrder/FiniteFieldOrder` | 36 | Multiplicative Orders of Endomorphisms over Finite Fields and Large-Order Classification |
+| `EndomorphismOrder/InvariantFactors` | 90 | Invariant Factors, Rational Canonical Form, and Non-Derogatory Endomorphisms |
+| `EndomorphismOrder/PolynomialOrder` | 52 | Polynomial Quotient Unit Orders, Primitive Irreducible Polynomials, and Geometric Sums |
+| `EndomorphismOrder/PrimaryCentralizer` | 75 | Primary Rational Canonical Form and Endomorphism Centralizers |
+| `FiniteUnion` | 8 | Finite Unions of Proper Submodules Over Infinite Division Rings |
+| `FixedSubmodule/BaseChange` | 51 | Scalar Extension, Flatness, Split Coboundaries, and Faithfully Flat Descent of Fixed Submodules |
+| `FixedSubmodule/Basic` | 68 | Foundational Functoriality, Iterate Laws, Direct Sums, Invariant Quotients, and Duality |
+| `FixedSubmodule/Companion` | 46 | Fixed Submodules and Coinvariants of Frobenius Companion Matrices |
+| `FixedSubmodule/FiniteOrder` | 51 | Periodic Endomorphisms, Cyclic Norms, Tate Defects, and Maschke Splitting |
+| `FixedSubmodule/Permutation` | 61 | Coordinate Permutations, Finitely Supported Orbits, Coinvariants, and Average Lattices |
+| `Goursat` | 54 | Goursat Presentation and Intersection of Submodules in Products |
+| `GraphComplement` | 36 | Graphs of Linear Maps and Complements in Product Modules |
+| `HyperplaneOrientation` | 29 | Half-Spaces, Defining Linear Forms, Trailing Normals, and Codimension-Two Corners |
+| `LinearCovering/Basic` | 34 | Linear Coverings of Modules and Vector Spaces |
+| `LinearCovering/FiniteField` | 28 | Minimal Subcoverings, Infinite-Field Avoidance, and Clark's Linear Covering Number Theorem |
+| `Relation` | 60 | Converse, Structural Submodules, and Subquotient Isomorphism of Linear Relations |
+| `Saturation` | 52 | Saturated Submodules and Scalar Saturation Closure |
+| `WeightedCycle/Coinvariant` | 46 | Suffix Coinvariant Evaluation and Coinvariant Classification of Weighted Cycles |
+| `WeightedCycle/Gauge` | 58 | Coboundary Gauge Equivalence and Monodromy Classification of Weighted Cycles |
+| `WeightedCycle/Spectrum` | 44 | Iterates, Invertibility, Nilpotency, Eigenspaces, and Spectral Invariants of Weighted Cycles |
+| `WeightedCycle/WeightedPerm` | 66 | Weighted Permutations of Bases, Monodromy Cocycle, and Characteristic-Two Dimension Jump |
+| `Zassenhaus` | 15 | Subquotients and the Zassenhaus Butterfly Isomorphism |
+
+### Adapted Bases for Distributive Sublattices of Submodules
+
+`PaperLib.LinearAlgebra.Submodule.AdaptedBasis` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/AdaptedBasis.lean) · 19 public theorems · 6 definitions · 1,255 lines
+
+This module develops adapted bases for finite distributive sublattices of submodules over a division ring, together with the standard sufficient criteria producing finite distributive sublattices (two-generator closures, finite chain closures, and finite commuting families of orthogonal projections) and concrete positive and negative (`M_3`) witnesses.
+
+**Main declarations**
+
+- `Sublattice.exists_adapted_basis`: every finite distributive sublattice of submodules containing `⊥` and `⊤` admits a basis adapted simultaneously to every member of the sublattice.
+- `Sublattice.exists_adapted_fintype_basis`, `Sublattice.exists_adapted_fin_basis`: finite-dimensional specializations producing `Fintype`-indexed and `Fin (Module.finrank K V)`- indexed adapted bases.
+- `Sublattice.finite_of_distrib_closure_finite`: any finitely generated distributive sublattice is finite.
+- `Sublattice.finite_and_distrib_closure_two`: the bounded sublattice generated by two elements of any bounded lattice has at most six elements and is distributive.
+- `Sublattice.finite_and_distrib_closure_chain`: the bounded sublattice generated by a finite chain in any bounded lattice equals the chain adjoined with `⊥` and `⊤`, is finite, and is distributive.
+- `Sublattice.finite_and_distrib_closure_commuting_starProjection`: the bounded sublattice generated by a finite family of subspaces with pairwise commuting orthogonal projections is finite and distributive.
+- `Sublattice.exists_adapted_basis_of_distrib_closure`, `Sublattice.exists_adapted_fin_basis_of_distrib_closure`, `Sublattice.exists_adapted_basis_two`, `Sublattice.exists_adapted_basis_chain`, `Sublattice.exists_adapted_fin_basis_commuting_starProjection`: adapted-basis corollaries for finitely generated distributive, two-generator, chain, and commuting-projection sublattices.
+- `Sublattice.exists_adapted_fin_basis_fin3_witness`, `Sublattice.adapted_fin3_explicit_witness`, `Sublattice.not_distrib_m3_fin2`, `Sublattice.not_exists_adapted_basis_m3_fin2`, `Sublattice.exists_commuting_starProjection_adapted_witness`: concrete `Fin 2` / `Fin 3` positive and negative (`M_3`) witnesses.
+
+**Literature-linked results**
+
+- *theorem, close match* — Proves existence of a simultaneously adapted basis for any finite distributive sublattice of subspaces (including two-subspace and chain closures) and non-distributivity obstruction on M_3. (4 declarations; Călugăreanu 2000)
+
+**Sources**: Călugăreanu 2000, *Lattice Concepts of Module Theory*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*
+
+
+### Additive Quadruples of Subspaces and Disjointness Vanishing
+
+`PaperLib.LinearAlgebra.Submodule.AdditiveQuadruple` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/AdditiveQuadruple.lean) · 12 public theorems · 1 definitions · 635 lines
+
+For finite-dimensional subspaces `U₁, U₂, U₃, U₄` of common dimension `d` in a vector space `H` over a division ring `K`, the additive-quadruple dimension condition `finrank K ↥(U_{i₁} ⊔ U_{i₂} ⊔ U_{i₃}) = 3 * d` (for all four three-element subsets) together with `finrank K ↥(U₁ ⊔ U₂ ⊔ U₃ ⊔ U₄) = 3 * d` forces pairwise and triple-sum independence among the four subspaces and equality of the four triple sums with the total sum. Consequently, any linear isomorphism `φ₄ : D ≃ₗ[K] U₄` extends uniquely to linear isomorphisms `φᵢ : D ≃ₗ[K] Uᵢ` (`i = 1, 2, 3`) satisfying `φ₁ + φ₂ = φ₃ + φ₄` inside `H`. Over a finite division ring (or finite field), the triple- and quadruple-sum dimension assumptions translate directly into cardinality conditions `Nat.card = (Fintype.card K) ^ (3 * d)`.
+
+**Main results**
+
+- `PaperLib.LinearMap.eq_zero_of_sum_add_eq_zero_of_disjoint_range`, `PaperLib.LinearMap.eq_zero_of_add_four_eq_zero_of_disjoint_range`: disjointness vanishing for linear maps into an ambient module `H` phrased via `LinearMap.range`.
+- `PaperLib.Submodule.linearMap_eq_zero_of_sum_add_eq_zero_of_disjoint`, `PaperLib.Submodule.linearMap_eq_zero_of_add_four_eq_zero_of_disjoint`: disjointness vanishing for linear maps factored through submodules `Uᵢ, W ≤ H`.
+- `PaperLib.Submodule.linearMap_eq_of_add_eq_add_of_disjoint`: uniqueness of decompositions `φ₁ + φ₂ = φ₃ + ψ` when `Disjoint U₁ U₂` and `Disjoint (U₁ ⊔ U₂) U₃`.
+- `PaperLib.Submodule.existsUnique_linearEquiv_add_eq_add`, `PaperLib.Submodule.exists_linearEquiv_add_eq_add`: existence and uniqueness of linear equivalences `φᵢ : D ≃ₗ[K] Uᵢ` (`i = 1, 2, 3`) extending a given `φ₄ : D ≃ₗ[K] U₄` with `φ₁ + φ₂ = φ₃ + φ₄`.
+- `PaperLib.Submodule.natCard_eq_pow_iff_finrank_eq`, `PaperLib.Submodule.existsUnique_linearEquiv_add_eq_add_of_card`, `PaperLib.Submodule.exists_linearEquiv_add_eq_add_of_card`: cardinality specialization over finite division rings and finite fields.
+- `PaperLib.Submodule.exists_additiveQuadruple_finThree_rat`, `PaperLib.Submodule.exists_add_four_eq_zero_ne_zero_not_disjoint_rat`: non-degenerate `[Nontrivial]` positive and sharpness counterexamples in `Fin 3 → ℚ`.
+
+**Literature-linked results**
+
+- *theorem, related* — Proves unique additive extension of linear isomorphisms across quadruples of equidimensional subspaces in general 3d-dimensional position. (3 declarations; Lang 2002; Bourbaki 1998)
+
+**Sources**: [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Axler 2024](https://doi.org/10.1007/978-3-031-41026-0), *Linear Algebra Done Right*; Bourbaki 1998, *Algebra. I. Chapters 1–3*
+
+
+### Scalar Multiples, Hilbert Adjoints, and Symmetries of Linear Relations
+
+`PaperLib.LinearAlgebra.Submodule.AdjointRelation` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/AdjointRelation.lean) · 96 public theorems · 16 definitions · 1,218 lines
+
+Building on `PaperLib.LinearAlgebra.Submodule.Relation`, this module develops second-coordinate scalar multiplication `Submodule.relSmul`, relational negation `Submodule.relNeg`, and the Hilbert adjoint `Submodule.relAdj` of a linear relation between inner product spaces over `𝕜` (`ℝ` or `ℂ`), together with Lagrange, Dirac, resistive, maximal resistive, monotone, and maximal monotone linear relations on an inner product space `E`. All results are proved unconditionally under standard Lean axioms.
+
+**Main definitions**
+
+- `Submodule.relSmul`: second-coordinate scalar multiple `{(m, α • n) : (m, n) ∈ L}` of a linear relation `L : Submodule R (M × N)`.
+- `Submodule.relNeg`: relational negation `{(m, n) : (m, -n) ∈ L}` of a linear relation.
+- `Submodule.relAdj`: Hilbert adjoint `{p : F × E | ∀ q ∈ L, ⟪p.2, q.1⟫_𝕜 = ⟪p.1, q.2⟫_𝕜}` of a linear relation `L : Submodule 𝕜 (E × F)`.
+- `Submodule.IsLagrangeRelation`, `Submodule.IsDiracRelation`: self-adjoint (`L = L.relAdj`) and skew-adjoint (`D = D.relAdj.relNeg`) linear relations on `E`.
+- `Submodule.IsResistiveRelation`, `Submodule.IsMaximalResistiveRelation`: resistive (`R ≤ R.relAdj` and `⟪p.2, p.1⟫_𝕜 ≤ 0`) and inclusion-maximal resistive linear relations.
+- `Submodule.IsMonotoneRelation`, `Submodule.IsMaximalMonotoneRelation`: monotone / accretive (`0 ≤ RCLike.re ⟪p.2, p.1⟫_𝕜`) and inclusion-maximal monotone linear relations.
+
+**Main results**
+
+- `Submodule.finrank_relInv`, `Submodule.finrank_relSmul_of_ne_zero`, `Submodule.finrank_relNeg`, `Submodule.relNeg_eq_relSmul_neg_one`: algebraic and rank-preservation laws for converse, scalar multiplication, and negation of linear relations.
+- `Submodule.relKer_relAdj`, `Submodule.relIndet_relAdj`, `Submodule.relAdj_relInv`, `Submodule.relAdj_relNeg`, `Submodule.finrank_add_finrank_relAdj`, `Submodule.relAdj_relAdj`, `Submodule.relAdj_inf`, `Submodule.relRange_eq_relKer_relAdj_orthogonal`, `Submodule.relDom_eq_relIndet_relAdj_orthogonal`, `Submodule.relAdj_graph`: orthogonal annihilator laws, finite-dimensional dimension duality, double-adjoint involution, and operator graph adjoints.
+- `Submodule.isResistiveRelation_iff_re`, `Submodule.isLagrangeRelation_iff_le_and_finrank`, `Submodule.isDiracRelation_iff_le_and_finrank`, `Submodule.isMaximalResistiveRelation_iff_finrank`, `Submodule.isMaximalMonotoneRelation_iff_finrank`: real-part and finite-dimensional rank characterizations of Lagrange, Dirac, maximal resistive, and maximal monotone relations.
+- `Submodule.IsResistiveRelation.exists_isMaximalResistiveRelation`, `Submodule.IsMonotoneRelation.exists_isMaximalMonotoneRelation`: explicit maximal resistive extension `R ⊔ (⊥ : Submodule 𝕜 E).prod R.relDomᗮ` and Cayley-contraction maximal monotone extension in finite dimensions.
+- `Submodule.isLagrangeRelation_relAdj_iff`, `Submodule.isDiracRelation_relAdj_iff`, `Submodule.isMaximalResistiveRelation_relAdj_iff`, `Submodule.isMaximalMonotoneRelation_relAdj_iff`, `Submodule.isMaximalResistiveRelation_relInv_iff`, `Submodule.isMaximalMonotoneRelation_relInv_iff`: Hilbert-adjoint and relational-converse invariance of the four maximal symmetry classes.
+- `Submodule.IsLagrangeRelation.relRange_eq_relKer_orthogonal`, `Submodule.IsDiracRelation.relRange_eq_relKer_orthogonal`, `Submodule.IsMaximalResistiveRelation.relRange_eq_relKer_orthogonal`, `Submodule.IsMaximalMonotoneRelation.relRange_eq_relKer_orthogonal`: range-kernel orthogonality `M.relRange = M.relKerᗮ` for finite-dimensional Lagrange, Dirac, maximal resistive, and maximal monotone linear relations.
+- `Submodule.exists_isMaximalResistive_not_monotone_not_dirac_c2`, `Submodule.exists_isLagrange_isMaximalMonotone_not_resistive_not_dirac_c2`, `Submodule.exists_isDirac_not_lagrange_c2`, `Submodule.exists_isMaximalMonotone_not_lagrange_not_dirac_c2`, `Submodule.exists_multivalued_lagrange_dirac_c2`: concrete separation examples on `EuclideanSpace ℂ (Fin 2)`.
+
+**Literature-linked results**
+
+- *theorem, close match* — Establishes the orthogonal range-kernel duality ran(L) = (ker L)^perp for finite-dimensional Dirac and maximal monotone linear relations. (2 declarations; Arens 1961; Weidmann 1980)
+
+**Sources**: [Arens 1961](https://doi.org/10.2140/pjm.1961.11.9), *Operational calculus of linear relations*; [Courant 1990](https://doi.org/10.1090/s0002-9947-1990-0998124-1), *Dirac Manifolds*; [Langer & Textorius 1977](https://doi.org/10.2140/pjm.1977.72.135), *On generalized resolvents and Q-functions of symmetric linear relations (subspaces) in Hilbert space*; [Weidmann 1980](https://doi.org/10.1007/978-1-4612-6027-1), *Linear Operators in Hilbert Spaces*
+
+
+### Cauchy--Riemann Edge Subquotient Reduction, Codimension Balance, and Real Hyperplane Genericity
+
+`PaperLib.LinearAlgebra.Submodule.CauchyRiemannEdge` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/CauchyRiemannEdge.lean) · 36 public theorems · 7 definitions · 620 lines
+
+Building directly on `PaperLib.Submodule.complexCore` (`H_J(M) := M ⊓ M.map J`), `PaperLib.Submodule.complexHull` (`S_J(M) := M ⊔ M.map J`), `PaperLib.Submodule.IsGenericSubspace`, and `TauCeti.IsTotallyReal` from `PaperLib.LinearAlgebra.Submodule.CauchyRiemannSubspace`, together with the division-ring modular rank identity `PaperLib.Submodule.finrank_complexCore_add_finrank_complexHull` from `PaperLib.LinearAlgebra.Grassmannian.TotallyRealExtension`, this module develops the Cauchy--Riemann subquotient and codimension theory of submodules relative to `J : E →ₗ[R] E`:
+
+1. **Product, surjectivity, and intertwining transport**: product splitting of `complexCore` and `complexHull`, `PaperLib.Submodule.complexCore_top_of_surjective`, `PaperLib.Submodule.complexCore_le_complexHull`, and transport of `complexCore`, `complexHull`, and `TauCeti.IsTotallyReal` under intertwining `R`-linear equivalences.
+2. **Preimage symmetry and `J`-invariant submodule obstruction**: under `J ∘ₗ J = -LinearMap.id`, `M.map J = M.comap J`, `complexCore J M = M ⊓ M.comap J`, and `TauCeti.IsTotallyReal J M` is equivalent to vanishing of every `J`-invariant submodule contained in `M`.
+3. **Cauchy--Riemann edge subquotient reduction**: passing to the subquotient `crEdgeQuotient J M := (complexHull J M) ⧸ (complexCore J M).submoduleOf (complexHull J M)` kills all complex tangencies: `J` descends to `crEdgeEnd J M hJ` satisfying `(crEdgeEnd J M hJ) ∘ₗ (crEdgeEnd J M hJ) = -LinearMap.id`, the image `crEdgeSubmodule J M` of `M` is maximal totally real for `crEdgeEnd J M hJ`, and Mathlib's second isomorphism theorem yields canonical linear equivalences `M / H_J(M) ≃ₗ[R] S_J(M) / J(M)`, `J(M) / H_J(M) ≃ₗ[R] S_J(M) / M`, and `M / H_J(M) ≃ₗ[R] crEdgeSubmodule J M`.
+4. **Cauchy--Riemann codimension balance and real hyperplane genericity**: over a division ring in finite dimension, `finrank R (crEdgeQuotient J M) = 2 * finrank R (crEdgeSubmodule J M)` is even, `finrank R (complexCore J M) + 2 * (finrank R E - finrank R M) = finrank R E + (finrank R E - finrank R (complexHull J M))`, any subspace of dimension exceeding half the ambient dimension has nontrivial complex core and fails to be totally real, and over `ℝ` every real hyperplane is `J`-generic with codimension-two complex core.
+
+**Main definitions**
+
+- `PaperLib.Submodule.crEdgeQuotient`, `PaperLib.Submodule.crEdgeEnd`, `PaperLib.Submodule.crEdgeSubmodule`: Cauchy--Riemann edge subquotient `S_J(M) / H_J(M)`, descended endomorphism, and edge image submodule `M / H_J(M)`.
+- `PaperLib.Submodule.crQuotientEquivSupQuotientMap`, `PaperLib.Submodule.crMapQuotientEquivSupQuotient`, `PaperLib.Submodule.crQuotientEquivEdgeSubmodule`: second-isomorphism linear equivalences identifying `M / H_J(M) ≃ₗ[R] S_J(M) / J(M)`, `J(M) / H_J(M) ≃ₗ[R] S_J(M) / M`, and `M / H_J(M) ≃ₗ[R] crEdgeSubmodule J M`.
+
+**Main results**
+
+- `PaperLib.Submodule.complexCore_top_of_surjective`, `PaperLib.Submodule.complexCore_le_complexHull`, `PaperLib.Submodule.complexCore_prod`, `PaperLib.Submodule.complexHull_prod`: supplementary lattice identities for `PaperLib.Submodule.complexCore` and `PaperLib.Submodule.complexHull`.
+- `PaperLib.Submodule.map_complexCore_equiv`, `PaperLib.Submodule.map_complexHull_equiv`, `PaperLib.LinearEquiv.isTotallyReal_map_iff`: transport of `complexCore`, `complexHull`, and `TauCeti.IsTotallyReal` under intertwining `R`-linear equivalences.
+- `PaperLib.Submodule.map_eq_comap_of_comp_eq_neg_id`, `PaperLib.Submodule.complexCore_eq_inf_comap`, `PaperLib.Submodule.isTotallyReal_iff_forall_map_le_eq_bot`: `comap` identification and `J`-invariant submodule characterization of total reality under `J ∘ₗ J = -LinearMap.id`.
+- `PaperLib.Submodule.crEdgeEnd_comp_self`, `PaperLib.Submodule.isMaximalTotallyReal_crEdgeSubmodule`: subquotient edge reduction showing `crEdgeSubmodule J M` is maximal totally real for `crEdgeEnd J M hJ`.
+- `PaperLib.Submodule.finrank_crEdgeQuotient`, `PaperLib.Submodule.even_finrank_crEdgeQuotient`, `PaperLib.Submodule.finrank_complexCore_add_two_mul_codim`, `PaperLib.Submodule.finrank_le_finrank_complexCore_add_two_mul_codim`, `PaperLib.Submodule.finrank_complexCore_add_two_mul_codim_eq_iff`, `PaperLib.Submodule.complexCore_ne_bot_of_lt_two_mul_finrank`, `PaperLib.Submodule.not_isTotallyReal_of_lt_two_mul_finrank`: Cauchy--Riemann dimension identities and half-dimension obstructions to total reality.
+- `PaperLib.Submodule.even_finrank_real_of_map_le`, `PaperLib.Submodule.even_finrank_real_ambient`, `PaperLib.Submodule.even_finrank_real_complexHull`, `PaperLib.Submodule.even_finrank_real_complexCore`, `PaperLib.Submodule.isGenericSubspace_of_finrank_add_one_eq`, `PaperLib.Submodule.finrank_complexCore_add_two_eq_of_finrank_add_one_eq`: real parity laws and unconditional `J`-genericity of real hyperplanes.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Axler 2024](https://doi.org/10.1007/978-3-031-41026-0), *Linear Algebra Done Right*
+
+
+### Complex Cores, Complex Hulls, and Cauchy--Riemann Linear Subspaces
+
+`PaperLib.LinearAlgebra.Submodule.CauchyRiemannSubspace` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/CauchyRiemannSubspace.lean) · 93 public theorems · 10 definitions · 963 lines
+
+For a submodule `M` of a module `E` equipped with `J : E →ₗ[R] E`, its interaction with `J` is governed by its **`J`-complex core** `PaperLib.Submodule.complexCore J M = M ⊓ M.map J`, its **`J`-complex hull** `PaperLib.Submodule.complexHull J M = M ⊔ M.map J`, and **`J`-genericity** `PaperLib.Submodule.IsGenericSubspace J M` (`Codisjoint M (M.map J)`):
+
+1. **Lattice calculus and orthogonal duality**: semiring/ring lattice laws, bridges to `TauCeti.IsTotallyReal` and `TauCeti.IsMaximalTotallyReal`, interior/closure universal properties and four-way `J`-invariance (`List.TFAE`) under `J ∘ₗ J = -LinearMap.id`, and core--hull duality under `J`-invariant bilinear forms (`B.orthogonal`).
+2. **Complex upgrading and CR dimension formulas**: `PaperLib.Submodule.ofMapISmulLe` upgrades `I`-stable real subspaces to `ℂ`-subspaces, giving `PaperLib.Submodule.complexCoreSubspace`, `PaperLib.Submodule.complexHullSubspace`, `PaperLib.Submodule.IsComplexGeneric`, `PaperLib.Submodule.crFinrank`, and the exact Grassmannian CR dimension identities and sharp bounds on `[FiniteDimensional ℂ V]`.
+3. **Real hyperplanes and witnesses**: `PaperLib.LinearMap.complexifyRealDual` (`v ↦ φ v - I * φ (I • v)`) identifies `ker (complexifyRealDual φ) = complexCoreSubspace (ker φ)`, proves genericity of every real hyperplane `ker φ` (`φ ≠ 0`), computes `dim_ℝ = 2n - 1` and `dim_CR = n - 1`, and exhibits separating witnesses on `ℂ × ℂ` and `ℤ × ℤ`.
+
+**Main declarations**
+
+- `PaperLib.Submodule.complexCore`, `PaperLib.Submodule.complexHull`, `PaperLib.Submodule.IsGenericSubspace`: `J`-complex core, `J`-complex hull, and `J`-generic submodule predicate over arbitrary scalar semirings.
+- `PaperLib.Submodule.isTotallyReal_iff_complexCore_eq_bot`, `PaperLib.Submodule.isMaximalTotallyReal_iff_isTotallyReal_and_isGenericSubspace`, `PaperLib.Submodule.isMaximalTotallyReal_iff_complexCore_eq_bot_and_complexHull_eq_top`: bridges to `TauCeti.IsTotallyReal` and `TauCeti.IsMaximalTotallyReal`.
+- `PaperLib.Submodule.le_complexCore_iff`, `PaperLib.Submodule.complexHull_le_iff`, `PaperLib.Submodule.tfae_map_le_of_sq_eq_neg`: interior/closure universality and four-way `J`-invariance characterization under `J ∘ₗ J = -LinearMap.id`.
+- `PaperLib.LinearMap.BilinForm.orthogonal_complexHull`, `PaperLib.LinearMap.BilinForm.orthogonal_complexCore`, `PaperLib.LinearMap.BilinForm.isTotallyReal_iff_isGenericSubspace_orthogonal`, `PaperLib.LinearMap.BilinForm.isGenericSubspace_iff_isTotallyReal_orthogonal`, `PaperLib.LinearMap.BilinForm.isMaximalTotallyReal_orthogonal_iff`: orthogonal core--hull duality.
+- `PaperLib.Submodule.ofMapISmulLe`, `PaperLib.Submodule.complexCoreSubspace`, `PaperLib.Submodule.complexHullSubspace`, `PaperLib.Submodule.IsComplexGeneric`, `PaperLib.Submodule.crFinrank`: `ℂ`-subspace upgrading and CR invariants.
+- `PaperLib.Submodule.finrank_real_eq_crFinrank_add_finrank_complexHullSubspace`, `PaperLib.Submodule.crFinrank_add_finrank_complex_eq`, `PaperLib.Submodule.finrank_quotient_complexCore_add_crFinrank`, `PaperLib.Submodule.finrank_real_eq_finrank_complex_add_crFinrank_iff_isComplexGeneric`, `PaperLib.Submodule.two_mul_crFinrank_eq_finrank_real_iff`: exact CR rank formulas and sharp bounds.
+- `PaperLib.LinearMap.complexifyRealDual`, `PaperLib.LinearMap.ker_complexifyRealDual`, `PaperLib.LinearMap.isComplexGeneric_ker`, `PaperLib.LinearMap.crFinrank_ker_add_one`: complexified real duals and Levi tangent hyperplanes.
+- `PaperLib.Submodule.fstReZeroSubspace`, `PaperLib.Submodule.exists_isComplexGeneric_and_crFinrank_eq_one_and_not_isTotallyReal`: nontrivial separation witness on `ℂ × ℂ`.
+
+**Literature-linked results**
+
+- *theorem, exact match* — Maximal J-invariant subspace (CR complex core M ∩ JM), minimal J-invariant superspace (complex hull M + JM), generic real subspace predicate, CR dimension dim_ℂ(M ∩ IM), and complexified real linear functional. (9 declarations; Huybrechts 2005; Wells 2008)
+- *theorem, exact match* — Duality between complex core and complex hull under J-invariant pairings, Grassmannian CR rank formula dim_ℝ M = dim_ℂ(M ∩ IM) + dim_ℂ(M + IM), and genericity and CR dimension n - 1 of every real hyperplane in ℂⁿ. (10 declarations; Huybrechts 2005; Wells 2008)
+
+**Sources**: [Huybrechts 2005](https://doi.org/10.1007/b137952), *Complex Geometry: An Introduction*; [Wells 2008](https://doi.org/10.1007/978-0-387-73892-5), *Differential Analysis on Complex Manifolds*; Bourbaki 1998, *Algebra. I. Chapters 1–3*
+
+
+### Uniqueness of Limits, Products, Equivalences, and Closed Submodules for Complete Filtrations
+
+`PaperLib.LinearAlgebra.Submodule.CompleteFiltration` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/CompleteFiltration.lean) · 48 public theorems · 4 definitions · 665 lines
+
+Extending `TauCeti.IsCompleteFiltration` from `TauCeti.LinearAlgebra.Submodule.CompleteFiltration`, this module establishes uniqueness and linearity of Cauchy limits in separated filtrations, completeness of bounded-length (stationary) filtrations, invariance of complete separated filtrations under linear equivalences, closure under binary and indexed products, and the characterization of submodules whose induced trace filtration is complete as the filtration-closed submodules (`⨅ n, (S ⊔ F n) ≤ S`).
+
+**Main definitions**
+
+- `PaperLib.Submodule.IsFiltrationClosed`: predicate characterizing submodules `S` closed in the filtration topology defined by `F` (`∀ x, (∀ n, x ∈ S ⊔ F n) → x ∈ S`).
+- `PaperLib.IsCompleteFiltration.limit`: canonical limit of a Cauchy sequence `x` with `∀ n, x (n + 1) - x n ∈ F n` in a complete separated filtration.
+
+**Main results**
+
+- `PaperLib.Submodule.eq_of_forall_sub_mem_of_iInf_eq_bot`: uniqueness of limits when `⨅ n, F n = ⊥`.
+- `PaperLib.IsCompleteFiltration.existsUnique_limit`, `PaperLib.IsCompleteFiltration.limit_sub_mem`, `PaperLib.IsCompleteFiltration.eq_limit_iff`: unique existence and characterization of limits.
+- `PaperLib.Submodule.forall_sub_mem_add`, `PaperLib.Submodule.forall_sub_mem_neg`, `PaperLib.Submodule.forall_sub_mem_sub`, `PaperLib.Submodule.forall_sub_mem_smul`, `PaperLib.Submodule.forall_sub_mem_map`: closure of Cauchy sequences under module operations and linear maps.
+- `PaperLib.IsCompleteFiltration.limit_const`, `PaperLib.IsCompleteFiltration.limit_add`, `PaperLib.IsCompleteFiltration.limit_neg`, `PaperLib.IsCompleteFiltration.limit_sub`, `PaperLib.IsCompleteFiltration.limit_smul`: linearity of canonical filtration limits.
+- `PaperLib.IsCompleteFiltration.isCompleteFiltration_of_eq_bot`: descending filtrations reaching `⊥` at a finite index are complete and separated.
+- `PaperLib.IsCompleteFiltration.isCompleteFiltration_map_equiv_iff`, `PaperLib.IsCompleteFiltration.isCompleteFiltration_comap_equiv_iff`: invariance under `M ≃ₗ[R] N`.
+- `PaperLib.IsCompleteFiltration.isCompleteFiltration_prod_iff`, `PaperLib.IsCompleteFiltration.pi`: binary product characterization and indexed products.
+- `PaperLib.IsCompleteFiltration.isCompleteFiltration_submoduleOf_iff`: the trace filtration on `S` is complete and separated if and only if `PaperLib.Submodule.IsFiltrationClosed S F`.
+- `PaperLib.Submodule.isFiltrationClosed_of_isCompl`, `PaperLib.IsCompleteFiltration.submoduleOf_of_isCompl`: direct summands admitting a compatible complement are filtration-closed and complete in the trace filtration.
+
+**Sources**: Bourbaki 1989, *Commutative algebra. Chapters 1--7*; [Atiyah & Macdonald 1969](https://zbmath.org/?q=an%3A0175.03601), *Introduction to commutative algebra*; [Matsumura 1987](https://doi.org/10.1017/cbo9781139171762), *Commutative Ring Theory*
+
+
+### Idempotent Corners, Summand Homomorphisms, and Peirce Block Decompositions
+
+`PaperLib.LinearAlgebra.Submodule.Endomorphism.Corner` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/Endomorphism/Corner.lean) · 59 public theorems · 23 definitions · 1,039 lines
+
+Let `R` be a semiring and `M` be a left `R`-module. While an idempotent `e` in an abstract ring `A` identifies `End_A(A e)` with the opposite of the corner ring `e A e`, endomorphisms in `Module.End R M` act from the left on the ambient module `M` and on each summand image `LinearMap.range e ≤ M`. Consequently, two-sided endomorphism corners `f · End_R(M) · e` correspond covariantly and without ring-opposite reversal to summand homomorphisms `LinearMap.range e →ₗ[R] LinearMap.range f`.
+
+**Main definitions**
+
+- `PaperLib.Module.End.endRangeRestrict`, `PaperLib.Module.End.endRangeRestrictAddMonoidHom`, `PaperLib.Module.End.endRangeRestrictLinearMap`: covariant `(e, f)`-range restriction `u ↦ LinearMap.rangeRestrict f ∘ₗ u ∘ₗ (LinearMap.range e).subtype`.
+- `PaperLib.Module.End.endRangeLift`, `PaperLib.Module.End.endRangeLiftAddMonoidHom`, `PaperLib.Module.End.endRangeLiftLinearMap`: `(e, f)`-summand extension `φ ↦ (LinearMap.range f).subtype ∘ₗ φ ∘ₗ LinearMap.rangeRestrict e`.
+- `PaperLib.Module.End.cornerSubmoduleRangeHomEquiv`: `R`-linear equivalence `TauCeti.cornerSubmodule R f e ≃ₗ[R] (LinearMap.range e →ₗ[R] LinearMap.range f)`.
+- `PaperLib.Module.End.cornerEndRangeRingEquiv`, `PaperLib.Module.End.cornerEndRangeAlgEquiv`: ring and `R`-algebra isomorphisms between `he.Corner` and `Module.End R (LinearMap.range e)`.
+- `PaperLib.Module.End.peirceLowerShearUnit`, `PaperLib.Module.End.peirceUpperShearUnit`: unipotent shear units `1 + (1 - e) * u * e` and `1 + e * u * (1 - e)` in `(Module.End R M)ˣ`.
+- `PaperLib.Module.End.endKerRestrict`: complementary corestriction `M →ₗ[R] LinearMap.ker e` sending `x ↦ x - e x`.
+- `PaperLib.Module.End.peirceFourBlockAddEquiv`, `PaperLib.Module.End.peirceFourBlockLinearEquiv`, `PaperLib.Module.End.centralizerIdempotentRingEquiv`, `PaperLib.Module.End.centralizerIdempotentAlgEquiv`: four-block Peirce and single-idempotent centralizer decompositions.
+- `PaperLib.Module.End.peirceFamilyLinearEquiv`, `PaperLib.Module.End.centralizerFamilyAlgEquiv`: Peirce matrix decomposition and joint centralizer diagonalization for finite complete orthogonal idempotent families.
+- `PaperLib.Module.End.intFstIdempotent`, `PaperLib.Module.End.intDiagEndo`, `PaperLib.Module.End.intUpperTriEndo`, `PaperLib.Module.End.intLowerTriEndo`: concrete endomorphisms in `Module.End ℤ (ℤ × ℤ)`.
+
+**Main results**
+
+- `PaperLib.Module.End.endRangeLift_endRangeRestrict`, `PaperLib.Module.End.mul_endRangeLift_mul`, `PaperLib.Module.End.endRangeRestrict_endRangeLift`, `PaperLib.Module.End.endRangeLift_mul_endRangeLift`, `PaperLib.Module.End.endRangeLift_id`: unconditional compression, idempotent section, and functoriality.
+- `PaperLib.Module.End.range_mem_invtSubmodule_iff_one_sub_mul_mul_eq_zero`, `PaperLib.Module.End.ker_mem_invtSubmodule_iff_mul_mul_one_sub_eq_zero`, `PaperLib.Module.End.commute_iff_offDiag_corner_eq_zero`: corner-vanishing criteria for submodule invariance and centralizer membership.
+- `PaperLib.Module.End.one_sub_mul_mul_sq_eq_zero`, `PaperLib.Module.End.mul_mul_one_sub_sq_eq_zero`: square-zero off-diagonal Peirce corners.
+- `PaperLib.Module.End.forall_commute_iff_mul_mul_eq_zero_of_ne`: characterization of joint commutativity with a complete orthogonal idempotent family by vanishing off-diagonal corners.
+
+**Sources**: [Lam 1999](https://doi.org/10.1007/978-1-4612-0525-8), *Lectures on Modules and Rings*; Bourbaki 1998, *Algebra. I. Chapters 1–3*
+
+
+### Multiplicative Orders of Endomorphisms over Finite Fields and Large-Order Classification
+
+`PaperLib.LinearAlgebra.Submodule.EndomorphismOrder.FiniteFieldOrder` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/EndomorphismOrder/FiniteFieldOrder.lean) · 36 public theorems · 3 definitions · 947 lines
+
+This module combines primary Frobenius decompositions (`PrimaryCentralizer`) with polynomial quotient unit orders (`PolynomialOrder`) to compute the multiplicative order of companion matrices and linear automorphisms over finite fields, establish universal order bounds, and classify all automorphisms of finite-dimensional vector spaces over `ZMod p` (and finite elementary abelian `p`-groups) whose multiplicative order exceeds half the cardinality of the ambient space.
+
+**Main declarations**
+
+- `PaperLib.Polynomial.orderOf_mulXLinearEquiv_pow_eq_orderOf_quotientXUnit`, `PaperLib.Polynomial.orderOf_companion_pow_eq_orderOf_quotientXUnit`, `PaperLib.Polynomial.orderOf_companion_irreducible_pow_eq_quotientXUnit`, `PaperLib.Polynomial.orderOf_companion_irreducible_pow`, `PaperLib.Module.End.IsPrimaryFrobeniusDecomp.orderOf_eq_lcm_quotientXUnit`, `PaperLib.LinearEquiv.orderOf_le_natCard_pow_finrank`, `PaperLib.LinearEquiv.orderOf_lt_natCard_pow_finrank`.
+- `PaperLib.Module.End.IsSingerCycle`, `PaperLib.Module.End.IsPrimitiveLinearSqBlock`, `PaperLib.Module.End.IsLargeCoprimeSingerProduct` with `_def`/`_iff`, conjugation invariance, primary decomposition characterizations, dimension formulas, and exact `orderOf` formulas.
+- `PaperLib.LinearEquiv.two_mul_orderOf_gt_pow_finrank_iff`, `PaperLib.LinearEquiv.injective_poly_of_two_mul_orderOf_gt`, `PaperLib.LinearEquiv.ker_sub_id_eq_bot_of_two_mul_orderOf_gt`, `PaperLib.LinearEquiv.exponent_centralizer_eq_orderOf_of_two_mul_orderOf_gt`, `PaperLib.MulAut.orderOf_lt_natCard_of_module_zmod`, `PaperLib.MulAut.two_mul_orderOf_gt_natCard_iff`.
+- Concrete witnesses: `PaperLib.Module.End.isSingerCycle_companion_X_sq_add_X_add_one_zmod_two`, `PaperLib.Module.End.isSingerCycle_companion_X_sub_two_zmod_three`, `PaperLib.Module.End.isPrimitiveLinearSqBlock_companion_X_sub_two_sq_zmod_three`, `PaperLib.Module.End.not_largeOrder_id_zmod_two`.
+
+**Sources**: [Lidl & Niederreiter 1994](https://doi.org/10.1017/cbo9781139172769), *Introduction to Finite Fields and their Applications*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Singer 1938](https://doi.org/10.1090/s0002-9947-1938-1501951-4), *A theorem in finite projective geometry and some applications to number theory*; [Darafsheh 2005](https://doi.org/10.1016/j.ffa.2004.12.003), *Order of elements in the groups related to the general linear group*; [Niven 1948](https://doi.org/10.1215/s0012-7094-48-01574-9), *Fermat's theorem for matrices*
+
+
+### Invariant Factors, Rational Canonical Form, and Non-Derogatory Endomorphisms
+
+`PaperLib.LinearAlgebra.Submodule.EndomorphismOrder.InvariantFactors` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/EndomorphismOrder/InvariantFactors.lean) · 90 public theorems · 16 definitions · 1,482 lines
+
+This module develops the canonical invariant-factor decomposition of linear endomorphisms and square matrices over an arbitrary field `K`, Chinese Remainder Theorem quotient splittings for polynomial rings, the Frobenius Rational Canonical Form, and the characterization of non-derogatory endomorphisms and matrices.
+
+**Main declarations**
+
+- `PaperLib.Polynomial.IsInvariantFactorChain`, `PaperLib.Polynomial.quotientSpanMulEquivProd`, `PaperLib.Polynomial.quotientSpanProdEquivPi`: divisibility chains `f₁ ∣ ⋯ ∣ fᵣ` of positive-degree monic polynomials and `R[X]`-linear Chinese Remainder Theorem quotient splittings.
+- `PaperLib.Module.End.IsInvariantFactorDecomp`, `PaperLib.Module.End.exists_isInvariantFactorDecomp`, `PaperLib.Module.End.IsInvariantFactorDecomp.eq_of_isInvariantFactorDecomp`, `PaperLib.Module.End.invariantFactors`: invariant-factor decompositions, existence and uniqueness via primary Frobenius recombination, and canonical invariant-factor chains (`charpoly`, `finrank`, `minpoly`).
+- `PaperLib.Module.End.IsNonderogatory`, `PaperLib.Module.End.isNonderogatory_tfae`: non-derogatory endomorphisms, scalar-shift invariance, and four-way equivalence over finite-dimensional vector spaces.
+- `PaperLib.Matrix.invariantFactors`, `PaperLib.Matrix.isConj_iff_invariantFactors_eq`, `PaperLib.Matrix.exists_equiv_isConj_blockDiagonal'_companion_invariantFactors`, `PaperLib.Matrix.IsNonderogatory`, `PaperLib.Matrix.IsNonderogatory.exists_isConj_companion`, `PaperLib.Matrix.IsNonderogatory.exists_equiv_isConj_companion`: matrix invariant factors, similarity classification, Frobenius Rational Canonical Form, and non-derogatory companion conjugacy.
+
+**Sources**: [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Horn & Johnson 2013](https://doi.org/10.1017/cbo9781139020411), *Matrix Analysis*; Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Kaplansky 1949](https://doi.org/10.1090/s0002-9947-1949-0031470-3), *Elementary Divisors and Modules*
+
+
+### Polynomial Quotient Unit Orders, Primitive Irreducible Polynomials, and Geometric Sums
+
+`PaperLib.LinearAlgebra.Submodule.EndomorphismOrder.PolynomialOrder` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/EndomorphismOrder/PolynomialOrder.lean) · 52 public theorems · 2 definitions · 943 lines
+
+This module develops polynomial and finite-field arithmetic for the multiplicative order of $X \bmod P(X)^e$, ceiling-logarithm bounds, primitive irreducible polynomials, unit-group exponents of primary polynomial quotients, and geometric-sum divisibility modulo $(X - 1)^e$ and $(X - a)^2$:
+
+1. **Ceiling-logarithm inequalities (`Nat.clog`)**: bridge `PaperLib.Nat.clog_eq_natCeil_logb` to `⌈Real.logb p e⌉₊`, companion-block bounds `PaperLib.Nat.clog_le_pred`, `PaperLib.Nat.pow_clog_le_pow_pred`, `PaperLib.Nat.clog_le_sub_two_iff`, `PaperLib.Nat.clog_eq_pred_iff`, `PaperLib.Nat.pow_clog_eq_pow_pred_iff`, and exact small values.
+2. **Multiplicative order of `X` modulo `P ^ e` (Lidl--Niederreiter)**: canonical unit `PaperLib.Polynomial.quotientXUnit P e hP0 : (K[X] ⧸ Ideal.span {P ^ e})ˣ` (`u ^ k = 1 ↔ P ^ e ∣ X ^ k - 1`), root-order equality `PaperLib.Polynomial.orderOf_quotientXUnit_one_eq_orderOf_root`, coprimality with `p`, and the Lidl--Niederreiter prime-power order formula (`PaperLib.Polynomial.orderOf_quotientXUnit`, `PaperLib.Polynomial.orderOf_quotientXUnit_eq_orderOf_root_mul_pow_clog`).
+3. **Primitive irreducible polynomials (`PaperLib.Polynomial.IsPrimitiveIrreducible`)**: `_def`, `_iff`, cyclic-generator and root-order criteria, existence in every degree `d ≥ 1` (`PaperLib.Polynomial.exists_isPrimitiveIrreducible`), and `[Nontrivial]` witnesses over `ZMod 2`.
+4. **Unit-group exponents of primary polynomial quotients**: `PaperLib.Polynomial.exponent_units_quotient_span_irreducible` (`Nat.card K ^ P.natDegree - 1`), `PaperLib.Polynomial.exponent_units_quotient_span_X_sub_C_sq` (`p * (Nat.card K - 1)`), and `PaperLib.Polynomial.exponent_units_quotient_span_X_sub_C_sq_zmod` (`p * (p - 1)`).
+5. **Geometric-sum divisibility modulo `(X - 1)^e` and `(X - C a)^2`**: evaluations modulo `X - 1` and `(X - 1) ^ 2`, odd-prime divisibility by `(X - 1) ^ 2`, characteristic-`2` dichotomy (`2 * d` with `Odd d` vs `4 ∣ m`), and divisibility modulo `(X - C a) ^ 2`.
+
+**Main declarations**
+
+- `PaperLib.Nat.clog_eq_natCeil_logb`, `PaperLib.Nat.clog_two`, `PaperLib.Nat.clog_two_three`, `PaperLib.Nat.clog_two_four`, `PaperLib.Nat.clog_three_of_three_le`, `PaperLib.Nat.clog_le_pred`, `PaperLib.Nat.pow_clog_le_pow_pred`, `PaperLib.Nat.clog_le_sub_two_iff`, `PaperLib.Nat.clog_eq_pred_iff`, `PaperLib.Nat.pow_clog_eq_pow_pred_iff`
+- `PaperLib.Polynomial.isUnit_quotient_mk_X`, `PaperLib.Polynomial.quotientXUnit`, `PaperLib.Polynomial.quotientXUnit_def`, `PaperLib.Polynomial.quotientXUnit_val`, `PaperLib.Polynomial.quotientXUnit_pow_val`, `PaperLib.Polynomial.quotientXUnit_pow_eq_one_iff`, `PaperLib.Polynomial.orderOf_quotientXUnit_dvd_iff`, `PaperLib.Polynomial.natCard_quotient_span_irreducible`, `PaperLib.Polynomial.natCard_units_quotient_span_irreducible`, `PaperLib.Polynomial.orderOf_quotientXUnit_one_dvd`, `PaperLib.Polynomial.coprime_orderOf_quotientXUnit_one`, `PaperLib.Polynomial.ne_zero_of_aeval_eq_zero`, `PaperLib.Polynomial.orderOf_quotientXUnit_one_eq_orderOf_root`, `PaperLib.Polynomial.orderOf_quotientXUnit`, `PaperLib.Polynomial.orderOf_quotientXUnit_eq_orderOf_root_mul_pow_clog`
+- `PaperLib.Polynomial.IsPrimitiveIrreducible`, `PaperLib.Polynomial.isPrimitiveIrreducible_def`, `PaperLib.Polynomial.isPrimitiveIrreducible_iff`, `PaperLib.Polynomial.isPrimitiveIrreducible_iff_zpowers_eq_top`, `PaperLib.Polynomial.isPrimitiveIrreducible_iff_orderOf_root`, `PaperLib.Polynomial.exists_isPrimitiveIrreducible`, `PaperLib.Polynomial.isPrimitiveIrreducible_X_sq_add_X_add_one_zmod_two`, `PaperLib.Polynomial.isPrimitiveIrreducible_X_sub_one_zmod_two`, `PaperLib.Polynomial.not_isPrimitiveIrreducible_X_zmod_two`, `PaperLib.Polynomial.not_isPrimitiveIrreducible_cyclotomic_five_zmod_two`
+- `PaperLib.Polynomial.exponent_units_quotient_span_irreducible`, `PaperLib.Polynomial.exponent_units_quotient_span_irreducible_eq_orderOf`, `PaperLib.Polynomial.exponent_units_quotient_span_X_sub_C_sq`, `PaperLib.Polynomial.exponent_units_quotient_span_X_sub_C_sq_zmod`, `PaperLib.Polynomial.orderOf_quotientXUnit_X_sub_C_sq_eq_exponent`
+- `PaperLib.Polynomial.mk_geomSum_mod_X_sub_one`, `PaperLib.Polynomial.X_sub_one_dvd_geomSum_iff`, `PaperLib.Polynomial.X_sub_one_dvd_geomSum_zmod_iff`, `PaperLib.Polynomial.mk_X_pow_mod_X_sub_one_sq`, `PaperLib.Polynomial.mk_geomSum_mod_X_sub_one_sq`, `PaperLib.Polynomial.X_sub_one_sq_dvd_geomSum_of_dvd`, `PaperLib.Polynomial.X_sub_one_dvd_and_not_sq_dvd_geomSum_two_mul`, `PaperLib.Polynomial.X_sub_one_cube_dvd_geomSum_of_four_dvd`, `PaperLib.Polynomial.X_sub_C_sq_dvd_geomSum_prime_mul`
+
+**Sources**: [Lidl & Niederreiter 1994](https://doi.org/10.1017/cbo9781139172769), *Introduction to Finite Fields and their Applications*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Niven 1948](https://doi.org/10.1215/s0012-7094-48-01574-9), *Fermat's theorem for matrices*
+
+
+### Primary Rational Canonical Form and Endomorphism Centralizers
+
+`PaperLib.LinearAlgebra.Submodule.EndomorphismOrder.PrimaryCentralizer` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/EndomorphismOrder/PrimaryCentralizer.lean) · 75 public theorems · 21 definitions · 1,308 lines
+
+This module develops the quotient-polynomial intertwining theory of Frobenius companion matrices, the existence and uniqueness up to permutation of primary Frobenius decompositions (primary rational canonical forms) of linear endomorphisms over fields, and the resulting descriptions of multiplicative orders, fixed-point subspaces, and endomorphism and automorphism centralizers.
+
+**Main declarations**
+
+- `PaperLib.Polynomial.quotientSpanEquivFin`, `PaperLib.Polynomial.mulXLinearMap`, `PaperLib.Polynomial.quotientSpanXUnit`, `PaperLib.Polynomial.mulXLinearEquiv`: coordinate basis on `R[X] ⧸ Ideal.span {P}`, companion intertwining, and invertible `X`-multiplication API.
+- `PaperLib.Polynomial.ker_mulXLinearMap_pow_sub_id_eq_bot_of_ne`, `PaperLib.Polynomial.ker_mulXLinearMap_X_sub_one_pow_sub_id`: fixed-point dichotomy on primary quotients.
+- `PaperLib.Module.End.IsPrimaryFrobeniusDecomp`, `PaperLib.Module.End.exists_isPrimaryFrobeniusDecomp`, `PaperLib.Module.End.IsPrimaryFrobeniusDecomp.multiset_eq`, `PaperLib.Module.End.primaryFrobeniusBlocks`: primary Frobenius decompositions, existence, and uniqueness up to permutation.
+- `PaperLib.Module.End.centralizerAlgEquivAEval`, `PaperLib.Module.End.commute_iff_exists_hom_matrix`, `PaperLib.Polynomial.quotientLinearEquivMulEquivUnits`, `PaperLib.Module.End.IsPrimaryFrobeniusDecomp.endCentralizerAlgEquiv`, `PaperLib.Module.End.IsPrimaryFrobeniusDecomp.autCentralizerMulEquiv`: centralizer characterizations and multiplicity-free product decompositions.
+
+**Sources**: [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Horn & Johnson 2013](https://doi.org/10.1017/cbo9781139020411), *Matrix Analysis*; [Lidl & Niederreiter 1994](https://doi.org/10.1017/cbo9781139172769), *Introduction to Finite Fields and their Applications*; [Darafsheh 2005](https://doi.org/10.1016/j.ffa.2004.12.003), *Order of elements in the groups related to the general linear group*
+
+
+### Finite Unions of Proper Submodules Over Infinite Division Rings
+
+`PaperLib.LinearAlgebra.Submodule.FiniteUnion` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FiniteUnion.lean) · 8 public theorems · 0 definitions · 203 lines
+
+A vector space (or left module) over an infinite division ring—in particular, over any infinite field—cannot be written as the union of finitely many proper submodules. Consequently, if a finite union of submodules equals the ambient module, at least one summand must be the top submodule `⊤`.
+
+**Main declarations**
+
+- `Submodule.exists_notMem_of_finset_ne_top`, `Submodule.exists_notMem_of_ne_top`, `Submodule.exists_notMem_of_finite_ne_top`: existence of a vector outside every submodule in a finite family (or finite set) of proper submodules over an infinite division ring.
+- `Submodule.eq_top_of_biUnion_eq_univ`, `Submodule.eq_top_of_iUnion_eq_univ`, `Submodule.eq_top_mem_of_sUnion_eq_univ`: if a finite union of submodules covers the ambient module over an infinite division ring, one of the submodules equals `⊤`.
+- `Submodule.exists_notMem_lines_rat`: non-vacuity witness on `ℚ × ℚ` for two proper coordinate hyperplanes.
+- `Submodule.iUnion_proper_eq_univ_zmod_two`: sharpness witness over the finite field `ZMod 2`, showing that `ZMod 2 × ZMod 2` is the union of three proper one-dimensional subspaces.
+
+**Literature-linked results**
+
+- *theorem, exact match* — Proves that a module over an infinite division ring is never a finite union of proper submodules, contrasted with the three-line covering of F_2^2. (3 declarations; Bourbaki 1989; Lang 2002)
+
+**Sources**: Bourbaki 1989, *Commutative algebra. Chapters 1--7*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*
+
+
+### Scalar Extension, Flatness, Split Coboundaries, and Faithfully Flat Descent of Fixed Submodules
+
+`PaperLib.LinearAlgebra.Submodule.FixedSubmodule.BaseChange` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FixedSubmodule/BaseChange.lean) · 51 public theorems · 11 definitions · 904 lines
+
+Let `R` be a commutative semiring or ring, `A` an `R`-algebra, and `f : M →ₗ[R] M` an `R`-linear endomorphism. Extending the fixed-submodule inclusion `M^f ↪ M` along `A ⊗[R] (-)` yields `LinearMap.fixedSubmoduleBaseChange f A : A ⊗[R] f.fixedSubmodule →ₗ[A] (f.baseChange A).fixedSubmodule`. This module develops functoriality, unconditional coinvariant base change, sharp injectivity and isomorphism criteria across flat and non-flat algebras, faithfully flat descent, and arithmetic counterexamples and witnesses, all proved unconditionally under standard Lean axioms:
+
+1. **Functoriality and coinvariant base change**: ambient range and surjectivity characterization of `fixedSubmoduleBaseChange`, naturality along intertwining linear maps `PaperLib.LinearMap.fixedSubmoduleMap_comp_fixedSubmoduleBaseChange`, compatibility with binary products via `TensorProduct.prodRight`, scalar-tower transitivity along `R → A → B` via `TensorProduct.AlgebraTensorModule.cancelBaseChange`, and unconditional coinvariant base change `PaperLib.LinearMap.coinvariantBaseChangeEquiv`.
+2. **Injectivity and isomorphism criteria**: three injectivity criteria (`Module.Flat R A`, `Module.Flat R (M ⧸ f.fixedSubmodule)`, or an `R`-linear retraction `r : M →ₗ[R] f.fixedSubmodule` giving an explicit `A`-linear left inverse `PaperLib.LinearMap.fixedSubmoduleBaseChangeRetractionOfLeftInverse`), flat-algebra isomorphism `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfFlat`, non-flat-algebra surjectivity and isomorphisms under flat coinvariants (`PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfFlatCoinvariant`) or split coboundary ranges (`PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfSplit`), and the constructive choice-free idempotent specialization `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfIsIdempotentElem` valid over arbitrary commutative semirings without flatness.
+3. **Faithfully flat descent**: reflection of pure-tensor fixed-vector membership `PaperLib.LinearMap.one_tmul_mem_fixedSubmodule_baseChange_iff`, vanishing and identity characterizations (`PaperLib.LinearMap.fixedSubmodule_baseChange_eq_bot_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_eq_top_iff`, `PaperLib.LinearMap.baseChange_eq_id_iff`), inclusion and equality descent (`PaperLib.LinearMap.fixedSubmodule_baseChange_le_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_eq_iff`), and direct-sum invariant–coboundary splitting descent `PaperLib.LinearMap.isCompl_fixedSubmodule_range_sub_id_baseChange_iff`.
+4. **Sharpness counterexamples and torsion witnesses**: non-injectivity of `fixedSubmoduleBaseChange` for `-id` on `ZMod 4` along `ℤ → ZMod 2`, non-surjectivity for `3 • id` on `ℤ` along `ℤ → ZMod 2`, and a positive non-flat torsion witness for `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfIsIdempotentElem` on `ZMod 4 × ZMod 4` along `ℤ → ZMod 2`.
+
+**Main definitions**
+
+- `PaperLib.LinearMap.coinvariantBaseChangeEquiv`: unconditional `A`-linear isomorphism `A ⊗[R] (M ⧸ range (f - id)) ≃ₗ[A] (A ⊗[R] M) ⧸ range (f.baseChange A - id)`.
+- `PaperLib.LinearMap.fixedSubmoduleBaseChangeRetractionOfLeftInverse`: explicit `A`-linear left inverse to `f.fixedSubmoduleBaseChange A` induced by a retraction `r : M →ₗ[R] f.fixedSubmodule`.
+- `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfIsIdempotentElem`: constructive `A`-linear isomorphism for any idempotent endomorphism `e ^ 2 = e` over any commutative semiring `R`.
+- `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfFlat`, `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfFlatCoinvariant`, `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfFlatCoinvariantOfRetraction`, `PaperLib.LinearMap.fixedSubmoduleBaseChangeEquivOfSplit`: flat, flat-coinvariant, and split base-change equivalences.
+- `PaperLib.LinearMap.negOneEndZMod4`, `PaperLib.LinearMap.fstProjZMod4`: arithmetic counterexample and idempotent torsion projection endomorphisms on `ZMod 4` and `ZMod 4 × ZMod 4`.
+
+**Main results**
+
+- `PaperLib.LinearMap.range_subtype_comp_fixedSubmoduleBaseChange`, `PaperLib.LinearMap.baseChange_fixedSubmodule_le`, `PaperLib.LinearMap.surjective_fixedSubmoduleBaseChange_iff`, `PaperLib.LinearMap.baseChange_intertwine`, `PaperLib.LinearMap.fixedSubmoduleMap_comp_fixedSubmoduleBaseChange`, `PaperLib.LinearMap.prodRight_intertwine`, `PaperLib.LinearMap.fixedSubmoduleCongr_prodRight_comp_fixedSubmoduleBaseChange`, `PaperLib.LinearMap.cancelBaseChange_intertwine`, `PaperLib.LinearMap.fixedSubmoduleCongr_cancelBaseChange_comp_fixedSubmoduleBaseChange`, `PaperLib.LinearMap.range_baseChange_sub_id`: functoriality, products, scalar towers, and coboundary base change.
+- `PaperLib.LinearMap.injective_fixedSubmoduleBaseChange_iff`, `PaperLib.LinearMap.injective_fixedSubmoduleBaseChange_of_flat`, `PaperLib.LinearMap.injective_fixedSubmoduleBaseChange_of_flat_quotient`, `PaperLib.LinearMap.injective_fixedSubmoduleBaseChange_of_retraction`: injectivity criteria.
+- `PaperLib.LinearMap.fixedSubmodule_baseChange_of_flat`, `PaperLib.LinearMap.fixedSubmodule_baseChange_of_flat_coinvariant`, `PaperLib.LinearMap.surjective_fixedSubmoduleBaseChange_of_flat_coinvariant`, `PaperLib.LinearMap.fixedSubmodule_baseChange_of_retraction_range_sub_id`, `PaperLib.LinearMap.surjective_fixedSubmoduleBaseChange_of_retraction_range_sub_id`, `PaperLib.LinearMap.fixedSubmodule_baseChange_of_isIdempotentElem`: base-change commutation and surjectivity criteria.
+- `PaperLib.LinearMap.one_tmul_mem_fixedSubmodule_baseChange_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_eq_bot_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_eq_top_iff`, `PaperLib.LinearMap.baseChange_eq_id_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_le_iff`, `PaperLib.LinearMap.fixedSubmodule_baseChange_eq_iff`, `PaperLib.LinearMap.isCompl_fixedSubmodule_range_sub_id_baseChange_iff`: faithfully flat descent.
+- `PaperLib.LinearMap.not_injective_fixedSubmoduleBaseChange_negOneEndZMod4`, `PaperLib.LinearMap.not_surjective_fixedSubmoduleBaseChange_threeSmulInt`, `PaperLib.LinearMap.isIdempotentElem_fstProjZMod4`, `PaperLib.LinearMap.nontrivial_fixedSubmodule_fstProjZMod4_baseChange_zmod_two`: sharpness counterexamples and positive non-flat torsion witness.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; Bourbaki 1989, *Commutative algebra. Chapters 1--7*; [Matsumura 1987](https://doi.org/10.1017/cbo9781139171762), *Commutative Ring Theory*
+
+
+### Foundational Functoriality, Iterate Laws, Direct Sums, Invariant Quotients, and Duality
+
+`PaperLib.LinearAlgebra.Submodule.FixedSubmodule.Basic` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FixedSubmodule/Basic.lean) · 68 public theorems · 12 definitions · 804 lines
+
+This module develops foundational functoriality, iterate greatest-common-divisor intersection laws, binary-product, direct-sum, and finitely supported postcomposition equivalences, invariant-submodule and quotient left exactness, and algebraic transpose duality for `LinearMap.fixedSubmodule`:
+
+1. **Equalizer and boundary laws**: underlying fixed-point set `coe_fixedSubmodule_eq_fixedPoints`, boundary evaluations `fixedSubmodule_id` and `fixedSubmodule_zero`, and uniqueness-of-zero characterizations `fixedSubmodule_eq_bot_iff` and `subsingleton_fixedSubmodule_iff`.
+2. **Intertwining functoriality and commuting restrictions**: `LinearMap.fixedSubmoduleMap` along intertwining linear maps `φ ∘ₗ f = g ∘ₗ φ`, preimage/image formulas for injective intertwiners, conjugation transport `LinearEquiv.fixedSubmodule_conj` and `LinearEquiv.fixedSubmoduleConjEquiv`, and restrictions `LinearMap.fixedSubmoduleEnd` and `LinearEquiv.fixedSubmoduleAut` for commuting endomorphisms and automorphisms.
+3. **Iterate monotonicity and Euclidean GCD intersection laws**: divisibility monotonicity `fixedSubmodule_pow_le_of_dvd`, the Euclidean GCD intersection law `fixedSubmodule_pow_inf_eq_gcd` for arbitrary endomorphisms (and linear automorphisms), and coprime iterate invariance `fixedSubmodule_pow_eq_of_pow_eq_one_of_coprime` for periodic maps.
+4. **Products, direct sums, finitely supported coordinates, invariant quotients, and transpose duals**: binary-product equivalence `fixedSubmoduleProdEquiv`, `DecidableEq`-free equivalences `fixedSubmoduleDirectSumEquiv` for `DirectSum.lmap` and `fixedSubmoduleFinsuppMapRangeEquiv` for `Finsupp.mapRange.linearMap`, left exactness of `fixedSubmoduleSubtype` and `fixedSubmoduleMkQ` on invariant submodules and quotients (with unipotent shear non-surjectivity and coordinate-swap witnesses on `ℤ × ℤ`), and transpose annihilator duality `fixedSubmodule_dualMap_eq_dualAnnihilator` and `dualCoinvariantEquivFixedSubmoduleDualMap`.
+
+**Main declarations**
+
+- `LinearMap.coe_fixedSubmodule_eq_fixedPoints`, `LinearMap.fixedSubmodule_id`, `LinearMap.fixedSubmodule_zero`, `LinearMap.fixedSubmodule_eq_bot_iff`, `LinearMap.subsingleton_fixedSubmodule_iff`: basic equalizer and boundary characterizations.
+- `LinearMap.fixedSubmoduleMap`, `LinearMap.comap_fixedSubmodule_of_injective`, `LinearMap.map_fixedSubmodule_of_injective`, `LinearEquiv.fixedSubmodule_conj`, `LinearEquiv.fixedSubmoduleConjEquiv`, `LinearMap.fixedSubmoduleEnd`, `LinearEquiv.fixedSubmoduleAut`: functoriality, conjugation, and commuting restrictions.
+- `LinearMap.fixedSubmodule_pow_le_of_dvd`, `LinearMap.fixedSubmodule_pow_inf_eq_gcd`, `LinearMap.fixedSubmodule_pow_inf_eq_of_coprime`, `LinearEquiv.fixedSubmodule_pow_inf_eq_gcd`, `LinearMap.fixedSubmodule_pow_eq_of_pow_eq_one_of_coprime`: iterate divisibility and GCD laws.
+- `LinearMap.fixedSubmoduleProdEquiv`, `LinearMap.fixedSubmoduleDirectSumEquiv`, `LinearMap.fixedSubmoduleFinsuppMapRangeEquiv`, `LinearMap.fixedSubmoduleSubtype`, `LinearMap.fixedSubmoduleMkQ`, `LinearMap.exact_fixedSubmoduleSubtype_fixedSubmoduleMkQ`, `LinearMap.fixedSubmodule_dualMap_eq_dualAnnihilator`, `LinearMap.dualCoinvariantEquivFixedSubmoduleDualMap`: products, direct sums, finitely supported coordinates, invariant quotients, and transpose annihilator duality.
+- `LinearMap.shearProdInt`, `LinearMap.not_surjective_fixedSubmoduleMkQ_shearProdInt`, `LinearMap.fixedSubmodule_prodComm_int_ne_bot`, `LinearMap.fixedSubmodule_prodComm_int_ne_top`: integral witnesses.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Weibel 1994](https://doi.org/10.1017/cbo9781139644136), *An Introduction to Homological Algebra*
+
+
+### Fixed Submodules and Coinvariants of Frobenius Companion Matrices
+
+`PaperLib.LinearAlgebra.Submodule.FixedSubmodule.Companion` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FixedSubmodule/Companion.lean) · 46 public theorems · 10 definitions · 955 lines
+
+This module classifies the fixed submodule, coinvariant quotient, and integral scalar-extension obstruction of `(d + 1) × (d + 1)` Frobenius companion matrices `Matrix.companion (d + 1) p` over arbitrary commutative rings, reconciles `TauCeti.OrderThreeCartan` with the third cyclotomic companion matrix, and establishes the prime-power versus composite dichotomy for cyclotomic companion actions:
+
+- **Fixed submodule (`PaperLib.Matrix.companionFixedEquiv`)**: Via the monic tail weights `PaperLib.Matrix.companionTailWeight`, $C(p) x = x$ holds iff $p(1) x_d = 0$ and $x_i = w_p(i) x_d$, giving a constructive isomorphism onto `Submodule.torsionBy R R (p.eval 1)`.
+- **Coinvariants (`PaperLib.Matrix.companionCoinvariantEquiv`)**: Coordinate summation `PaperLib.Matrix.companionCoinvariantEval` maps $(C(p) - I) x$ to $-p(1) x_d$, cutting out $\mathrm{im}(C(p) - I)$ as the preimage of $p(1) R$ and inducing a constructive isomorphism onto `QuotSMulTop (p.eval 1) R`; $C(p) - I$ is bijective iff $p(1) \in R^\times$.
+- **Scalar extension (`PaperLib.Matrix.surjective_fixedSubmoduleBaseChange_companion_iff`)**: For monic $p \in \mathbb{Z}[X]$ of degree $d + 1$ with $p(1) \neq 0$, the integral fixed lattice is $\{0\}$ and `LinearMap.fixedSubmoduleBaseChange` is surjective over $R$ iff $R[p(1)] = \{0\}$.
+- **Cartan bridge and cyclotomic dichotomy**: $C(\Phi_3)$ agrees with `TauCeti.OrderThreeCartan.matrix R` (`PaperLib.Matrix.orderThreeCartanCoinvariantEquiv`); prime-power $C(\Phi_{p^{k + 1}})$ has invariants $R[p]$, coinvariants $R / p R$, and non-surjective mod-$p$ base change (witnessed at $p = 5$), whereas composite non-prime-power $C(\Phi_m)$ has $\Phi_m(1) = 1$ and universal rigidity over every commutative ring (witnessed at $m = 6$).
+
+**Main definitions**
+
+- `PaperLib.Matrix.companionTailWeight`, `PaperLib.Matrix.companionFixedEquiv`: monic tail weights and `R`-linear isomorphism from `(companion (d + 1) p).mulVecLin.fixedSubmodule` onto `Submodule.torsionBy R R (p.eval 1)`.
+- `PaperLib.Matrix.companionCoinvariantEval`, `PaperLib.Matrix.companionCoinvariantEquiv`: coordinate-sum evaluation functional and `R`-linear coinvariant isomorphism onto `QuotSMulTop (p.eval 1) R`.
+- `PaperLib.Matrix.orderThreeCartanCoinvariantEquiv`: `R`-linear isomorphism from the coinvariant quotient of `TauCeti.OrderThreeCartan.automorphism R` onto `QuotSMulTop (3 : R) R`.
+- `PaperLib.Matrix.cyclotomicPrimePowFixedEquiv`, `PaperLib.Matrix.cyclotomicPrimePowCoinvariantEquiv`: `p`-torsion fixed-submodule and `R / p R` coinvariant isomorphisms for prime-power cyclotomic companion matrices.
+
+**Main results**
+
+- `PaperLib.Matrix.mem_fixedSubmodule_companion_iff`, `PaperLib.Matrix.fixedSubmodule_companion_eq_bot_iff`: fixed-vector coordinate system and non-zero-divisor vanishing criterion for Frobenius companion matrices.
+- `PaperLib.Matrix.surjective_companionCoinvariantEval`, `PaperLib.Matrix.companionCoinvariantEval_sub_id`, `PaperLib.Matrix.mem_range_companion_sub_id_iff`, `PaperLib.Matrix.bijective_companion_sub_id_iff`: coinvariant surjectivity, coboundary range characterization, and unit invertibility criterion.
+- `PaperLib.Matrix.piScalarRight_comp_baseChange_companion`, `PaperLib.Matrix.fixedSubmodule_companion_int_eq_bot`, `PaperLib.Matrix.surjective_fixedSubmoduleBaseChange_companion_iff`: integral base-change intertwining and `p(1)`-torsion-free surjectivity criterion.
+- `PaperLib.Matrix.companion_cyclotomic_three_eq_orderThreeCartan_matrix`, `PaperLib.Matrix.toLinearMap_orderThreeCartan_automorphism`, `PaperLib.Matrix.fixedSubmodule_companion_cyclotomic_three_eq`: identification of `C(Φ_3)` with `TauCeti.OrderThreeCartan`.
+- `PaperLib.Matrix.surjective_fixedSubmoduleBaseChange_cyclotomic_prime_pow_iff`, `PaperLib.Matrix.not_surjective_fixedSubmoduleBaseChange_cyclotomic_prime_pow_zmod`, `PaperLib.Matrix.orderOf_companionGL_cyclotomic_five_zmod`, `PaperLib.Matrix.mem_fixedSubmodule_companion_cyclotomic_five_zmod`, `PaperLib.Matrix.fixedSubmodule_companion_cyclotomic_five_zmod_ne_bot`, `PaperLib.Matrix.not_surjective_fixedSubmoduleBaseChange_cyclotomic_five`: prime-power cyclotomic modular jumps and rank-4 order-5 `ZMod 5` witnesses.
+- `PaperLib.Matrix.fixedSubmodule_companion_cyclotomic_not_prime_pow_eq_bot`, `PaperLib.Matrix.subsingleton_coinvariant_companion_cyclotomic_not_prime_pow`, `PaperLib.Matrix.bijective_companion_cyclotomic_sub_id_of_not_prime_pow`, `PaperLib.Matrix.bijective_fixedSubmoduleBaseChange_companion_cyclotomic_not_prime_pow`, `PaperLib.Matrix.orderOf_companionGL_cyclotomic_six`, `PaperLib.Matrix.fixedSubmodule_companion_cyclotomic_six_eq_bot`, `PaperLib.Matrix.bijective_companion_cyclotomic_six_sub_id`, `PaperLib.Matrix.bijective_fixedSubmoduleBaseChange_cyclotomic_six`: composite non-prime-power cyclotomic universal rigidity and `m = 6` witnesses.
+
+**Literature-linked results**
+
+- *theorem, close match* — Proves vanishing of fixed vectors and invertibility of C(Phi_n) - I over arbitrary commutative rings when n is not a prime power (since Phi_n(1) = 1). (2 declarations; Lang 2002)
+
+**Sources**: [Horn & Johnson 2013](https://doi.org/10.1017/cbo9781139020411), *Matrix Analysis*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*
+
+
+### Periodic Endomorphisms, Cyclic Norms, Tate Defects, and Maschke Splitting
+
+`PaperLib.LinearAlgebra.Submodule.FixedSubmodule.FiniteOrder` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FixedSubmodule/FiniteOrder.lean) · 51 public theorems · 5 definitions · 656 lines
+
+This module develops the unnormalized cyclic norm `LinearMap.fixedNorm` of a periodic endomorphism `f ^ n = 1`, its induced coinvariant factorization, `n`-torsion annihilation on both Tate defect subquotients, and the constructive Maschke invariant–coboundary direct-sum decomposition when `(n : R)` is invertible:
+
+1. **Cyclic norm identities and Tate defect annihilation**: equivariance `fixedNorm_comp_self`, idempotent-up-to-`n` relation `subtype_comp_fixedNorm_sq`, coboundary telescoping `nsmul_sub_coe_fixedNorm_mem_range_sub_id`, annihilation of `range (f - id)` by `fixedNorm`, `n`-annihilation of both Tate subquotients (`nsmul_mem_range_fixedNorm`, `nsmul_quotient_range_fixedNorm_eq_zero`, `nsmul_mem_range_sub_id_of_mem_ker_fixedNorm`, and `nsmul_eq_zero_of_mem_fixedSubmodule_of_mem_range_sub_id`), the descended coinvariant norm `coinvariantFixedNorm` with mutual `n • id` composite identities, and period multiplicativity `fixedNorm_mul`.
+2. **Maschke invariant–coboundary splitting under `[Invertible (n : R)]`**: normalized averaging retraction `fixedNormRetraction` and idempotent `fixedNormIdempotent`, exact kernel and range identifications `range_fixedNormIdempotent`, `range_fixedNorm_of_invertible`, `ker_fixedNormIdempotent`, `ker_fixedNormRetraction`, and `ker_fixedNorm_of_invertible`, lattice complementarity `isCompl_fixedSubmodule_range_sub_id_of_invertible`, constructive product decomposition `fixedSubmoduleProdRangeSubIdEquiv`, and constructive invariant–coinvariant equivalence `fixedSubmoduleCoinvariantEquivOfInvertible`.
+3. **Modular failure in characteristic two and rational splitting**: over `ZMod 2`, the coordinate swap on `ZMod 2 × ZMod 2` has coinciding nonzero proper fixed and coboundary subspaces (failing both disjointness and codisjointness) yet surjective `fixedNorm`, whereas `id` with exponent `2` on `ZMod 2` exhibits simultaneous nonzero Tate defects; over `ℚ × ℚ`, the coordinate swap satisfies `IsCompl`.
+
+**Main definitions**
+
+- `PaperLib.LinearMap.coinvariantFixedNorm`: induced cyclic norm on the coinvariant quotient `M ⧸ range (f - LinearMap.id)`.
+- `PaperLib.LinearMap.fixedNormRetraction`: normalized cyclic averaging retraction `⅟(n : R) • f.fixedNorm hn : M →ₗ[R] f.fixedSubmodule`.
+- `PaperLib.LinearMap.fixedNormIdempotent`: normalized cyclic averaging idempotent on `M`.
+- `PaperLib.LinearMap.fixedSubmoduleProdRangeSubIdEquiv`: constructive Maschke direct-sum decomposition `M ≃ₗ[R] f.fixedSubmodule × range (f - LinearMap.id)`.
+- `PaperLib.LinearMap.fixedSubmoduleCoinvariantEquivOfInvertible`: constructive invariant–coinvariant isomorphism `f.fixedSubmodule ≃ₗ[R] (M ⧸ range (f - LinearMap.id))` for invertible periods.
+
+**Main results**
+
+- `PaperLib.LinearMap.fixedNorm_comp_self`, `PaperLib.LinearMap.fixedNorm_apply_self`, `PaperLib.LinearMap.subtype_comp_fixedNorm_sq`, `PaperLib.LinearMap.nsmul_mem_range_fixedNorm`, `PaperLib.LinearMap.nsmul_quotient_range_fixedNorm_eq_zero`, `PaperLib.LinearMap.nsmul_sub_coe_fixedNorm_mem_range_sub_id`, `PaperLib.LinearMap.range_sub_id_le_ker_fixedNorm`, `PaperLib.LinearMap.nsmul_mem_range_sub_id_of_mem_ker_fixedNorm`, `PaperLib.LinearMap.nsmul_eq_zero_of_mem_fixedSubmodule_of_mem_range_sub_id`: cyclic norm identities and Tate defect `n`-torsion bounds.
+- `PaperLib.LinearMap.coinvariantFixedNorm_comp_mkQ_comp_subtype`, `PaperLib.LinearMap.mkQ_comp_subtype_comp_coinvariantFixedNorm`, `PaperLib.LinearMap.fixedNorm_mul`: coinvariant norm composites and period multiplicativity.
+- `PaperLib.LinearMap.sub_fixedNormIdempotent_mem_range_sub_id`, `PaperLib.LinearMap.isCompl_fixedSubmodule_range_sub_id_of_invertible`: Maschke projection decompositions and direct-sum complementarity for invertible periods.
+- `PaperLib.LinearMap.fixedSubmodule_prodComm_zmod_two_eq_range_sub_id`, `PaperLib.LinearMap.not_isCompl_fixedSubmodule_range_sub_id_prodComm_zmod_two`, `PaperLib.LinearMap.surjective_fixedNorm_prodComm_zmod_two`, `PaperLib.LinearMap.range_fixedNorm_id_two_zmod_two_eq_bot`, `PaperLib.LinearMap.ker_fixedNorm_id_two_zmod_two_ne_range_sub_id`, `PaperLib.LinearMap.isCompl_fixedSubmodule_range_sub_id_prodComm_rat`: modular counterexamples and characteristic-zero splitting example.
+
+**Sources**: [Cartan & Eilenberg 1956](https://zbmath.org/?q=an%3A0075.24305), *Homological Algebra*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*
+
+
+### Coordinate Permutations, Finitely Supported Orbits, Coinvariants, and Average Lattices
+
+`PaperLib.LinearAlgebra.Submodule.FixedSubmodule.Permutation` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/FixedSubmodule/Permutation.lean) · 61 public theorems · 13 definitions · 1,087 lines
+
+This module develops coordinate-permutation fixed submodules, coinvariants, scalar-extension commutation, and orbit-average lattices, establishing:
+
+1. **Finitely supported permutation fixed modules**: for any index set `I`, `Finsupp.lmapDomain M R σ` fixes `w` iff `w (σ i) = w i`; fixed vectors vanish on infinite orbits, identify with `PaperLib.Equiv.Perm.FiniteCycle σ →₀ M` via `PaperLib.Equiv.Perm.permutationFinsuppFixedEquiv`, and admit the finite-orbit indicator basis `PaperLib.Equiv.Perm.permutationFinsuppFixedBasis` (separated on `ℤ` for `Equiv.addRight 1` from full product fixed vectors).
+2. **Cyclewise coinvariant isomorphism**: cycle summation `PaperLib.Equiv.Perm.permutationCoinvariantEval` is surjective with kernel `im(σ* - id)`, inducing `PaperLib.Equiv.Perm.permutationCoinvariantEquiv`.
+3. **Universal scalar-extension commutation**: cycle sections split `(I → M)^{σ*}` and `im(σ* - id)` as direct summands, and `LinearMap.fixedSubmoduleBaseChange` is bijective over every commutative `R`-semialgebra `A` (`PaperLib.Equiv.Perm.permutationFixedSubmoduleBaseChangeEquiv`).
+4. **Cyclic norms and orbit-average lattices**: `Equiv.Perm.permutationNorm` over `ℤ` at `k` is surjective iff every cycle has length `k`, `Equiv.Perm.permutationIntegralLattice = Equiv.Perm.permutationProjectedLattice` in characteristic zero iff `σ = 1`, and over `ℚ` folded orbit means form a `ℚ`-basis `PaperLib.Equiv.Perm.orbitMeanBasis` dual to cycle sums with `ℤ`-span `Equiv.Perm.permutationProjectedLattice`.
+
+**Main definitions**
+
+- `PaperLib.Equiv.Perm.FiniteCycle`, `PaperLib.Equiv.Perm.permutationFinsuppFixedEquiv`, `PaperLib.Equiv.Perm.permutationFinsuppFixedBasis`, `PaperLib.Equiv.Perm.fixedSubmoduleFunCongrLeftAddRightOneIntEquiv`: finitely supported fixed modules, finite-orbit indicator bases, and infinite-orbit separation on `ℤ`.
+- `PaperLib.Equiv.Perm.permutationCoinvariantEval`, `PaperLib.Equiv.Perm.permutationSectionLift`, `PaperLib.Equiv.Perm.permutationCoinvariantEquiv`: cyclewise summation, section lifts, and coinvariant isomorphism.
+- `PaperLib.Equiv.Perm.permutationFixedSubmoduleBaseChangeEquiv`: universal scalar-extension isomorphism for finite coordinate permutations.
+- `PaperLib.Equiv.Perm.orbitMeanFixed`, `PaperLib.Equiv.Perm.orbitMeanBasis`: lifted folded orbit-mean vectors and rational basis of the fixed space.
+
+**Main results**
+
+- `PaperLib.Equiv.Perm.mem_fixedSubmodule_lmapDomain_iff`, `PaperLib.Equiv.Perm.lmapDomain_fixed_apply_eq_of_sameCycle`, `PaperLib.Equiv.Perm.lmapDomain_fixed_apply_eq_zero_of_infinite`, `PaperLib.Equiv.Perm.fixedSubmodule_lmapDomain_eq_bot_of_isEmpty_finiteCycle`, `PaperLib.Equiv.Perm.fixedSubmodule_lmapDomain_addRight_one_int_eq_bot`, `PaperLib.Equiv.Perm.fixedSubmodule_funCongrLeft_addRight_one_int_ne_bot`, `PaperLib.Equiv.Perm.fixedSubmodule_lmapDomain_neg_int_ne_bot`: orbit characterization of finitely supported fixed vectors and separation on `ℤ`.
+- `PaperLib.Equiv.Perm.surjective_permutationCoinvariantEval`, `PaperLib.Equiv.Perm.ker_permutationCoinvariantEval`, `PaperLib.Equiv.Perm.mem_range_funCongrLeft_sub_id_iff`: kernel and surjectivity of cycle summation.
+- `PaperLib.Equiv.Perm.isCompl_fixedSubmodule_ker_permutationFixedProjection`, `PaperLib.Equiv.Perm.isCompl_range_funCongrLeft_sub_id_range_permutationSectionLift`, `PaperLib.Equiv.Perm.bijective_permutationFixedSubmoduleBaseChange`: direct-summand splittings and base-change bijectivity.
+- `PaperLib.Equiv.Perm.surjective_permutationNorm_int_iff`, `PaperLib.Equiv.Perm.surjective_permutationNorm_orderOf_int_iff`, `PaperLib.Equiv.Perm.permutationIntegralLattice_eq_permutationProjectedLattice_iff`, `PaperLib.Equiv.Perm.mem_permutationProjectedLattice_rat_iff_orbitMeanBasis_repr`, `PaperLib.Equiv.Perm.span_int_range_orbitMeanBasis`, `PaperLib.Equiv.Perm.finrank_permutationFixedSubmodule`, `PaperLib.Equiv.Perm.finrank_permutationFixedSubmodule_rat`: cyclic norm surjectivity, lattice equality criteria, rational `ℤ`-span, and rank formulas.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Cartan & Eilenberg 1956](https://zbmath.org/?q=an%3A0075.24305), *Homological Algebra*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Carter 2005](https://doi.org/10.1017/cbo9780511614910), *Lie Algebras of Finite and Affine Type*
+
+
+### Goursat Presentation and Intersection of Submodules in Products
+
+`PaperLib.LinearAlgebra.Submodule.Goursat` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/Goursat.lean) · 54 public theorems · 26 definitions · 1,314 lines
+
+A submodule `L : Submodule R (M × N)` is classified by Goursat's lemma via a pair of ambient submodules `E_X ≤ M` and `E_Z ≤ N`, normal-like kernel/indeterminacy submodules `N_X ≤ E_X` and `N_Z ≤ E_Z`, and a linear isomorphism `φ : (E_X ⧸ N_X.submoduleOf E_X) ≃ₗ[R] (E_Z ⧸ N_Z.submoduleOf E_Z)`.
+
+**Main declarations**
+
+- `Submodule.GoursatPresentation`: bundled Goursat data `(fstSup, sndSup, fstSub, sndSub, equiv)`.
+- `Submodule.goursatSubmodule`, `Submodule.toGoursatPresentation`, `Submodule.goursatEquiv`: bijective correspondence between `Submodule R (M × N)` and `GoursatPresentation R M N`.
+- `Submodule.HasGoursat`: unbundled relational Goursat predicate.
+- `Submodule.hasGoursat_tfae_eq_prod`, `Submodule.exists_eq_prod_iff_of_hasGoursat`: characterization of Cartesian product submodules `A ×ˢ B`.
+- `Submodule.mem_iff_exists_sum_of_hasGoursat`: basis expansion of elements of `L`.
+- `Submodule.coe_eq_biUnion_blocks_of_hasGoursat`, `Submodule.pairwise_disjoint_blocks_of_hasGoursat`: coset-block partition of `L`.
+- `Submodule.map_eq_map_iff_inf_ker_sup`, `Submodule.hasGoursat_range_prod`, `Submodule.range_prod_eq_prod_iff_ker_sup_eq_top`: Goursat structure of `range (πX.prod πZ)`.
+- `Submodule.diagQuotLeft`, `Submodule.diagQuotRight`, `Submodule.hasGoursat_inf`: Goursat presentation of the intersection `L₁ ⊓ L₂` of two Goursat submodules.
+
+**Sources**: [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Arens 1961](https://doi.org/10.2140/pjm.1961.11.9), *Operational calculus of linear relations*
+
+
+### Graphs of Linear Maps and Complements in Product Modules
+
+`PaperLib.LinearAlgebra.Submodule.GraphComplement` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/GraphComplement.lean) · 36 public theorems · 2 definitions · 500 lines
+
+For left modules `M` and `N` over a ring `R`, the graph `f.graph` of any `R`-linear map `f : M →ₗ[R] N` is complementary to the vertical coordinate submodule `Submodule.snd R M N` inside `M × N`, and every complement of `Submodule.snd R M N` arises uniquely in this way. Via a block lower-triangular shear equivalence (`LinearEquiv.skewProd`), relative position (`Disjoint`, `Codisjoint`, `IsCompl`) of two graphs `f.graph` and `g.graph` reduces to injectivity, surjectivity, and bijectivity of `g - f`.
+
+**Main declarations**
+
+- `LinearMap.graph_injective`, `LinearMap.graph_inj`: a linear map is uniquely determined by its graph submodule.
+- `LinearMap.graph_zero`, `LinearMap.graph_eq_fst_iff`, `Submodule.fst_eq_graph_iff`: the graph of `0` is `Submodule.fst R M N`, and only `0` has this graph.
+- `Submodule.map_prodComm_fst`, `Submodule.map_prodComm_snd`: coordinate swap exchanges `Submodule.fst` and `Submodule.snd`.
+- `LinearMap.isCompl_graph_snd`, `LinearMap.isCompl_snd_graph`: `f.graph` and `Submodule.snd R M N` are complementary in `M × N`.
+- `LinearMap.isCompl_map_prodComm_graph_fst`, `LinearMap.isCompl_fst_map_prodComm_graph`: the swapped graph of `g : N →ₗ[R] M` is complementary to `Submodule.fst R M N`.
+- `Submodule.isCompl_snd_iff_bijective_fst`, `Submodule.isCompl_snd_iff_exists_eq_graph`, `Submodule.isCompl_snd_iff_existsUnique_eq_graph`, `Submodule.isCompl_snd_tfae`: characterizations of complements of `Submodule.snd R M N`.
+- `Submodule.linearMapOfIsComplSnd`, `Submodule.linearMapEquivIsComplSnd`: the explicit linear map attached to a complement of `Submodule.snd R M N` and the equivalence between `M →ₗ[R] N` and `{G : Submodule R (M × N) // IsCompl G (Submodule.snd R M N)}`.
+- `LinearMap.projection_graph_snd_apply`, `LinearMap.projection_snd_graph_apply`: explicit formulas for the complementary projections associated with `f.graph` and `Submodule.snd R M N`.
+- `LinearMap.map_skewProd_refl_graph`, `LinearMap.map_skewProd_refl_neg_self_graph`, `LinearMap.map_skewProd_refl_sub_graph`: action of the block shear equivalence on graphs.
+- `LinearMap.disjoint_fst_graph_iff`, `LinearMap.codisjoint_fst_graph_iff`, `LinearMap.isCompl_fst_graph_iff`, `LinearMap.disjoint_graph_iff`, `LinearMap.codisjoint_graph_iff`, `LinearMap.isCompl_graph_iff`: transversality criteria for graphs in `M × N`.
+
+**Literature-linked results**
+
+- *theorem, close match* — Proves complementarity of any linear map graph with {0} x N and characterizes complementarity of two graphs f.graph and g.graph via bijectivity of f - g. (2 declarations; Bourbaki 1998; Axler 2024)
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Axler 2024](https://doi.org/10.1007/978-3-031-41026-0), *Linear Algebra Done Right*
+
+
+### Half-Spaces, Defining Linear Forms, Trailing Normals, and Codimension-Two Corners
+
+`PaperLib.LinearAlgebra.Submodule.HyperplaneOrientation` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/HyperplaneOrientation.lean) · 29 public theorems · 3 definitions · 821 lines
+
+For a $(k + 1)$-dimensional vector space $V$ over a strictly linearly ordered field $K$ oriented by $o \in \mathcal{O}_K(V, \mathrm{Fin}(k + 1))$ and a $k$-dimensional hyperplane $W \le V$, `Orientation.transverse` defines the outward-first transverse orientation $\partial_{W, v}(o) \in \mathcal{O}_K(W, \mathrm{Fin}\,k)$ along $v \in V \setminus W$. This module develops unit scaling, open half-space invariance, defining-form criteria, the canonical positive-side kernel orientation `PaperLib.Orientation.kerDual`, the $(-1)^k$ trailing-normal Koszul sign comparing `PaperLib.Orientation.kerDual` with `Orientation.shortExactLeft`, and iterated transverse orientation anticommutation on codimension-two corners.
+
+**Main definitions**
+
+- `PaperLib.Orientation.kerDual`: canonical positive-side orientation $\partial_\varphi(o)$ of $\ker \varphi$ ($\varphi \neq 0$) induced by an orientation $o$ of $V$.
+- `PaperLib.Submodule.comapSubtypeEquivInfLeft`, `PaperLib.Submodule.comapSubtypeEquivInfRight`: canonical $R$-linear equivalences identifying $H_2.\mathrm{comap}\,H_1.\mathrm{subtype}$ and $H_1.\mathrm{comap}\,H_2.\mathrm{subtype}$ with $H_1 \cap H_2$.
+
+**Main results**
+
+- `PaperLib.Orientation.transverse_units_smul_vec`, `PaperLib.Orientation.transverse_units_smul_add`, `PaperLib.Orientation.transverse_smul_add_of_pos`, `PaperLib.Orientation.transverse_smul_of_pos`, `PaperLib.Orientation.transverse_neg_vec`, `PaperLib.Orientation.transverse_smul_add_of_neg`, `PaperLib.Orientation.transverse_smul_of_neg`: unit-scaling and open half-space laws.
+- `PaperLib.LinearMap.finrank_ker_of_dual_ne_zero`, `PaperLib.Orientation.transverse_eq_transverse_iff_mul_pos`, `PaperLib.Orientation.transverse_eq_neg_transverse_iff_mul_neg`: defining-form half-space criteria.
+- `PaperLib.Orientation.kerDual_eq_transverse_of_pos`, `PaperLib.Orientation.kerDual_eq_neg_transverse_of_neg`, `PaperLib.Orientation.kerDual_eq_orientation_iff`: half-space characterizations of `PaperLib.Orientation.kerDual`.
+- `PaperLib.Orientation.kerDual_neg`, `PaperLib.Orientation.kerDual_units_smul`, `PaperLib.Orientation.map_kerDual_units_smul`, `PaperLib.Orientation.map_kerDual_smul`, `PaperLib.Orientation.map_kerDual_smul_of_pos`, `PaperLib.Orientation.map_kerDual_smul_of_neg`, `PaperLib.Orientation.map_kerDual_neg_form`: ambient and functional scaling/negation laws.
+- `PaperLib.Orientation.transverse_eq_orientation_iff_snoc`, `PaperLib.Orientation.kerDual_eq_shortExactLeft`: $(-1)^k$ trailing-normal Koszul sign and comparison with `Orientation.shortExactLeft`.
+- `PaperLib.Orientation.map_transverse_transverse_corner_anticomm`: codimension-two corner anticommutation for iterated outward-first transverse orientations.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Lee 2012](https://doi.org/10.1007/978-1-4419-9982-5), *Introduction to Smooth Manifolds*
+
+
+### Linear Coverings of Modules and Vector Spaces
+
+`PaperLib.LinearAlgebra.Submodule.LinearCovering.Basic` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/LinearCovering/Basic.lean) · 34 public theorems · 3 definitions · 356 lines
+
+For a left `K`-module `V` over a ring `K`, a *linear covering* of `V` is a collection `𝒮 : Set (Submodule K V)` of proper submodules (`∀ W ∈ 𝒮, W ≠ ⊤`) whose set-theoretic union covers the entire ambient module (`⋃ W ∈ 𝒮, (W : Set V) = Set.univ`). Its indexed counterpart `PaperLib.Submodule.IsIndexedLinearCovering` characterizes families `W : ι → Submodule K V` of proper submodules covering `V`, and `PaperLib.Submodule.linearCoveringNumber K V : ℕ∞` records the infimum in `ℕ∞` of `𝒮.encard` over all linear coverings `𝒮` of `V` (taking the value `⊤` whenever no finite linear covering exists).
+
+**Main declarations**
+
+- `PaperLib.Submodule.IsLinearCovering`: predicate asserting that a set `𝒮` of submodules of `V` consists of proper submodules whose union is `Set.univ`.
+- `PaperLib.Submodule.IsIndexedLinearCovering`: indexed counterpart for families `W : ι → Submodule K V`.
+- `PaperLib.Submodule.linearCoveringNumber`: infimum in `ℕ∞` of `𝒮.encard` over linear coverings `𝒮` of `V`.
+- `PaperLib.Submodule.isLinearCovering_def`, `PaperLib.Submodule.isLinearCovering_iff`, `PaperLib.Submodule.isIndexedLinearCovering_def`, `PaperLib.Submodule.isIndexedLinearCovering_iff`, `PaperLib.Submodule.isLinearCovering_range_iff`, `PaperLib.Submodule.linearCoveringNumber_def`: definitional and elementwise characterizations.
+- `PaperLib.Submodule.not_isLinearCovering_empty`, `PaperLib.Submodule.not_isLinearCovering_singleton`, `PaperLib.Submodule.IsLinearCovering.two_le_encard`, `PaperLib.Submodule.two_le_linearCoveringNumber`: cardinality lower bounds excluding empty and singleton coverings.
+- `PaperLib.Submodule.isLinearCovering_of_subset`, `PaperLib.Submodule.isLinearCovering_iff_exists_subset`: monotonicity of linear coverings under enlargement by proper submodules.
+- `PaperLib.Submodule.IsLinearCovering.comap_image`, `PaperLib.Submodule.linearCoveringNumber_le_of_surjective`, `PaperLib.Submodule.IsLinearCovering.map_linearEquiv`, `PaperLib.Submodule.isLinearCovering_map_linearEquiv_iff`, `PaperLib.Submodule.linearCoveringNumber_congr`: pullback monotonicity along surjective linear maps and invariance under linear equivalences.
+- `PaperLib.Submodule.not_isLinearCovering_of_rank_le_one`, `PaperLib.Submodule.linearCoveringNumber_eq_top_of_rank_le_one`, `PaperLib.Submodule.not_isLinearCovering_fin_zero`, `PaperLib.Submodule.linearCoveringNumber_fin_zero`, `PaperLib.Submodule.not_isLinearCovering_fin_one`, `PaperLib.Submodule.linearCoveringNumber_fin_one`: rank-at-most-1 obstruction over division rings and concrete coordinate-space specializations.
+
+**Literature-linked results**
+
+- *theorem, exact match* — Basic monotonicity, isomorphism invariance, and rank ≤ 1 impossibility for linear coverings. (6 declarations; Clark 2011; Khare 2009)
+
+**Sources**: [Roman 2007](https://doi.org/10.1007/978-0-387-72831-5), *Advanced Linear Algebra*; [Axler 2024](https://doi.org/10.1007/978-3-031-41026-0), *Linear Algebra Done Right*; Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Clark 2011](https://doi.org/10.4169/amer.math.monthly.119.01.065), *Covering Numbers in Linear Algebra*; [Khare 2009](https://doi.org/10.1016/j.laa.2009.06.001), *Vector spaces as unions of proper subspaces*
+
+
+### Minimal Subcoverings, Infinite-Field Avoidance, and Clark's Linear Covering Number Theorem
+
+`PaperLib.LinearAlgebra.Submodule.LinearCovering.FiniteField` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/LinearCovering/FiniteField.lean) · 28 public theorems · 1 definitions · 505 lines
+
+Over a field `K`, passing from a finite linear covering `s : Finset (Submodule K V)` of a vector space `V` to an inclusion-minimal subcovering `t ⊆ s` isolates a direction vector `x ∈ W₀` missed by every other subspace in `t.erase W₀` alongside an external basepoint `y ∉ W₀`. Assigning to each scalar `c : K` a subspace in `t.erase W₀` containing the affine-line point `y + c • x` produces an injection `K → ↥(t.erase W₀)`.
+
+**Main declarations**
+
+- `PaperLib.Submodule.exists_minimal_finset_isLinearCovering`, `PaperLib.Submodule.exists_notMem_biUnion_erase_of_minimal`, `PaperLib.Submodule.exists_affine_line_injection_erase_of_minimal`: inclusion-minimal finite subcoverings and the injective affine-line map `K → Submodule K V` into `t.erase W₀`.
+- `PaperLib.Submodule.not_isLinearCovering_of_finite`, `PaperLib.Submodule.not_isIndexedLinearCovering_of_finite`, `PaperLib.Submodule.linearCoveringNumber_eq_top_of_infinite`: impossibility of finite linear coverings over infinite fields.
+- `PaperLib.Submodule.natCard_add_one_le_card_of_isLinearCovering`, `PaperLib.Submodule.natCard_add_one_le_encard_of_isLinearCovering`, `PaperLib.Submodule.natCard_add_one_le_linearCoveringNumber`, `PaperLib.Submodule.natCard_add_one_le_card_of_exists_subset_isLinearCovering`: finite-field lower bounds on finite coverings, arbitrary coverings, covering numbers, and indexed supersets.
+- `PaperLib.Submodule.planeLinearCovering`, `PaperLib.Submodule.isLinearCovering_planeLinearCovering`, `PaperLib.Submodule.encard_planeLinearCovering_eq_enatCard_add_one`, `PaperLib.Submodule.encard_planeLinearCovering`, `PaperLib.Submodule.exists_surjective_linearMap_prod_of_two_le_rank`: canonical hyperplane pencil in `K × K` and split linear projection from any space of rank `≥ 2`.
+- `PaperLib.Submodule.linearCoveringNumber_eq_natCard_add_one`, `PaperLib.Submodule.linearCoveringNumber_eq_card_add_one`, `PaperLib.Submodule.linearCoveringNumber_eq_natCard_add_one_of_two_le_finrank`, `PaperLib.Submodule.linearCoveringNumber_eq_card_add_one_of_two_le_finrank`: **Clark's Theorem** in general cardinal rank (`[Finite K]` and `[Fintype K]`) and finite-dimensional `Module.finrank` form.
+- `PaperLib.Submodule.not_module_finite_polynomial`, `PaperLib.Submodule.linearCoveringNumber_polynomial`, `PaperLib.Submodule.exists_isLinearCovering_fin_two_zmod_three`, `PaperLib.Submodule.linearCoveringNumber_fin_two_zmod_three`, `PaperLib.Submodule.not_module_finite_polynomial_zmod_three`, `PaperLib.Submodule.linearCoveringNumber_polynomial_zmod_three`, `PaperLib.Submodule.exists_isLinearCovering_fin_two_zmod_five`, `PaperLib.Submodule.linearCoveringNumber_fin_two_zmod_five`: concrete finite- and infinite-dimensional witnesses over `ZMod 3` and `ZMod 5`.
+
+**Literature-linked results**
+
+- *theorem, exact match* — Avoidance of finite unions of proper subspaces over infinite fields and Clark's exact linear covering number theorem σ(V) = |K| + 1 for finite fields and dim(V) ≥ 2. (6 declarations; Clark 2011; Khare 2009)
+
+**Sources**: [Roman 2007](https://doi.org/10.1007/978-0-387-72831-5), *Advanced Linear Algebra*; [Matoušek 2010](https://doi.org/10.1090/stml/053), *Thirty-three Miniatures: Mathematical and Algorithmic Applications of Linear Algebra*; [Clark 2011](https://doi.org/10.4169/amer.math.monthly.119.01.065), *Covering Numbers in Linear Algebra*; [Khare 2009](https://doi.org/10.1016/j.laa.2009.06.001), *Vector spaces as unions of proper subspaces*
+
+
+### Converse, Structural Submodules, and Subquotient Isomorphism of Linear Relations
+
+`PaperLib.LinearAlgebra.Submodule.Relation` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/Relation.lean) · 60 public theorems · 10 definitions · 599 lines
+
+A submodule `L : Submodule R (M × N)` is a linear relation from `M` to `N`. Building on relational composition `Submodule.relComp` from `TauCeti.LinearAlgebra.Submodule.Relation`, this module develops the converse operation `Submodule.relInv`, the four structural submodules (`relDom`, `relRange`, `relKer`, `relIndet`), characterizations of graphs of linear maps and linear equivalences, and the canonical subquotient isomorphism `(L.relDom ⧸ L.relKer) ≃ₗ[R] (L.relRange ⧸ L.relIndet)`.
+
+**Main declarations**
+
+- `Submodule.relInv`: converse linear relation `Submodule R (N × M)` of `L : Submodule R (M × N)`.
+- `Submodule.relDom`: domain projection `L.map (LinearMap.fst R M N)`.
+- `Submodule.relRange`: range projection `L.map (LinearMap.snd R M N)`.
+- `Submodule.relKer`: kernel slice `L.comap (LinearMap.inl R M N)`.
+- `Submodule.relIndet`: indeterminacy slice `L.comap (LinearMap.inr R M N)`.
+- `Submodule.relInv_relComp`: anti-homomorphism law `(L.relComp K).relInv = K.relInv.relComp L.relInv`.
+- `Submodule.exists_eq_graph_iff`: graph criterion `L.relDom = ⊤ ∧ L.relIndet = ⊥`.
+- `Submodule.exists_equiv_eq_graph_iff`: isomorphism graph criterion.
+- `Submodule.relSubquotientEquiv`: canonical subquotient equivalence induced by `L`.
+- `Submodule.relInvDomQuotEquiv`, `Submodule.relInvRangeQuotEquiv`: canonical quotient identifications between the structural subquotients of `L.relInv` and `L`.
+- `Submodule.relSubquotientEquiv_symm`, `Submodule.relSubquotientEquiv_relInv`: converse symmetry of `Submodule.relSubquotientEquiv`.
+
+**Sources**: [Arens 1961](https://doi.org/10.2140/pjm.1961.11.9), *Operational calculus of linear relations*; [Langer & Textorius 1977](https://doi.org/10.2140/pjm.1977.72.135), *On generalized resolvents and Q-functions of symmetric linear relations (subspaces) in Hilbert space*
+
+
+### Saturated Submodules and Scalar Saturation Closure
+
+`PaperLib.LinearAlgebra.Submodule.Saturation` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/Saturation.lean) · 52 public theorems · 4 definitions · 508 lines
+
+A submodule `N` of an `R`-module `M` is saturated with respect to a multiplicative submonoid `S ⊆ R` when `s • m ∈ N` with `s ∈ S` implies `m ∈ N`. Specializing to the submonoid `R⁰` of non-zero-divisors recovers ordinary saturated (torsion-pure / primitive) submodules. Over a commutative semiring, the `S`-saturation `N.saturationBy S = {m : M | ∃ s ∈ S, s • m ∈ N}` forms an idempotent, `⊓`-preserving closure operator on `Submodule R M` whose fixed points are precisely the `S`-saturated submodules. Over a commutative ring, `N.saturationBy S` is the preimage under `N.mkQ` of `Submodule.torsion' R (M ⧸ N) S`; over an integral domain (and PID), saturation characterizes torsion-freeness of `M ⧸ N` and direct-summand complements via `TauCeti.LinearAlgebra.Submodule.Primitive`.
+
+**Main declarations**
+
+- `Submodule.IsSaturatedBy`: predicate that `N` is `S`-saturated (`s ∈ S → s • m ∈ N → m ∈ N`).
+- `Submodule.IsSaturated`: predicate that `N` is `R⁰`-saturated (`N.IsSaturatedBy R⁰`).
+- `Submodule.saturationBy`: the `S`-saturation closure submodule `{m : M | ∃ s ∈ S, s • m ∈ N}`.
+- `Submodule.saturation`: the `R⁰`-saturation closure submodule `N.saturationBy R⁰`.
+- `Submodule.saturationBy_eq_comap_mkQ_torsion'`: `N.saturationBy S` equals the preimage under `N.mkQ` of `Submodule.torsion' R (M ⧸ N) S`.
+- `Submodule.isSaturatedBy_iff_torsion'_quotient_eq_bot`: `N` is `S`-saturated iff `Submodule.torsion' R (M ⧸ N) S = ⊥`.
+- `Submodule.isSaturated_iff_isTorsionFree_quotient`: over a domain, `N` is saturated iff `M ⧸ N` is torsion-free.
+- `Submodule.isSaturated_iff_exists_isCompl`: over a PID with torsion-free `M` and finitely generated `M ⧸ N`, `N` is saturated iff `N` admits a complementary submodule.
+- `Submodule.exists_isSaturatedBy_int`, `Submodule.exists_not_isSaturatedBy_int`, `Submodule.exists_isSaturated_int`, `Submodule.exists_not_isSaturated_int`: positive and negative `[Nontrivial]` separation witnesses for `Submodule.IsSaturatedBy` and `Submodule.IsSaturated`.
+
+**Literature-linked results**
+
+- *theorem, close match* — Characterizes saturated submodules via torsion-freeness of M / N and direct-summand splitting over PIDs for finitely generated ambient modules. (2 declarations; Atiyah & Macdonald 1969; Matsumura 1987; Bourbaki 1990)
+
+**Sources**: [Atiyah & Macdonald 1969](https://zbmath.org/?q=an%3A0175.03601), *Introduction to commutative algebra*; [Matsumura 1987](https://doi.org/10.1017/cbo9781139171762), *Commutative Ring Theory*; Bourbaki 1989, *Commutative algebra. Chapters 1--7*; Bourbaki 1990, *Algebra. II. Chapters 4--7*
+
+
+### Suffix Coinvariant Evaluation and Coinvariant Classification of Weighted Cycles
+
+`PaperLib.LinearAlgebra.Submodule.WeightedCycle.Coinvariant` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/WeightedCycle/Coinvariant.lean) · 46 public theorems · 8 definitions · 803 lines
+
+This module develops the suffix-product coinvariant evaluation map and classifies the coinvariant module `(Fin (n + 1) → M) ⧸ LinearMap.range (linearMap a - LinearMap.id)` of a weighted cyclic shift `TauCeti.WeightedCycle.linearMap` over commutative semirings and commutative rings:
+
+1. **Suffix coinvariant weights and evaluation (`\label{def:wc-coinvariant-eval}`)**: suffix product weights `coinvariantWeight a i` (`1` at `i = 0` and `∏ j ∈ Finset.Ici i, a j` for `i ≠ 0`), and the surjective `A`-linear map `coinvariantEval a` sending `v` to `∑ i, coinvariantWeight a i • v i`.
+2. **Suffix recurrence, rotated partial products, and cyclic norm (`\label{prop:wc-coinvariant-norm}`)**: step recurrences `coinvariantWeight_finRotate_mul_of_ne_zero` and `coinvariantWeight_finRotate_zero_mul`, the rotated prefix-product identity `coinvariantWeight_eq_partialProd_rotate`, invariance of `coinvariantEval a` under `linearMap a` when `∏ i, a i = 1`, and compatibility of `coinvariantEval a` with `LinearMap.fixedNorm` and `fixedEquivOfProdEqOne`.
+3. **Coinvariant classification over commutative rings (`\label{thm:wc-coinvariant-equiv}`)**: exact range characterization `mem_range_linearMap_sub_id_iff`, the constructive linear equivalence `coinvariantEquivQuotSMulTop` onto `QuotSMulTop ((∏ i, a i) - 1) M`, specializations `coinvariantEquivOfProdEqOne`, `coinvariantEquivOfProdEqNegOne`, `linearMapSubIdEquivOfIsUnit`, `surjective_linearMap_sub_id_iff`, and `bijective_linearMap_sub_id_iff`, and the basis-family coinvariant decomposition `PaperLib.Module.Basis.coinvariantFamilyEquivPiQuotSMulTop`.
+4. **Signed `2`-cycle over `ℤ` (`\label{ex:wc-coinvariant-witness}`)**: on `Fin 2 → ℤ` with signed weights `i ↦ if i = 0 then -1 else 1` (monodromy `-1`), the fixed submodule vanishes while the coinvariant quotient exhibits `2`-torsion of cardinality `2`, illustrating fixed-vs-coinvariant asymmetry over non-divisible rings.
+
+**Main declarations**
+
+- `PaperLib.WeightedCycle.coinvariantWeight`, `PaperLib.WeightedCycle.coinvariantEval`: suffix product weights and coinvariant evaluation map `(Fin (n + 1) → M) →ₗ[A] M`.
+- `PaperLib.WeightedCycle.coinvariantWeight_finRotate_mul_of_ne_zero`, `PaperLib.WeightedCycle.coinvariantWeight_finRotate_zero_mul`, `PaperLib.WeightedCycle.coinvariantWeight_eq_partialProd_rotate`: suffix recurrences and rotated `Fin.partialProd` representation.
+- `PaperLib.WeightedCycle.cyclicNorm`, `PaperLib.WeightedCycle.cyclicNorm_apply_zero`, `PaperLib.WeightedCycle.linearMap_pow_eq_one_of_prod_eq_one`, `PaperLib.WeightedCycle.linearMap_comp_cyclicNorm_of_prod_eq_one`, `PaperLib.WeightedCycle.fixedNorm_apply_zero_eq_coinvariantEval`, `PaperLib.WeightedCycle.fixedEquivOfProdEqOne_fixedNorm`: finite-order power law and compatibility between `LinearMap.fixedNorm` and `coinvariantEval`.
+- `PaperLib.WeightedCycle.mem_range_linearMap_sub_id_iff`, `PaperLib.WeightedCycle.coinvariantEquivQuotSMulTop`, `PaperLib.WeightedCycle.coinvariantEquivOfProdEqOne`, `PaperLib.WeightedCycle.coinvariantEquivOfProdEqNegOne`, `PaperLib.WeightedCycle.linearMapSubIdEquivOfIsUnit`, `PaperLib.WeightedCycle.surjective_linearMap_sub_id_iff`, `PaperLib.WeightedCycle.bijective_linearMap_sub_id_iff`: single-cycle coinvariant classification.
+- `PaperLib.Module.Basis.coinvariantFamilyEquivPiQuotSMulTop`: basis-family coinvariant decomposition.
+- `PaperLib.WeightedCycle.fixedSubmodule_single_neg_one_fin_two_eq_bot`, `PaperLib.WeightedCycle.nontrivial_coinvariant_single_neg_one_fin_two`, `PaperLib.WeightedCycle.natCard_coinvariant_single_neg_one_fin_two`: signed `2`-cycle example over `ℤ` illustrating fixed-vs-coinvariant asymmetry and `2`-torsion.
+
+**Sources**: [Oxley 2011](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001), *Matroid Theory*; Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Zaslavsky 1989](https://doi.org/10.1016/0095-8956(89)90063-4), *Biased graphs. I. Bias, balance, and gains*
+
+
+### Coboundary Gauge Equivalence and Monodromy Classification of Weighted Cycles
+
+`PaperLib.LinearAlgebra.Submodule.WeightedCycle.Gauge` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/WeightedCycle/Gauge.lean) · 58 public theorems · 7 definitions · 637 lines
+
+This module develops the coboundary gauge action of coordinatewise unit scalings on weighted cyclic shift operators `TauCeti.WeightedCycle.linearMap` and proves the complete monodromy classification of unit-weighted cycles over commutative semirings:
+
+1. **Diagonal unit scaling and coboundary gauge action**: coordinatewise scaling `diagonalEquiv` by `g : Fin (n + 1) → Aˣ`, the coboundary gauge action `gaugeTransform g a` sending `i` to `↑(g (finRotate (n + 1) i) * (g i)⁻¹) * a i`, the resulting gauge equivalence relation `IsGaugeEquivalent` and setoid `gaugeSetoid`, and the concentrated weight tuple `concentratedWeights μ` supported on the closing edge `Fin.last n`.
+2. **Monodromy invariance and operator intertwining**: invariance of the cycle monodromy `∏ i, a i` under `gaugeTransform` for arbitrary (not necessarily invertible) weights, intertwining of `linearMap a` and `linearMap (gaugeTransform g a)` by `diagonalEquiv g`, the induced linear equivalence `fixedGaugeEquiv` on fixed submodules, and compatibility with `fixedEquivOfProdEqOne` and `fixedEquivTorsion`.
+3. **Monodromy classification and coboundary trivialization**: the inverse prefix-product gauge `prefixGauge a` concentrating any unit-weighted tuple onto its closing edge, classification of gauge equivalence classes of unit-weighted cycles by their monodromy `∏ i, a i`, and explicit conjugation of `linearMap (fun i ↦ (a i : A))` to the unweighted cyclic shift `linearMap 1` whenever `∏ i, a i = 1`.
+4. **Non-vacuity and sharpness witnesses**: concrete positive and negative unit-weight witnesses on `Fin 2 → ℤ`, together with a non-unit sharpness counterexample exhibiting two weight tuples on `Fin 2 → ℤ` with equal monodromy `0` that are neither gauge-equivalent nor intertwined by any `ℤ`-linear automorphism of `Fin 2 → ℤ`.
+
+**Main declarations**
+
+- `PaperLib.WeightedCycle.diagonalEquiv`: coordinatewise unit scaling `(Fin (n + 1) → M) ≃ₗ[A] (Fin (n + 1) → M)`.
+- `PaperLib.WeightedCycle.gaugeTransform`: coboundary gauge action of `Fin (n + 1) → Aˣ` on cycle weights `Fin (n + 1) → A`.
+- `PaperLib.WeightedCycle.IsGaugeEquivalent`, `PaperLib.WeightedCycle.gaugeSetoid`: coboundary gauge equivalence relation and setoid on `Fin (n + 1) → A`.
+- `PaperLib.WeightedCycle.concentratedWeights`: cycle weights equal to `1` away from `Fin.last n` and `μ` at `Fin.last n`.
+- `PaperLib.WeightedCycle.prod_gaugeTransform`, `PaperLib.WeightedCycle.IsGaugeEquivalent.prod_eq`: invariance of cycle monodromy under coboundary gauge transformations.
+- `PaperLib.WeightedCycle.diagonalEquiv_comp_linearMap`, `PaperLib.WeightedCycle.fixedGaugeEquiv`, `PaperLib.WeightedCycle.fixedEquivTorsion_fixedGaugeEquiv`: operator intertwining and induced fixed-submodule equivalence under `diagonalEquiv`.
+- `PaperLib.WeightedCycle.prefixGauge`, `PaperLib.WeightedCycle.gaugeTransform_prefixGauge`, `PaperLib.WeightedCycle.isGaugeEquivalent_concentratedWeights`: concentration of unit weights onto `Fin.last n` via inverse prefix products.
+- `PaperLib.WeightedCycle.isGaugeEquivalent_coe_units_iff_prod_coe_eq`, `PaperLib.WeightedCycle.isGaugeEquivalent_coe_units_iff_prod_eq`, `PaperLib.WeightedCycle.isGaugeEquivalent_one_iff_prod_eq_one`, `PaperLib.WeightedCycle.diagonalEquiv_prefixGauge_comp_linearMap_of_prod_eq_one`, `PaperLib.WeightedCycle.diagonalEquiv_prefixGauge_conj_linearMap_of_prod_eq_one`: monodromy classification and coboundary trivialization of unit-weighted cycles.
+- `PaperLib.WeightedCycle.isGaugeEquivalent_neg_one_fin_two`, `PaperLib.WeightedCycle.not_isGaugeEquivalent_single_neg_one_fin_two`, `PaperLib.WeightedCycle.prod_eq_and_not_isGaugeEquivalent_and_not_conj_fin_two`: positive, negative, and non-unit sharpness witnesses on `Fin 2 → ℤ`.
+
+**Sources**: [Oxley 2011](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001), *Matroid Theory*; Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Zaslavsky 1989](https://doi.org/10.1016/0095-8956(89)90063-4), *Biased graphs. I. Bias, balance, and gains*
+
+
+### Iterates, Invertibility, Nilpotency, Eigenspaces, and Spectral Invariants of Weighted Cycles
+
+`PaperLib.LinearAlgebra.Submodule.WeightedCycle.Spectrum` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/WeightedCycle/Spectrum.lean) · 44 public theorems · 2 definitions · 804 lines
+
+This module develops the iterate, invertibility, nilpotency, eigenspace, and spectral theory of the weighted cyclic shift `TauCeti.WeightedCycle.linearMap` on `Fin (n + 1) → M` and of finite families of weighted cycles on a module basis.
+
+**Main declarations**
+
+- `PaperLib.WeightedCycle.linearMap_single`, `PaperLib.WeightedCycle.linearMap_zero`, `PaperLib.WeightedCycle.linearMap_smul`, `PaperLib.WeightedCycle.linearMap_fin_one`: action on single-coordinate tuples, zero-weight vanishing, scalar homogeneity, and length-one scalar identity.
+- `PaperLib.WeightedCycle.finRotate_pow_apply`, `PaperLib.WeightedCycle.finRotate_pow_card`, `PaperLib.WeightedCycle.cycleCoeff_finRotate_card`, `PaperLib.WeightedCycle.monodromy_finRotate`, `PaperLib.WeightedCycle.linearMap_pow_apply_rotate_pow`, `PaperLib.WeightedCycle.linearMap_pow_single`, `PaperLib.WeightedCycle.linearMap_pow_card`, `PaperLib.WeightedCycle.linearMap_pow_card_mul`, `PaperLib.WeightedCycle.linearMap_pow_card_mul_add`: cycle-coefficient iterate formulas and full-period monodromy periodicity.
+- `PaperLib.WeightedCycle.linearMap_pow_card_eq_zero_of_prod_eq_zero`, `PaperLib.WeightedCycle.isNilpotent_linearMap_of_isNilpotent_prod`, `PaperLib.WeightedCycle.isNilpotent_linearMap_iff`, `PaperLib.WeightedCycle.isNilpotent_linearMap_iff_prod_eq_zero`, `PaperLib.WeightedCycle.linearEquivOfIsUnit`, `PaperLib.WeightedCycle.surjective_linearMap_iff`, `PaperLib.WeightedCycle.bijective_linearMap_iff`, `PaperLib.WeightedCycle.bijective_linearMap_iff_forall_isUnit`: nilpotency and invertibility dichotomy over commutative semirings.
+- `PaperLib.WeightedCycle.aeval_linearMap_X_pow_sub_C`, `PaperLib.WeightedCycle.eigenspace_linearMap_unit_eq`, `PaperLib.WeightedCycle.eigenspaceEquivTorsion`: binomial annihilation and torsion classification of unit-eigenvalue eigenspaces.
+- `PaperLib.WeightedCycle.toMatrix'_linearMap`, `PaperLib.WeightedCycle.trace_linearMap`, `PaperLib.WeightedCycle.det_linearMap`, `PaperLib.WeightedCycle.charpoly_linearMap`, `PaperLib.Module.Basis.det_of_weightedCycleFamily`, `PaperLib.Module.Basis.charpoly_of_weightedCycleFamily`: standard matrix, trace, determinant, and characteristic polynomial for single cycles and finite basis-cycle families.
+- `PaperLib.WeightedCycle.exists_ne_zero_isNilpotent_linearMap_int`, `PaperLib.WeightedCycle.exists_pow_card_ne_zero_isNilpotent_linearMap_zmod_four`, `PaperLib.WeightedCycle.exists_bijective_not_isNilpotent_linearMap_int`: concrete non-vacuity witnesses over `ℤ` and `ZMod 4`.
+
+**Sources**: Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Zaslavsky 1989](https://doi.org/10.1016/0095-8956(89)90063-4), *Biased graphs. I. Bias, balance, and gains*
+
+
+### Weighted Permutations of Bases, Monodromy Cocycle, and Characteristic-Two Dimension Jump
+
+`PaperLib.LinearAlgebra.Submodule.WeightedCycle.WeightedPerm` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/WeightedCycle/WeightedPerm.lean) · 66 public theorems · 11 definitions · 1,002 lines
+
+For a permutation `π : Equiv.Perm α` and weights `s : α → M` in a commutative monoid, the prefix cycle coefficients `π.cycleCoeff s x r` satisfy the multiplicative cocycle law `π.cycleCoeff s x (p + q) = π.cycleCoeff s x p * π.cycleCoeff s ((π ^ p) x) q`, and iterating across full periods raises the monodromy `π.monodromy s x` to powers. When `α` is finite, monodromy is constant on `π`-cycles and descends to `PaperLib.Equiv.Perm.quotientMonodromy π s` on `Quotient (Equiv.Perm.SameCycle.setoid π)`.
+
+**Main declarations**
+
+- `PaperLib.Equiv.Perm.cycleCoeff_add`, `PaperLib.Equiv.Perm.cycleCoeff_mul_minimalPeriod`: cocycle additivity and multi-period power law for `Equiv.Perm.cycleCoeff` and `Equiv.Perm.monodromy`.
+- `PaperLib.Equiv.Perm.map_monodromy`, `PaperLib.Equiv.Perm.SameCycle.monodromy_eq`, `PaperLib.Equiv.Perm.quotientMonodromy`: monoid-homomorphism compatibility, cycle-invariance, and quotient monodromy.
+- `PaperLib.Module.Basis.repr_pow_eq_cycleCoeff_mul`, `PaperLib.Module.Basis.monodromy_sub_one_mul_repr_eq_zero_of_mem_periodicPts`, `PaperLib.Module.Basis.monodromy_sub_one_mul_repr_eq_zero`: coordinate propagation and monodromy torsion.
+- `PaperLib.Module.Basis.fixedEquivPiTorsionOfPerm`, `PaperLib.Module.Basis.fixedEquivQuotientTorsionOfPerm`, `PaperLib.Module.Basis.fixedEquivSignedPerm`: transversal, quotient, and signed-permutation fixed-vector classifications over commutative rings.
+- `PaperLib.Module.Basis.fixedBasisWeightedPerm`, `PaperLib.Module.Basis.finrank_fixedSubmodule_weightedPerm`, `PaperLib.Module.Basis.finrank_fixedSubmodule_signedPerm_of_two_ne_zero`, `PaperLib.Module.Basis.finrank_fixedSubmodule_signedPerm_of_char_two`, `PaperLib.Module.Basis.finrank_fixedSubmodule_signedPerm_eq_add_of_char_two`: field basis and characteristic-two dimension dichotomy.
+- `PaperLib.Equiv.Perm.weightedPermLinearMap`, `PaperLib.Equiv.Perm.signedJumpLinearMap`, `PaperLib.Equiv.Perm.finrank_fixedSubmodule_signedJumpLinearMap_rat`, `PaperLib.Equiv.Perm.finrank_fixedSubmodule_signedJumpLinearMap_zmod_two`, `PaperLib.Equiv.Perm.exists_signedPerm_finrank_jump_char_two`: characteristic-two jump witness on `Fin 3`.
+
+**Sources**: [Oxley 2011](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001), *Matroid Theory*; Bourbaki 1998, *Algebra. I. Chapters 1–3*; [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; [Zaslavsky 1989](https://doi.org/10.1016/0095-8956(89)90063-4), *Biased graphs. I. Bias, balance, and gains*
+
+
+### Subquotients and the Zassenhaus Butterfly Isomorphism
+
+`PaperLib.LinearAlgebra.Submodule.Zassenhaus` · [source](https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Submodule/Zassenhaus.lean) · 15 public theorems · 7 definitions · 368 lines
+
+For any pair `(P, Q)` of submodules of an `R`-module `M`, the relative subquotient of `P` modulo `Q` is modeled directly on Mathlib's canonical quotient `P ⧸ Q.submoduleOf P`, i.e. the quotient of `P` by `P ⊓ Q` viewed inside `P`. We provide functoriality of relative subquotients under compatible linear maps, identify the disjoint and trivial cases, and establish the Zassenhaus projection isomorphism onto the common intersection quotient together with the symmetric Zassenhaus butterfly isomorphism. All results are proved unconditionally under standard Lean axioms.
+
+**Main definitions**
+
+- `PaperLib.Submodule.subquotientMap`: functorial linear map `(P₁ ⧸ Q₁.submoduleOf P₁) →ₗ[R] (P₂ ⧸ Q₂.submoduleOf P₂)` induced by `f : M →ₗ[R] N` when `P₁.map f ≤ P₂` and `Q₁.map f ≤ Q₂`.
+- `PaperLib.Submodule.subquotientEquivOfDisjoint`: canonical linear equivalence `(P ⧸ Q.submoduleOf P) ≃ₗ[R] P` when `Disjoint P Q` (and `PaperLib.Submodule.subquotientBotEquiv` for `Q = ⊥`).
+- `PaperLib.Submodule.zassenhausLeftEquiv`: canonical linear isomorphism `((A' ⊔ A ⊓ B) ⧸ (A' ⊔ A ⊓ B').submoduleOf (A' ⊔ A ⊓ B)) ≃ₗ[R] ((A ⊓ B) ⧸ (A' ⊓ B ⊔ A ⊓ B').submoduleOf (A ⊓ B))` for `B' ≤ B`.
+- `PaperLib.Submodule.zassenhausEquiv`: the Zassenhaus butterfly linear isomorphism `((A' ⊔ A ⊓ B) ⧸ (A' ⊔ A ⊓ B').submoduleOf (A' ⊔ A ⊓ B)) ≃ₗ[R] ((B' ⊔ B ⊓ A) ⧸ (B' ⊔ B ⊓ A').submoduleOf (B' ⊔ B ⊓ A))` for `A' ≤ A` and `B' ≤ B`.
+
+**Main results**
+
+- `PaperLib.Submodule.subquotientMap_mk`, `PaperLib.Submodule.subquotientMap_id`, `PaperLib.Submodule.subquotientMap_comp`: representative formula and functoriality laws for `PaperLib.Submodule.subquotientMap`.
+- `PaperLib.Submodule.zassenhausLeftEquiv_mk_add`, `PaperLib.Submodule.zassenhausLeftEquiv_symm_mk`, `PaperLib.Submodule.zassenhausLeftEquiv_mk_of_mem`, `PaperLib.Submodule.eq_zassenhausLeftEquiv_of_mk_add`: action and uniqueness characterization for the Zassenhaus projection.
+- `PaperLib.Submodule.zassenhausEquiv_mk_add`, `PaperLib.Submodule.zassenhausEquiv_mk_of_mem`, `PaperLib.Submodule.zassenhausEquiv_symm`, `PaperLib.Submodule.exists_nontrivial_zassenhausEquiv_int_prod`: representative formulas, symmetry `(zassenhausEquiv hA hB).symm = zassenhausEquiv hB hA`, and nontriviality over `ℤ × ℤ`.
+
+**Sources**: [Lang 2002](https://doi.org/10.1007/978-1-4613-0041-0), *Algebra*; Bourbaki 1998, *Algebra. I. Chapters 1–3*
+
+

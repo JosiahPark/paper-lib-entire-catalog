@@ -1,0 +1,2 @@
+declaration,title,module,sources,source_url
+conway_co0_rankGe4_classification,Classification of `Co₀` conjugacy classes and frame shapes with fixed-point rank `≥ 4`,PaperLib.LinearAlgebra.IntegralLattice.Rank24Classification,"Conway 1969; Kondo 1985; Conway, Curtis, Norton et al. 1985; Harada & Lang 1990; Höhn & Mason 2016; Duncan & Mack-Crane 2015",https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/IntegralLattice/Rank24Classification.lean
